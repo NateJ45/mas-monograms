@@ -64,6 +64,7 @@ Run from the repo root. Node scripts are in `package.json`.
 - `npm run brand-kit`: redraws Mary Ann's brand kit (`public/brand-kit/`, logos, social, print, fonts, colors, the versioned ZIP) after any logo, colour or tagline change; output is committed, not part of `build`. Bump the ZIP to `-v2` when its contents change (see `.claude/rules/sanity-studio.md`)
 - Full-page screenshots for review: scroll through the page first or `[data-reveal]` bands capture blank (`docs/TESTING.md`)
 - `npm run deploy`: build + `wrangler deploy -c dist/server/wrangler.json`. Not the normal path.
+- Stop every `npm run dev` or `npm run preview` you start before the session ends (note its PID, then `taskkill /PID <pid> /T /F`), and reuse one already on the port rather than starting another. Leftover servers outlive the session and pile up (2026-12-03: 15 in one repo held about 9 GB of RAM).
 
 ## Stack
 
