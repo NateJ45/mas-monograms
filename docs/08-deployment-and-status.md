@@ -92,18 +92,18 @@ There are **two** distinct buckets. Putting a variable in the wrong one is the m
 
 Read during `npm run build`. Required for the site to pull content:
 
-| Variable                    | Value                              | Secret?                    |
-| --------------------------- | ---------------------------------- | -------------------------- |
-| `PUBLIC_SANITY_PROJECT_ID`  | `xp3elugr`                         | no                         |
-| `PUBLIC_SANITY_DATASET`     | `production`                       | no                         |
-| `SANITY_API_READ_TOKEN`     | Viewer token from sanity.io/manage | **yes**                    |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key                 | no (embedded in form HTML) |
-| `PUBLIC_CF_ANALYTICS_TOKEN` | optional                           | no                         |
-| `PUBLIC_GA_ID`              | optional (GA4 Measurement ID)      | no                         |
+| Variable                    | Value                                                         | Secret?                    |
+| --------------------------- | ------------------------------------------------------------- | -------------------------- |
+| `PUBLIC_SANITY_PROJECT_ID`  | `xp3elugr`                                                    | no                         |
+| `PUBLIC_SANITY_DATASET`     | `production`                                                  | no                         |
+| `SANITY_API_READ_TOKEN`     | Viewer token from sanity.io/manage                            | **yes**                    |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key                                            | no (embedded in form HTML) |
+| `PUBLIC_CF_ANALYTICS_TOKEN` | Web Analytics beacon token (set in Workers Builds 2026-12-14) | no                         |
+| `PUBLIC_GA_ID`              | optional (GA4 Measurement ID)                                 | no                         |
 
 **Analytics (GA4 live since 2026-10-04).** `src/components/Analytics.astro` (PORTABLE, rendered from
-`BaseLayout.astro`) renders the Cloudflare beacon only when `PUBLIC_CF_ANALYTICS_TOKEN` is set (it is
-not) and GA4 only when `PUBLIC_GA_ID` matches `G-[A-Z0-9]+`. `PUBLIC_GA_ID` is set to `G-JTX5TMPVQ0`
+`BaseLayout.astro`) renders the Cloudflare beacon only when `PUBLIC_CF_ANALYTICS_TOKEN` is set (it is,
+as a Workers Builds build variable since 2026-12-14; Web Analytics uses the manual JS snippet, so Cloudflare injects nothing at the edge) and GA4 only when `PUBLIC_GA_ID` matches `G-[A-Z0-9]+`. `PUBLIC_GA_ID` is set to `G-JTX5TMPVQ0`
 (GA4 property 557338771, in the Nixon Creative Studio account) as a **build** variable in Cloudflare
 Workers Builds; it is inlined at build time, so a runtime variable does nothing. GA4 fires only on
 `mas-monograms.com` and `www.`, so localhost and `*.workers.dev` never file hits. It also skips automated browsers (WebDriver, Lighthouse, PageSpeed, GTmetrix; starter PORTS card 96), so our own test sweeps never count as visitors. GA4 sets `_ga`

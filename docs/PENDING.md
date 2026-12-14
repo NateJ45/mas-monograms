@@ -19,10 +19,11 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
     has, swap her email in `kitConfig.staff` (`src/sanity/kit.config.ts`) for her Sanity user id.
   - **Publish webhook filter**: add `"studioWeek"` and `"previewShare"` to the "Rebuild live site" webhook's
     deny-list (sanity.io/manage, API, Webhooks), or every hand tick on Home rebuilds the site.
-  - **Visitors card**: create a Cloudflare Web Analytics site for mas-monograms.com, set the beacon token
-    as the `PUBLIC_CF_ANALYTICS_TOKEN` BUILD variable in Workers Builds (the site already renders the beacon
-    when it is set; it is not set in production), then on the Worker: secret `CF_ANALYTICS_TOKEN` (Account
-    Analytics: Read), vars `CF_ACCOUNT_ID` and `CF_WEB_ANALYTICS_SITE_TAG`. The Privacy page names Google
+  - **Visitors card**: Web Analytics for mas-monograms.com is on (switched from Automatic setup to the manual
+    JS snippet 2026-12-14) and `PUBLIC_CF_ANALYTICS_TOKEN` is set as a BUILD variable in Workers Builds, so the
+    site's own beacon renders (it skips automated browsers and local addresses, starter card 239). Still to do on
+    the Worker: secret `CF_ANALYTICS_TOKEN` (Account Analytics: Read), vars `CF_ACCOUNT_ID` and
+    `CF_WEB_ANALYTICS_SITE_TAG` (neither var is in `wrangler.jsonc` yet). The Privacy page names Google
     Analytics; add a line for Cloudflare Web Analytics (cookieless) in the same change.
   - **Messages (quote requests in the Studio)**: DONE 2026-10-30. D1 `mas-monograms-messages` created, bound as
     `CONTACT_DB` in `wrangler.jsonc`, both migrations applied `--remote`. Still to do: the Privacy page (a
