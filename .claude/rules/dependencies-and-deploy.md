@@ -18,6 +18,7 @@ Never bump one of the matched-set packages in isolation.
 9. **The Astro / adapter / wrangler / Sanity versions are a MATCHED SET. Do not
    bump one in isolation.** PORTS.md cards 10, 13 and 14 hold the reasons; the
    short version:
+   - **Current set since 2026-12-18 (starter PORTS.md card 240); it overrides any older number in this file:** `sanity` and `@sanity/vision` 7.1.0, `@sanity/astro` 4.1.2, `@sanity/client` 8.18.0, `@sanity/ui` 4.4.16, `@sanity/icons` 5.4.1, `@sanity/visual-editing` 6.2.1, `styled-components` 6.7.0, `astro` ^7.5.2, `@astrojs/cloudflare` 14.4.11, `wrangler` ~4.176.0, `typescript` 6. Sanity 7 nests its own `@sanity/ui` 5 alpha under `@sanity/sdk-react`: leave it, and count only the top-level copy. Do not take adapter 15 (new config format) or TypeScript 7 (Astro's checker refuses it).
    - `@astrojs/cloudflare` is pinned **exactly 14.2.4**, the last release whose
      wrangler peer range is compatible with the pin below (14.2.5 demands
      wrangler ^4.125.0, one minor from the 4.126 rejection).
