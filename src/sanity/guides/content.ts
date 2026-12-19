@@ -19,6 +19,7 @@
 
 import type { KitGuideBlock } from '../../lib/guide-wiki.ts';
 import type { FieldGuideMap, StudioTarget } from '../../lib/studio-kit.ts';
+import { GUIDE_SHOTS } from './shots.ts';
 import { startHereGuides } from './startHere.ts';
 import { weekGuides } from './week.ts';
 import { photoGuides } from './photos.ts';
@@ -81,6 +82,10 @@ export interface Guide {
   body: GuideBlock[];
 }
 
+/** A picture nobody has taken yet is left out, not drawn as a stand-in (shots.ts). */
+const taken = (block: GuideBlock): boolean =>
+  block.kind !== 'shot' || !block.key || block.key in GUIDE_SHOTS;
+
 export const guides: Guide[] = [
   ...startHereGuides,
   ...weekGuides,
@@ -94,7 +99,7 @@ export const guides: Guide[] = [
   ...brandAndPrintGuides,
   ...troubleGuides,
   ...aboutGuides,
-];
+].map((guide) => ({ ...guide, body: guide.body.filter(taken) }));
 
 /** "Help for this page": which guides each kind of thing shows, most useful first. */
 export const GUIDES_FOR_TYPE: Record<string, string[]> = {

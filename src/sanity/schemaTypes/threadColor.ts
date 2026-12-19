@@ -10,6 +10,7 @@ import { createElement } from 'react';
 import { defineType, defineField } from 'sanity';
 import { ColorWheelIcon } from '@sanity/icons/ColorWheel';
 import { PHOTO_WORDS } from './_copy';
+import { liveAddress, newAddress } from './_address';
 
 export const threadColor = defineType({
   name: 'threadColor',
@@ -76,6 +77,7 @@ export const threadColor = defineType({
       type: 'slug',
       description: 'Made from the color name. Press Generate if it is empty.',
       options: { source: 'name', maxLength: 50 },
+      validation: (Rule) => [Rule.custom(newAddress), Rule.custom(liveAddress).warning()],
     }),
 
     // ── Hidden: the chart does not show it (data kept) ───────────────────────

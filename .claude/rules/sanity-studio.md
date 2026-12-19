@@ -111,7 +111,7 @@ generate`), not from a `studio/` workspace.
     `words`, `seasons`, `fonts`, `getFoundMaps` + `getFoundSocial`, `brandAndPrint`, `trouble`, `about`), joined in
     `content.ts` with the sections, "Help for this page" (`GUIDES_FOR_TYPE`), the "How to" buttons
     (`GUIDE_FOR_FIELD`) and the house rules. `glossary.ts`: the words explained on hover. `outside.ts`: button
-    names that belong to Google, Facebook, Stripe or a phone. `shots.ts`: the pictures. All import with `.ts`
+    names that belong to Google, Facebook, Stripe or a phone. `shots.ts`: the pictures (a guide leaves out one with no entry). All import with `.ts`
     extensions (bare-Node tests).
     - **Only one piece is the site's own:** `components/useGuides.ts` puts `studioNotes.helpContact` ("Who to
       ask for help") at the top of the "Ask for help" guide, because a private contact cannot be in this repo.
@@ -174,6 +174,9 @@ generate`), not from a `studio/` workspace.
     `legalPage.slug`) instead of fbcm's PORTABLE `slugRedirect`: a category is a page she does not add or remove
     alone, and redirects would add a redirect list, a build reader and a Publish wrapper she cannot see. To
     change an address, Nathan patches the slug and adds `/<old> /<new> 301` to `public/_redirects` by hand.
+  - **Address rule (2026-12-19).** Every slug field uses `newAddress` and `liveAddress` from `schemaTypes/_address.ts`:
+    small letters, numbers and dashes, or Publish stops; an address already live only gets a note. Tested with
+    `public/_redirects` in `src/lib/address-rules.test.ts`, because one bad redirect line stops every deploy.
   - **"My brand kit" (Phase F, 2026-10-05).** `components/BrandKitPane.tsx`, registered as the top-bar tool
     `brand-kit` (`BrandKitTool`, `masTools`) AND the desk item `DESK.brandKit` (after the QR item), linked
     from Home's "Your pages". It replaced the old static `BrandKit.tsx` panel (deleted; its id
