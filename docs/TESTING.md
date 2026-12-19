@@ -56,6 +56,13 @@ Its sample documents are general ones, so photos, clearance and threads are empt
 `ci/sanity-snapshot.ndjson.gz` is put there for the run. Do not commit one: this repo's CI has no Sanity access on
 purpose. Run it after any change to the menu, Home, the tables or `worktable.css`.
 
+## Her picture lists (`tests/studio-picture-lists.spec.ts`, in `npm test`)
+
+Draws photos, font samples and thread swatches from the real `views.tsx` and `worktable.css`, then clicks the middle,
+the picture and the words of a tile with a real mouse at 1280 and 375. Added 2026-12-19, when a layer in the CSS
+took every click and no screenshot could show it. The link is drawn the way the shared table draws it; if
+`renderLink` in `src/sanity/interface/collections/CollectionPane.tsx` changes shape, change it here too.
+
 ## The live-preview check (manual, but do it)
 
 The preview stack is the one part of this repo that no automated gate covers, and
