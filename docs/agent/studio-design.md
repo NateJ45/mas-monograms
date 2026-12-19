@@ -301,3 +301,30 @@ The shared code has fixed shapes in a few places, so these parts of the design t
 - **The two "as a table" panes are gone**, and so are their ids: nothing in the Studio linked to them. A browser
   bookmark to one of them lands in Clearance and prices with nothing open beside it.
 - **Season pages and notices** keep one New button each; it asks which ready-made one to start from.
+
+## Starter cards 244 to 247 (2026-12-19)
+
+Brought in from the starter the same day. Settings and shared code are described in `docs/agent/studio-interface.md`.
+
+- **Card 244, keeps your place and shows your pages.** A menu link goes back to where she last was in that tool; screens
+  fade inside a View Transition; one title and one Publish; a card after Publish (Saved, Building, Live) and small
+  pictures of pages in the tables. Pictures are the live page in a same-origin frame, which `public/_headers` allows
+  with `frame-ancestors 'self'` (it has no `X-Frame-Options`). The switch is `pictures: false` in
+  `studioInterface.config.ts`.
+- **Card 245, one bad entry can never stop the site updating.** Every slug field uses `addressRule()`
+  (`src/sanity/addressRule.ts`), which replaced the site's own `schemaTypes/_address.ts` and its
+  `address-rules.test.ts` (that test also checked `public/_redirects`; the build's last step,
+  `scripts/check-deploy-files.mjs`, now takes out any `_redirects` or `_headers` line Cloudflare would refuse and names it
+  in the build log). `getStaticPaths` on the category, collection and legal pages filter with `buildableAddress`,
+  `sanityFetch` passes answers through `withoutGaps`, and the Checkup names untidy addresses
+  (`addressRules` in `kit.config.ts`, a route for each type with a page). This site has no `redirect` or `shortLink`
+  type, so `redirects.ts` and `short-links.ts` are copied only because the Checkup rules import them. CI runs
+  `npm run test:awkward` after the link check: one build from deliberately awkward content. Its copy of
+  `scripts/awkward-build.mjs` is a fork on purpose (no PORTABLE marker): the final "good redirect survives" check runs only
+  when there is a `redirect` type.
+- **Card 246.** `BaseLayout.astro` builds the tab title with `pageTitle()` (joined with " — ", as before, so no tab
+  changed); pages that show an entry's name use `firstText()`. Guides and tours say "the three dots at the bottom
+  right"; Publish is in the top bar on a computer and at the bottom on a phone.
+- **Card 247.** The site never had scheduled publishing, so only the copy came. Home's `Coming up` card is about notices
+  and seasons and stays. `src/sanity/urls.ts` now uses the browser's own address, then `site.url`, never localhost
+  (`src/lib/studio-site-url.test.ts`).

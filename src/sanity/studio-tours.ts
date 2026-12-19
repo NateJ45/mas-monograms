@@ -163,7 +163,7 @@ export const TOURS: TourDef[] = [
         title: 'Then Publish',
         short: 'Publish',
         meaning: 'publishing',
-        body: 'Press Publish at the top or at the bottom: they do the same thing. Your photo is on your website in about 2 to 3 minutes.',
+        body: 'Press Publish. It is in the bar at the top on a computer, and at the bottom on a phone. Your photo is on your website in about 2 to 3 minutes.',
       },
     ],
   },

@@ -27,7 +27,7 @@ import {
 } from './_copy';
 import { SEO_PREVIEW } from './_seoPreview';
 import { LockedAddressInput } from '../components/LockedAddressInput';
-import { liveAddress, newAddress } from './_address';
+import { addressRule } from '../addressRule';
 
 /** The alt box under a category photo: only asked for once there is a photo. */
 const altField = defineField({
@@ -71,11 +71,7 @@ export const itemCategory = defineType({
       // Phase D: locked once published (components/LockedAddressInput.tsx).
       components: { input: LockedAddressInput },
       group: 'content',
-      validation: (Rule) => [
-        Rule.required().error('Please press Generate so this item has a web address.'),
-        Rule.custom(newAddress),
-        Rule.custom(liveAddress).warning(),
-      ],
+      validation: addressRule(),
     }),
     defineField({
       name: 'eyebrow',

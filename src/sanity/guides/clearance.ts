@@ -124,7 +124,7 @@ export const clearanceGuides: Guide[] = [
         body: [
           {
             kind: 'p',
-            text: 'A few sold items show customers that your work sells. When you want one gone, open it, click the three dots beside `Publish` and choose `Move to Trash`. You can bring it back later.',
+            text: 'A few sold items show customers that your work sells. When you want one gone, open it, click the three dots at the bottom right and choose `Move to Trash`. You can bring it back later.',
           },
         ],
       },

@@ -27,11 +27,13 @@ import { site } from '@/data/site';
 import { getSiteSettings, getAllItemCategories } from '@/lib/queries';
 import { editField, editItem, editOther } from '@/lib/edit-target';
 import { loadCategory, type PageProps, type CategoryData } from '@/lib/page-data';
+import { buildableAddress } from '@/lib/web-address';
+import { firstText } from '@/lib/page-title';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const categories = await getAllItemCategories();
   return (categories ?? [])
-    .filter((cat: any) => cat?.slug?.current)
+    .filter((cat: any) => buildableAddress(cat?.slug?.current)) // one odd address never stops the build (card 245)
     .map((cat: any) => ({ params: { slug: cat.slug.current } }));
 };
 
@@ -78,7 +80,9 @@ const otherCategories = (allCategories ?? [])
   .sort((a: any, b: any) => b.galleryCount - a.galleryCount)
   .slice(0, 3);
 
-const title = category?.seoTitle ?? `${category.name} Embroidery — MAS Monograms`;
+const title =
+  firstText(category?.seoTitle) ??
+  `${firstText(category.name) ?? 'Shop'} Embroidery — MAS Monograms`;
 const description =
   category?.seoDescription ??
   `Custom embroidered ${category.name?.toLowerCase() ?? 'items'} from MAS Monograms in St. Matthews, SC. Personalized gifts and monograms.`;

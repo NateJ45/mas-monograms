@@ -29,6 +29,7 @@
 //   works exactly as before.
 
 import { createClient, type SanityClient } from '@sanity/client';
+import { withoutGaps } from './sanity-gaps.ts';
 import { createImageUrlBuilder } from '@sanity/image-url';
 import type { SanityImageSource } from '@sanity/image-url';
 
@@ -148,7 +149,8 @@ export async function sanityFetch<T>(
     return fallback;
   }
   try {
-    return await fetchWithRetry<T>(query, params);
+    // A link to a deleted document leaves a null in a list; one of those stops a build (card 245).
+    return withoutGaps(await fetchWithRetry<T>(query, params));
   } catch (err) {
     // A production build must not quietly ship placeholder content: if Sanity
     // is unreachable or refusing requests (a quota block, an outage), fail the

@@ -14,6 +14,7 @@
 import { defineType, defineField } from 'sanity';
 import { DocumentsIcon } from '@sanity/icons/Documents';
 import { SECTION_TYPES } from './sections';
+import { addressRule } from '../addressRule';
 
 // Every built-in route segment. A custom page slug may not match any of these.
 // Keep in sync with src/lib/reservedSlugs.ts.
@@ -69,15 +70,7 @@ export const page = defineType({
       description:
         'The end of the address, like "studio-tour" for example.com/studio-tour. Click Generate to make one from the title.',
       options: { source: 'title', maxLength: 96 },
-      validation: (Rule) =>
-        Rule.required().custom((slug) => {
-          const v = slug?.current;
-          if (!v) return 'Add a web address (click Generate).';
-          if (RESERVED_SLUGS.has(v))
-            return `"${v}" is already used by a built-in page. Pick a different address.`;
-          if (!/^[a-z0-9-]+$/.test(v)) return 'Use only lowercase letters, numbers, and dashes.';
-          return true;
-        }),
+      validation: addressRule({ reserved: RESERVED_SLUGS }),
     }),
     defineField({
       name: 'pageBuilder',

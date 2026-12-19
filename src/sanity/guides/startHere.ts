@@ -38,7 +38,7 @@ export const startHereGuides: Guide[] = [
             see: 'It is kept as you go. You do not need to save.',
           },
           {
-            text: 'Press `Publish`. There is one at the top and one at the bottom right, and they do the same thing.',
+            text: 'Press `Publish`. On a computer it is in the bar at the top; on a phone it is at the bottom.',
             see: 'A note says it is published. The line at the top right counts down while your website updates.',
           },
           {
@@ -206,7 +206,7 @@ export const startHereGuides: Guide[] = [
         body: [
           {
             kind: 'p',
-            text: 'If you have not typed anything, click something else in the menu and it is gone. If you have, click the three dots beside `Publish` and choose `Move to Trash`.',
+            text: 'If you have not typed anything, click something else in the menu and it is gone. If you have, click the three dots at the bottom right and choose `Move to Trash`.',
           },
         ],
       },
@@ -282,8 +282,8 @@ export const startHereGuides: Guide[] = [
           ['`Live`', 'What you see is on your website.'],
           ['`Draft`', 'You have changes that are not on your website yet.'],
           [
-            '`Publish`, at the top and at the bottom',
-            'Either one puts your changes on your website. It is gray when there is nothing to publish.',
+            '`Publish`, in the bar at the top (at the bottom on a phone)',
+            'It puts your changes on your website. It is gray when there is nothing to publish.',
           ],
           [
             '`History`',

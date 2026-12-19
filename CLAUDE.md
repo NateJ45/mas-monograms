@@ -52,7 +52,7 @@ Brief: `docs/superpowers/specs/2026-10-04-atelier-direction.md`.
 Run from the repo root. Node scripts are in `package.json`.
 
 - `npm run dev`: site at localhost:4321, Studio at localhost:4321/studio
-- `npm run build`: `prebuild` frees `dist`, then `astro build` via `scripts/with-workerd.mjs`
+- `npm run build`: `prebuild` frees `dist`, then `astro build` via `scripts/with-workerd.mjs`; the last step, `scripts/check-deploy-files.mjs`, drops any `_redirects`/`_headers` line Cloudflare would refuse. `npm run test:awkward` builds once from awkward content (CI runs it)
 - `npm run preview`: `wrangler dev -c dist/server/wrangler.json` on the last build (the only way to test SSR routes locally)
 - `npm run check`: `astro check && npm run lint`. `npm run check:full`: typegen + check + unit tests + build
 - `npm run typegen`: after ANY schema change, then commit `src/lib/sanity.types.ts`
@@ -175,7 +175,7 @@ The numbered gotchas keep their original numbers because code comments cite them
 - **`docs/PENDING.md`** — the authoritative registry of open patches and
   waiting-on-a-human items. Edit it in the same commit that opens or closes one.
 - **`docs/TESTING.md`** — which check covers what, and how to run each.
-- **`docs/agent/studio-design.md`**: the Studio interface (menu, Home, tables, editor, colors), built 2026-12-19 on starter card 241. Settings: `src/sanity/studioInterface.config.ts`; her own cards and CSS: `src/sanity/worktable/`; shared code, never edited here: `src/sanity/interface/` (`docs/agent/studio-interface.md`).
+- **`docs/agent/studio-design.md`**: the Studio interface (menu, Home, tables, editor, colors), built 2026-12-19 on starter cards 241, 244 to 247. Settings: `src/sanity/studioInterface.config.ts`; her own cards and CSS: `src/sanity/worktable/`; shared code, never edited here: `src/sanity/interface/` (`docs/agent/studio-interface.md`).
 - **`docs/agent/studio-plan.md`** — Mary Ann's weekly, monthly and seasonal jobs and the Studio surface for each; tours, welcome and What's new (`src/sanity/studio-tours.ts`, starter card 137) and Quick update jobs (`kit.config.ts`). The guides have no video clips (removed 2026-12-19). **`docs/agent/studio-guides.md`** (PORTABLE): how to write a guide. Hers are one file per section in `src/sanity/guides/`, with her word list in `glossary.ts`; house rules at the top of `content.ts`.
 - **`ncs-astro-sanity-starter/PORTS.md`** — the library of record for the shared
   build/QA plumbing this repo now carries. Files whose first lines say

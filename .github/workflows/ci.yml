@@ -188,6 +188,12 @@ jobs:
       - name: Check internal links
         run: npm run check:links
 
+      # One build from deliberately awkward content (PORTS.md card 245): odd addresses, empty
+      # sections, an entry with no title. It fails if the build stops or if Cloudflare would
+      # refuse a line of _redirects or _headers. Needs no secrets: it serves its own content.
+      - name: A build from awkward content
+        run: npm run test:awkward
+
   test:
     # Pinned (2026-10-30): ubuntu-latest moved to 26.04, where Playwright's
     # WebKit fails to launch, so every webkit-iphone test died. Unpin once

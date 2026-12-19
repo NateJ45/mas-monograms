@@ -38,8 +38,8 @@ import {
   bracketsLeft,
 } from './_copy';
 import { SEO_PREVIEW } from './_seoPreview';
-import { isReservedSlug } from '../../lib/reservedSlugs';
-import { liveAddress, newAddress } from './_address';
+import { RESERVED_SLUGS } from '../../lib/reservedSlugs';
+import { addressRule } from '../addressRule';
 
 export const collection = defineType({
   name: 'collection',
@@ -73,17 +73,7 @@ export const collection = defineType({
       description:
         'The end of the page address: mas-monograms.com/collections/this-part/. Press Generate to make it from the name. Once you have shared the link, leave it alone.',
       options: { source: 'name', maxLength: 60 },
-      validation: (Rule) => [
-        Rule.required()
-          .error('Please press Generate to give the page a web address.')
-          .custom((slug) =>
-            slug?.current && isReservedSlug(slug.current)
-              ? 'That address is already one of your pages. Please pick another.'
-              : true,
-          ),
-        Rule.custom(newAddress),
-        Rule.custom(liveAddress).warning(),
-      ],
+      validation: addressRule({ reserved: RESERVED_SLUGS }),
     }),
     defineField({
       name: 'eyebrow',

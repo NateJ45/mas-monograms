@@ -1,5 +1,6 @@
 ---
 import { internalHref } from '@/lib/internal-href';
+import { firstText, pageTitle } from '@/lib/page-title';
 // Foundation, edit with care
 // Site-wide layout. Provides:
 //   - <html lang>, document head, OG/Twitter meta
@@ -104,15 +105,14 @@ const globalOg = ogUrlFromImage(siteSettings?.seoImage);
 const resolvedOg = ogImage ?? perPageOg ?? routeOg ?? globalOg ?? site.assets.ogDefault;
 const absOg = resolvedOg.startsWith('http') ? resolvedOg : new URL(resolvedOg, site.url).toString();
 
-// Build the document title. If the editor-supplied seoTitle already contains
-// the brand name anywhere, use it verbatim. Otherwise append " — {site.name}"
-// so the tab + search-result line carries the brand. Strips a trailing suffix
-// once before evaluating so any legacy pre-baked suffix is handled.
-const brandSuffix = ` — ${site.name}`;
-const cleanTitle = title.endsWith(brandSuffix) ? title.slice(0, -brandSuffix.length) : title;
-const hasBrandInline = cleanTitle.toLowerCase().includes(site.name.toLowerCase());
-const fullTitle =
-  cleanTitle === site.name || hasBrandInline ? cleanTitle : `${cleanTitle} — ${site.name}`;
+// Build the document title with pageTitle() (src/lib/page-title.ts, PORTS.md card 246): the
+// site's name once on the end, joined by " — " as this site always has, a title that says the
+// name already left as it is, and no title at all gives the site's name.
+// A title that already says the name keeps its own mark too ("Fall | MAS Monograms").
+const givenTitle = firstText(title);
+const fullTitle = givenTitle?.toLowerCase().includes(site.name.toLowerCase())
+  ? givenTitle
+  : pageTitle(title, site.name).full;
 
 // Auto-inject LocalBusiness on every page when siteSettings is available.
 // Pages can still pass their own additional schemas (Service, FAQPage, BreadcrumbList).

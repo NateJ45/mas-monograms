@@ -12,6 +12,8 @@
 // Shape ported from ncs-astro-sanity-starter/src/sanity/urls.ts; the route table
 // itself is MAS Monograms', which is the per-site half.
 
+import { site } from '../data/site.ts';
+
 // -----------------------------------------------------------------------------
 // Env access that works in BOTH bundlers. The sanity CLI defines
 // process.env.SANITY_STUDIO_*; the EMBEDDED /studio (bundled by Astro/Vite) has
@@ -29,11 +31,15 @@ export const envVal = (...names: string[]): string | undefined => {
   return undefined;
 };
 
-// Base origin for "view it live" links out of the Studio. Defaults to the local
-// dev server; set SANITY_STUDIO_PREVIEW_URL (or PUBLIC_SITE_URL) to the real
-// origin to point them at the deployed site.
+// Base origin for "view it live" links out of the Studio. An explicit SANITY_STUDIO_PREVIEW_URL (or
+// PUBLIC_SITE_URL) wins. Otherwise the EMBEDDED /studio is served by the site itself, so the
+// browser's own origin is right on this computer and on the live site alike. Outside a browser
+// (the CLI, tests) it is the site's own address. It used to fall back to localhost:4321, which
+// live Studios then showed (PORTS.md card 247).
 export const SITE_URL_FOR_PREVIEW =
-  envVal('SANITY_STUDIO_PREVIEW_URL', 'PUBLIC_SITE_URL') || 'http://localhost:4321';
+  envVal('SANITY_STUDIO_PREVIEW_URL', 'PUBLIC_SITE_URL') ||
+  (typeof window !== 'undefined' && window.location?.origin) ||
+  site.url;
 
 // Map doc _type -> live-site PATH (no host). Singletons get a fixed path;
 // itemCategory builds its path from the slug. Returns null for types with no
