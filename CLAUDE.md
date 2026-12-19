@@ -177,7 +177,7 @@ The numbered gotchas keep their original numbers because code comments cite them
   waiting-on-a-human items. Edit it in the same commit that opens or closes one.
 - **`docs/TESTING.md`** — which check covers what, and how to run each.
 - **`docs/agent/studio-design.md`**: the Studio interface (menu, Home, tables, editor, colors), built 2026-12-19 on starter card 241. Settings: `src/sanity/studioInterface.config.ts`; her own cards and CSS: `src/sanity/worktable/`; shared code, never edited here: `src/sanity/interface/` (`docs/agent/studio-interface.md`).
-- **`docs/agent/studio-plan.md`** — Mary Ann's weekly, monthly and seasonal jobs and the Studio surface for each; tours, welcome and What's new (`src/sanity/studio-tours.ts`, starter card 137) and Quick update jobs (`kit.config.ts`). The guides have no video clips (removed 2026-12-19).
+- **`docs/agent/studio-plan.md`** — Mary Ann's weekly, monthly and seasonal jobs and the Studio surface for each; tours, welcome and What's new (`src/sanity/studio-tours.ts`, starter card 137) and Quick update jobs (`kit.config.ts`). The guides have no video clips (removed 2026-12-19). **`docs/agent/guide-audit.md`** (2026-12-19): which guides and tours are out of date, and the section tree for the wiki rewrite, which waits for the starter's layout.
 - **`ncs-astro-sanity-starter/PORTS.md`** — the library of record for the shared
   build/QA plumbing this repo now carries. Files whose first lines say
   `PORTABLE: canonical copy ...` are owned there, not here: change them in the
