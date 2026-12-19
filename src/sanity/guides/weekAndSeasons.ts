@@ -11,7 +11,6 @@
 //
 // Picture blocks ({ kind: 'shot', key }) are drawn from ./shots.ts. A key with
 // no capture yet draws the wireframe, so a guide never shows a hole.
-// Video notes: docs/agent/studio-videos.md (recorded in Phase B, card 137).
 // =============================================================================
 
 import type { Guide } from './types.ts';
@@ -260,7 +259,6 @@ export const weekAndSeasonGuides: Guide[] = [
     summary:
       'Tell customers the last day to order for Christmas, Mother’s Day, graduation or a wedding, across the top of every page. It comes down by itself.',
     time: 'About 2 minutes',
-    video: 'order-deadline',
     blocks: [
       {
         kind: 'steps',
@@ -298,7 +296,6 @@ export const weekAndSeasonGuides: Guide[] = [
     summary:
       'A vacation or a very busy week: a notice across the top says when you are back, so nobody thinks their request was lost.',
     time: 'About 2 minutes',
-    video: 'away-notice',
     blocks: [
       {
         kind: 'steps',

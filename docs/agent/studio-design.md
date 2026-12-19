@@ -121,7 +121,7 @@ narrower column of things to know.
    - **Last changes.** Five rows, with the status pill.
    - **Visitors.** The same numbers as today, and one calm line while it is not set up.
 5. **Your pages**, folded: every page, list and tool link in today's `kitConfig.pages`, so no old way in is lost.
-6. **Foot:** Site Guide, Ask Nathan, Show me around, What's new, Watch how it is done (when there are videos), and the
+6. **Foot:** Site Guide, Ask Nathan, Show me around, What's new, and the
    staff view switch for Nathan.
 
 On a phone: greeting (the banner's phone art, short), tags, Needs you, weekly list, hoops, website, then the rest.
@@ -252,7 +252,7 @@ Tick each one when checking the build.
 - **Form helpers:** locked addresses, Google preview, letter counts, "How to" chips, Help for this page, drag to
   reorder, starting templates, Unsplash, badges (Sold, Needs a photo, Add a short description for Google).
 - **Home:** the weekly list and hand ticks, quick actions, Fix-it findings, is it live, visitors, recent changes, Your
-  pages, videos, help, What's new, the welcome and the five tours.
+  pages, help, What's new, the welcome and the five tours.
 - **View rules:** staff view (no Report, no Delete, no Drafts menu), one publishing model, no Releases, Tasks or Comments,
   token sign-in.
 - **App:** the `/studio` splash, the install manifest and the offline page, the status line.

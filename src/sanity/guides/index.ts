@@ -65,8 +65,8 @@ export function searchGuides(query: string, guides: Guide[] = ALL_GUIDES): Guide
 
 // ── The Studio kit's view of the handbook (2026-10-18, card 128 2026-10-19) ──
 // The shared kit (src/sanity/kit/, starter PORTS.md cards 106, 110, 115, 128)
-// reads guides as { slug, category, title, lead, body, icon, diy }. Home's
-// "Watch how it is done" row and its search use these. The Site Guide tool and
+// reads guides as { slug, category, title, lead, body, icon, diy }. The
+// Studio's search uses these. The Site Guide tool and
 // the "Help for this page" panel show HER handbook (HelpPane and GuideView),
 // drawn in the kit's design language, because her guides carry more than the
 // kit's shape holds: what you will see after a step, the time and cost, what
@@ -88,7 +88,6 @@ export const KIT_GUIDES = ALL_GUIDES.map((g) => ({
   body: g.blocks as unknown[],
   icon: GUIDE_MEANINGS[g.icon],
   diy: BADGE_DIY[g.badge],
-  ...(g.video ? { video: g.video } : {}),
 }));
 
 /**
