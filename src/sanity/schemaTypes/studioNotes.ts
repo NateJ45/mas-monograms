@@ -22,7 +22,7 @@ export const studioNotes = defineType({
     // Phase B (2026-10-05): the Help page's "Still stuck? Ask ..." line reads
     // this. Studio-only, never shown on the website. Left empty, Help says
     // "the person who built your website" (HELP_CONTACT_FALLBACK in
-    // src/sanity/components/HelpPane.tsx). Nobody's details are pre-filled.
+    // src/sanity/components/useGuides.ts). Nobody's details are pre-filled.
     defineField({
       name: 'helpContact',
       title: 'Who to ask for help',

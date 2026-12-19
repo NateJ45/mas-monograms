@@ -29,7 +29,7 @@
 import type { KitConfig } from './kit/types';
 import { genericRules, type CheckupRule } from '../lib/studio-checkup';
 import { MAS_RULES } from './checkupRules';
-import { GUIDE_CATEGORIES, GUIDE_FOR_FIELD, GUIDES_FOR_TYPE, KIT_GUIDES } from './guides';
+import { GUIDE_CATEGORIES, GUIDE_FOR_FIELD, GUIDES_FOR_TYPE, guides } from './guides/content';
 import { makeGuideView } from './components/GuideView';
 import { envVal } from './urls';
 import { boardConfig } from '../config/board';
@@ -462,8 +462,10 @@ export const kitConfig: KitConfig = {
   },
 
   guide: {
-    guides: KIT_GUIDES,
+    guides,
     categories: GUIDE_CATEGORIES,
+    // The four the Site Guide's first page offers before anything else.
+    start: ['start-here', 'find-your-way', 'my-week', 'made-a-mistake'],
     view: makeGuideView,
     // "Help for this page": which guides each kind of thing shows.
     forType: GUIDES_FOR_TYPE,

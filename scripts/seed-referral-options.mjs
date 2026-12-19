@@ -1,7 +1,7 @@
 // scripts/seed-referral-options.mjs
 //
 // Adds the "how did you hear about me" answers the Get found handbook tells Mary
-// Ann about (src/sanity/guides/getFound.ts, 2026-10-05) to
+// Ann about (src/sanity/guides/getFoundMaps.ts, 2026-10-05) to
 // requestAQuotePage.referralOptions: Pinterest, Nextdoor, Google Maps and
 // "A QR code on a tag or card".
 //

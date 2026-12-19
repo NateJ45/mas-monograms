@@ -58,7 +58,7 @@ import { SINGLETON_TYPES, withEditorActions } from './src/sanity/editorActions';
 import { NOTICE_TEMPLATES, SEASON_TEMPLATES, STARTING_TEMPLATES } from './src/sanity/templates';
 import { QrCodeTool } from './src/sanity/components/QrCodeTool';
 import { BrandKitTool } from './src/sanity/components/BrandKitPane';
-import { HelpPane } from './src/sanity/components/HelpPane';
+import { SiteGuideTool } from './src/sanity/components/SiteGuideTool';
 import { ncsStudioKit } from './src/sanity/kit';
 import { kitConfig as siteKit } from './src/sanity/kit.config';
 import { studioInterface } from './src/sanity/interface';
@@ -117,16 +117,14 @@ const masTools = definePlugin({
 });
 
 /**
- * The Site Guide shows HER handbook (HelpPane: five quick answers, search,
- * guides by topic with the "can I do this myself?" badge, "Take me there"
- * cards, See also, Print). The kit's own guide list is a plainer view of the
- * same guides, so the handbook stands in for it; Home's "Site Guide" and "How
- * do I...?" buttons and "Help for this page" all still lead here. After the
- * kit, so the kit's tool exists to be swapped.
+ * The Site Guide is the kit's own since 2026-12-19 (starter card 242). This only swaps in
+ * SiteGuideTool, which adds "Who to ask" from My notes to the "Ask for help" guide, because
+ * a private contact cannot live in this public repo. After the kit, so its tool exists.
  */
 const masSiteGuide = definePlugin({
   name: 'mas-site-guide',
-  tools: (prev) => prev.map((t) => (t.name === 'site-guide' ? { ...t, component: HelpPane } : t)),
+  tools: (prev) =>
+    prev.map((t) => (t.name === 'site-guide' ? { ...t, component: SiteGuideTool } : t)),
 });
 
 /**
