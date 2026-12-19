@@ -152,11 +152,6 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
 
 ## Open: code work queued
 
-- **Field labels and help text in the Studio's forms are small again (found 2026-12-19).** They draw at
-  13px in Inter, not her larger Mulish (`src/sanity/readableTheme.ts`). The old editor does the same with the
-  new interface switched off, so the new interface did not cause it. Likely since Sanity 7.1 (2026-12-18), which
-  draws them with its own `sui-text-*` classes. The boxes she types in and the new menu, Home and lists are
-  still large. Probably the same on every site in the family, so fix it in the starter.
 - **Studio complete, Phase B (2026-10-19, branch `feat/studio-complete-b`): code, four videos and the shots done; signed-in checks left.** Card 137 resynced, tours wired (`src/sanity/studio-tours.ts`), Quick update has Mark sold, Change a price, Change a clearance price and a Messages link. Recorded with the pipeline and checked frame by frame: `change-a-price`, `order-deadline`, `away-notice` (registered in `src/sanity/guides/videos.ts`, on their guides and Home's row). `clearance-sold` is recorded and on its guide (2026-10-20, after starter card 141 made Quick update's yes/no a visible switch).
 
 - **Starter card 128 (Studio design language) adopted 2026-10-19; left: signed-in checks and real guide
@@ -264,6 +259,9 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
 
 ## Recently closed
 
+- **Small field labels in the Studio's forms, closed 2026-12-19.** Sanity 7.1 draws labels and help text with its own
+  fixed 13px Inter. The shared `src/lib/studio-field-text.ts` (starter card 241) gives them her font, colors and
+  larger size, and its test fails if a Sanity upgrade renames what it relies on.
 - 2026-10-27: Auburn port run (starter cards 186 to 198), taken where they fit this shop. Phone action bar
   ("I reply within 1 business day" + Request a Quote, Site Settings > Top menu), metric-matched Fraunces
   fallback faces, the new sync-check, the page-weight budget spec, the regex-backslash guard, and the
