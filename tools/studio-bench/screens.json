@@ -13,5 +13,7 @@
   "quick": "quick-update",
   "qr": "qr-codes",
   "kit": "brand-kit",
-  "trash": "structure/trash"
+  "trash": "structure/trash",
+  "editor": "structure/photos;galleryItem;photo-0",
+  "clearanceEditor": "structure/clearance-and-prices;clearanceItem;clr-0"
 }

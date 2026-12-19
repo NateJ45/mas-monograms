@@ -115,7 +115,9 @@ const isMediaType = (id: string) => id.startsWith('media.');
  * form. The id IS the document id, which is what makes edit links land here.
  */
 function page(S: StructureBuilder, type: string): ListItemBuilder {
-  return S.documentListItem().id(type).schemaType(type);
+  // The title is for the menu, the crumbs and the back links; the row itself shows the preview.
+  const title = S.context.schema.get(type)?.title ?? type;
+  return S.documentListItem().id(type).schemaType(type).title(title);
 }
 
 /** A list of one type, drawn as a table. Its id is the type's name, which is what makes it one. */
