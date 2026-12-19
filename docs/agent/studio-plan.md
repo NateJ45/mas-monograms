@@ -57,7 +57,7 @@ brand kit for print. Each has a guide in the Site Guide and a link on Home's "Yo
 - **Edit on the page**: click the words on the real page.
 - **Messages**: every quote request, with New, Needs a person, Replied and Spam.
 - **Site Guide**: a guide for every job above (see the table below), "How to" chips beside the boxes she gets wrong
-  (`GUIDE_FOR_FIELD` in `src/sanity/guides/index.ts`), and "Help for this page" beside each kind of document.
+  (`GUIDE_FOR_FIELD` in `src/sanity/guides/content.ts`), and "Help for this page" beside each kind of document.
 - **Checkup**, **QR codes**, **My brand kit**, **Trash**.
 
 ## Guides per job, and what each needs
@@ -65,24 +65,24 @@ brand kit for print. Each has a guide in the Site Guide and a link on Home's "Yo
 `shot` means a capture in `src/sanity/guides/shots.ts`. The guides have no clips (removed 2026-12-19: they showed the
 old Studio).
 
-| Job                       | Guide                        | Picture                                    | Video |
-| ------------------------- | ---------------------------- | ------------------------------------------ | ----- |
-| The week                  | `my-week`                    | `home-weekly`                              |       |
-| Quick update on the phone | `quick-update`               | `quick-update-tiles`                       | yes   |
-| Photo from the phone      | `photo-from-phone`           | `post-photo-form`                          |       |
-| Photo at a computer       | `add-a-photo`                | `photo-new-form`                           | yes   |
-| Quote requests            | `quote-requests`             | `messages-list` (Phase B, sample messages) | yes   |
-| Order deadline            | `order-deadline`             | `deadline-form`                            | yes   |
-| Away notice               | `away-notice`                | `away-form`                                |       |
-| The year                  | `my-year`                    |                                            |       |
-| Mark sold                 | `clearance-sold`             | `clearance-sold-switch`                    | yes   |
-| Add a clearance item      | `clearance-add`              | `clearance-new-form`                       |       |
-| Change a price            | `change-a-price`             | `price-tag-form`                           | yes   |
-| Notice (full editor)      | `notice`                     | `notice-templates`                         |       |
-| Publish and the wait      | `start-here`                 | `publish-button`                           | yes   |
-| Questions                 | `questions`                  | `question-form`                            |       |
-| Fonts and threads         | `add-a-font`, `add-a-thread` |                                            |       |
-| Everything else           | the existing 40-odd guides   |                                            |       |
+| Job                       | Guide                        | Picture              |
+| ------------------------- | ---------------------------- | -------------------- |
+| The week                  | `my-week`                    | `home-weekly`        |
+| Quick update on the phone | `quick-update`               | `quick-update-tiles` |
+| Photo from the phone      | `photo-from-phone`           | `post-photo-form`    |
+| Photo at a computer       | `add-a-photo`                | `photo-new-form`     |
+| Quote requests            | `quote-requests`             |                      |
+| Order deadline            | `order-deadline`             | `deadline-form`      |
+| Away notice               | `away-notice`                | `away-form`          |
+| The year                  | `my-year`                    |                      |
+| Mark sold                 | `clearance-sold`             |                      |
+| Add a clearance item      | `clearance-add`              | `clearance-new-form` |
+| Change a price            | `change-a-price`             | `price-tag-form`     |
+| Notice (full editor)      | `notice`                     | `notice-templates`   |
+| Publish and the wait      | `start-here`                 | `publish-button`     |
+| Questions                 | `add-a-question`             | `question-form`      |
+| Fonts and threads         | `add-a-font`, `add-a-thread` |                      |
+| Everything else           | the rest of the Site Guide   |                      |
 
 Tours, the welcome and What's new are data in `src/sanity/studio-tours.ts`, passed to the kit as `tours`, `welcome` and `whatsNew`.
 

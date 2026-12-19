@@ -127,7 +127,7 @@ test('no new Studio file for Mary Ann contains an em-dash', () => {
     '../sanity/checkupRules.ts',
     '../sanity/studioEdges.config.ts',
     '../sanity/tables.config.ts',
-    '../sanity/components/HelpPane.tsx',
+    '../sanity/components/SiteGuideTool.tsx',
     '../sanity/components/documentBadges.tsx',
     '../sanity/schemaTypes/_copy.ts',
   ]) {

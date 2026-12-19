@@ -21,7 +21,8 @@ import {
   sizeText,
   type PlacementId,
 } from '../../lib/qr/placements';
-import { guideById } from '../guides';
+import { guides } from '../guides/content';
+import { findGuide } from '../../lib/studio-look';
 import { printPageHtml } from '../../lib/qr/print';
 import { type QrBackground } from '../../lib/qr/svg';
 import { parseWebAddress } from '../../lib/qr/url';
@@ -60,7 +61,7 @@ const SOCIAL_FIELD: StudioTarget = { doc: 'siteSettings', field: 'socialLinks' }
 const REVIEW_FIELD: StudioTarget = { doc: 'siteSettings', field: 'googleReviewUrl' };
 
 /** The title of the review guide, from the handbook itself (never a stale copy). */
-const reviewGuideTitle = guideById(REVIEW_GUIDE_ID)?.title ?? null;
+const reviewGuideTitle = findGuide(guides, REVIEW_GUIDE_ID)?.title ?? null;
 
 const PLATFORM: Partial<Record<DestinationId, string>> = {
   facebook: 'Facebook',

@@ -53,7 +53,7 @@ generate`), not from a `studio/` workspace.
   | `StudioLayout`: open on Welcome, tour, hide Drafts      | Home is the first tool; the kit's tour (`tourSteps`, her words); staff view hides Drafts and Releases                                                             |
   | `StudioTour` (key `mas-studio-tour-v1`)                 | the kit's tour, once per Sanity user per browser (she sees it once more)                                                                                          |
   | "What needs attention" (`CheckupTool`, `CHECKS`)        | the Checkup tool and Home's Fix-it list: generic rules + her six in `src/sanity/checkupRules.ts`                                                                  |
-  | Help (how do I...?) pane, guides                        | the Site Guide tool, still HER handbook (`HelpPane`, swapped in by `masSiteGuide` in sanity.config)                                                               |
+  | Help (how do I...?) pane, guides                        | the Site Guide tool, the kit's own wiki since 2026-12-19 (card 242); `masSiteGuide` adds only her contact line                                                    |
   | Move to Trash / Bring it back (`actions/trash.tsx`)     | the kit's Trash (same snapshot model, same words; `trashTypes` = the six lists)                                                                                   |
   | Publish note ("2 to 3 minutes")                         | the kit's note after Publish + the status line counting down (`typicalUpdateMinutes: 3`)                                                                          |
   | `buildLegacyTheme` Heirloom Coast + `readableFonts`     | the kit theme from `brand/brand.config.json` + her ramp (`readableTheme.ts`)                                                                                      |
@@ -105,21 +105,24 @@ generate`), not from a `studio/` workspace.
     (`scripts/lib/array-types.mjs` picks it: the only object member, else the most specific member whose
     fields cover the item). **Every seed or import script must write `_type` on every object it puts in an
     array**; the audit is what proves it.
-  - **Phase B handbook (2026-10-05).** Guides are typed repo DATA in `src/sanity/guides/`: `types.ts` (shape:
-    category, id, title, icon, badge "You can do this yourself" / "Mostly yourself" / "Check with Nathan
-    first", summary, time, optional cost and "before you start", blocks h/p/steps (with "what you will see")/
-    bullets/path ("Take me there": a `StudioTarget` or `{url}` for an outside site)/callout tip|careful|why/
-    seealso, and never-shown `maintenance` notes), `iconNames.ts` + `icons.ts` (a Record, so a missing icon is
-    a compile error), `content.ts` (editing guides), `getFound.ts`, `brandAndPrint.ts`, aggregated by
-    `index.ts` (`ALL_GUIDES`, `searchGuides`). Guide files import with `.ts` extensions (bare-Node tests).
-    `components/GuideView.tsx` renders them inside `HelpPane`, the Site Guide tool (`site-guide`): search, "Guides by topic", the open guide, "Print this guide" (a plain-HTML copy
-    portalled to `#mas-guide-print` plus a print stylesheet). `src/lib/studio-guides.test.ts` checks every
-    target against the desk, schema and tools, every `backticked` click name in the editing guides against
-    the real Studio names (including the kit's), the audit's `JARGON` list, badges, times, see-also ids and
-    the "Help for this page" map (`GUIDES_FOR_TYPE` in `guides/index.ts`; `KIT_GUIDES` is the same guides
-    in the kit's shape, and `makeGuideView` draws one guide in that panel). "My notes and ideas" > "My notes"
-    (`studioNotes`, `DESK.notes`) holds `helpContact`, which the Site Guide shows. The old `studioGuide` is
-    off the desk (kept); StudioPlaybook ("Ideas to grow your studio") sits beside My notes.
+  - **The Site Guide (2026-12-19, starter cards 242 and 243).** Her guides are typed repo DATA in
+    `src/sanity/guides/`, drawn by the kit's shared wiki (`src/sanity/kit/guide/`, never edited here). How to
+    write one: `docs/agent/studio-guides.md`. One file per section (`startHere`, `week`, `photos`, `clearance`,
+    `words`, `seasons`, `fonts`, `getFoundMaps` + `getFoundSocial`, `brandAndPrint`, `trouble`, `about`), joined in
+    `content.ts` with the sections, "Help for this page" (`GUIDES_FOR_TYPE`), the "How to" buttons
+    (`GUIDE_FOR_FIELD`) and the house rules. `glossary.ts`: the words explained on hover. `outside.ts`: button
+    names that belong to Google, Facebook, Stripe or a phone. `shots.ts`: the pictures (a guide leaves out one with no entry). All import with `.ts`
+    extensions (bare-Node tests).
+    - **Only one piece is the site's own:** `components/useGuides.ts` puts `studioNotes.helpContact` ("Who to
+      ask for help") at the top of the "Ask for help" guide, because a private contact cannot be in this repo.
+      `SiteGuideTool.tsx` and `GuideView.tsx` use it. Empty, the guide just says Nathan.
+    - **Tests:** `guide-wording.test.ts` (every `backticked` name exists in the Studio), `studio-guides.test.ts`
+      (links, headings, sections), both PORTABLE; `guide-site.test.ts` (hers: "Take me there" targets, no
+      "draft" or developer word in a sentence, every old guide address still opens one). Renaming or joining a
+      guide: put its old slug in `was`.
+    - **Dates:** `checked` on an outside step is the day that website's own help pages were last read.
+    - **Larger text** in the help panel: the end of `src/sanity/worktable/worktable.css`.
+    - The old `studioGuide` is off the desk (kept); StudioPlaybook ("Ideas to grow your studio") sits beside My notes.
   - **The Checkup** (was "What needs attention", Phase B). The kit's `CheckupTool` and Home's Fix-it list
     run ONE fetch of every content document through `kitConfig.checkup.rules`: the kit's generic rules
     (pictures with no description, pages with no Google description, links to removed things, changes
@@ -171,6 +174,9 @@ generate`), not from a `studio/` workspace.
     `legalPage.slug`) instead of fbcm's PORTABLE `slugRedirect`: a category is a page she does not add or remove
     alone, and redirects would add a redirect list, a build reader and a Publish wrapper she cannot see. To
     change an address, Nathan patches the slug and adds `/<old> /<new> 301` to `public/_redirects` by hand.
+  - **Address rule (2026-12-19).** Every slug field uses `newAddress` and `liveAddress` from `schemaTypes/_address.ts`:
+    small letters, numbers and dashes, or Publish stops; an address already live only gets a note. Tested with
+    `public/_redirects` in `src/lib/address-rules.test.ts`, because one bad redirect line stops every deploy.
   - **"My brand kit" (Phase F, 2026-10-05).** `components/BrandKitPane.tsx`, registered as the top-bar tool
     `brand-kit` (`BrandKitTool`, `masTools`) AND the desk item `DESK.brandKit` (after the QR item), linked
     from Home's "Your pages". It replaced the old static `BrandKit.tsx` panel (deleted; its id

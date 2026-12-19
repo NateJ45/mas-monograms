@@ -31,7 +31,8 @@ import {
 import { buildQrSvg, escapeXml, qrColoursOk, QR_COLOURS } from './svg.ts';
 import { campaignTag, monthTag, parseWebAddress, qrLink, SITE_ORIGIN } from './url.ts';
 import { QR_COPY, REVIEW_GUIDE_ID } from '../../sanity/qrCopy.ts';
-import { guideById } from '../../sanity/guides/index.ts';
+import { guides } from '../../sanity/guides/content.ts';
+import { findGuide } from '../studio-look.ts';
 import { JARGON } from '../../../scripts/audit-studio.mjs';
 
 // jsqr ships CommonJS; under Node's ESM loader the function can sit one level down.
@@ -419,7 +420,7 @@ test('the review help matches Google and names a guide that exists', () => {
   // Read reviews > Get more reviews > Copy.
   assert.match(QR_COPY.review.how, /Read reviews, then Get more reviews, then Copy/);
   assert.doesNotMatch(QR_COPY.review.how, /Ask for reviews/);
-  const guide = guideById(REVIEW_GUIDE_ID);
+  const guide = findGuide(guides, REVIEW_GUIDE_ID);
   assert.ok(guide, `no handbook guide "${REVIEW_GUIDE_ID}"`);
   assert.match(QR_COPY.review.guideIntro, /\{guide\}/);
 });

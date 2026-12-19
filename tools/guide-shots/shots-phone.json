@@ -1,0 +1,26 @@
+{
+  "base": "http://localhost:4321/kit-harness/studio",
+  "viewport": { "width": 400, "height": 860 },
+  "shots": [
+    {
+      "key": "quick-update-tiles",
+      "path": "/quick-update",
+      "waitFor": "[data-tour=\"quick-list\"]"
+    },
+    {
+      "key": "deadline-form",
+      "path": "/quick-update",
+      "steps": [{ "do": "click", "target": "[data-quick=\"deadline\"]" }]
+    },
+    {
+      "key": "away-form",
+      "path": "/quick-update",
+      "steps": [{ "do": "click", "target": "[data-quick=\"away\"]" }]
+    },
+    {
+      "key": "post-photo-form",
+      "path": "/quick-update",
+      "steps": [{ "do": "click", "target": "[data-quick=\"post-photo\"]" }]
+    }
+  ]
+}

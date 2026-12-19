@@ -22,10 +22,10 @@ export interface ChoiceCopy {
 
 /**
  * The handbook guide that explains the Google review link
- * (src/sanity/guides/getFound.ts). Its title is read from the guide itself, so
+ * (src/sanity/guides/getFoundMaps.ts). Its title is read from the guide itself, so
  * the button can never name a guide that is not there; qr.test.ts checks it.
  */
-export const REVIEW_GUIDE_ID = 'google-business-profile';
+export const REVIEW_GUIDE_ID = 'google-listing-upkeep';
 
 export const QR_COPY = {
   toolTitle: 'Make a QR code',

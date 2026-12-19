@@ -26,8 +26,7 @@ Brief: `docs/superpowers/specs/2026-10-04-atelier-direction.md`.
   season pages (`/collections/<slug>/`) and the notice across the top for her seasons. Rebuilt for
   her 2026-10-05 (PR #85, spec `docs/superpowers/specs/2026-10-05-studio-direction.md`, phases A to F all
   live): Welcome pane and first-visit tour, a desk built around her jobs (explicit pane ids), plain-language
-  forms, Edit on the real pages, a repo-data handbook (`src/sanity/guides`: 26 editing + 18 Get found
-  guides), "What needs attention", a QR tool, a brand kit with ZIP, Trash instead of Delete, drag-to-reorder,
+  forms, Edit on the real pages, a Site Guide as repo data (`src/sanity/guides`, rewritten 2026-12-19), "What needs attention", a QR tool, a brand kit with ZIP, Trash instead of Delete, drag-to-reorder,
   Google preview, share link, locked addresses. **Publish goes live in 2 to 3 minutes** through a Sanity
   webhook ("Rebuild live site") to a Cloudflare deploy hook ("Sanity content publish"), wired 2026-10-05
   (`docs/08`); before that nothing she published ever deployed. Nathan is the Help-page contact
@@ -177,7 +176,7 @@ The numbered gotchas keep their original numbers because code comments cite them
   waiting-on-a-human items. Edit it in the same commit that opens or closes one.
 - **`docs/TESTING.md`** — which check covers what, and how to run each.
 - **`docs/agent/studio-design.md`**: the Studio interface (menu, Home, tables, editor, colors), built 2026-12-19 on starter card 241. Settings: `src/sanity/studioInterface.config.ts`; her own cards and CSS: `src/sanity/worktable/`; shared code, never edited here: `src/sanity/interface/` (`docs/agent/studio-interface.md`).
-- **`docs/agent/studio-plan.md`** — Mary Ann's weekly, monthly and seasonal jobs and the Studio surface for each; tours, welcome and What's new (`src/sanity/studio-tours.ts`, starter card 137) and Quick update jobs (`kit.config.ts`). The guides have no video clips (removed 2026-12-19). **`docs/agent/guide-audit.md`** (2026-12-19): which guides and tours are out of date, and the section tree for the wiki rewrite, which waits for the starter's layout.
+- **`docs/agent/studio-plan.md`** — Mary Ann's weekly, monthly and seasonal jobs and the Studio surface for each; tours, welcome and What's new (`src/sanity/studio-tours.ts`, starter card 137) and Quick update jobs (`kit.config.ts`). The guides have no video clips (removed 2026-12-19). **`docs/agent/studio-guides.md`** (PORTABLE): how to write a guide. Hers are one file per section in `src/sanity/guides/`, with her word list in `glossary.ts`; house rules at the top of `content.ts`.
 - **`ncs-astro-sanity-starter/PORTS.md`** — the library of record for the shared
   build/QA plumbing this repo now carries. Files whose first lines say
   `PORTABLE: canonical copy ...` are owned there, not here: change them in the
