@@ -39,7 +39,7 @@ import { resolve } from './src/sanity/resolve';
 import { PreviewNavigator } from './src/sanity/components/PreviewNavigator';
 import { envVal } from './src/sanity/urls';
 import { StudioIcon } from './src/sanity/components/StudioIdentity';
-import { seedLightScheme } from './src/sanity/studioTheme';
+import { buildStudioTheme, seedLightScheme } from './src/sanity/studioTheme';
 import { buildReadableStudioTheme } from './src/sanity/readableTheme';
 import {
   studioLook,
@@ -60,7 +60,9 @@ import { QrCodeTool } from './src/sanity/components/QrCodeTool';
 import { BrandKitTool } from './src/sanity/components/BrandKitPane';
 import { HelpPane } from './src/sanity/components/HelpPane';
 import { ncsStudioKit } from './src/sanity/kit';
-import { kitConfig } from './src/sanity/kit.config';
+import { kitConfig as siteKit } from './src/sanity/kit.config';
+import { studioInterface } from './src/sanity/interface';
+import { studioInterfaceConfig } from './src/sanity/studioInterface.config';
 import { ncsWorkflowTools } from './src/sanity/workflow';
 import { brandIcon, brandIcons, withBrandPreviews } from './src/sanity/brandIcons';
 
@@ -145,6 +147,35 @@ const CREATE_MENU = [
   'itemCategory',
 ];
 
+/**
+ * The interface around all of it (2026-12-19, starter PORTS.md card 241): the side menu, the calm
+ * Home, lists as tables and the two-column editor, dressed as her worktable in
+ * src/sanity/studioInterface.config.ts. Turning it off there (enabled: false) brings back the
+ * Studio of before, whole.
+ *
+ * It gets the kit's PLAIN theme and enlarges its own text by type.scale; Sanity's forms take her
+ * larger type from studioTheme (below, `theme`). Handing it studioTheme would enlarge twice.
+ */
+const studio = studioInterface(studioInterfaceConfig, {
+  kit: siteKit,
+  desk: deskStructure,
+  theme: buildStudioTheme(STUDIO_FONTS),
+  singletons: SINGLETON_TYPES,
+  navbar: StudioWordmarkNavbar,
+  navigator: PreviewNavigator,
+});
+const kitConfig = studio.kit;
+
+/**
+ * The "new" buttons that name only a type (a table's button, "Add one" in an empty list) start
+ * from the same ready-made words as her Create menu.
+ */
+const DEFAULT_START: Record<string, string> = {
+  galleryItem: 'new-photo',
+  clearanceItem: 'new-clearance-item',
+  faqItem: 'new-question',
+};
+
 export default defineConfig({
   name: 'mas-monograms-studio',
   // The site's own name and mark (card 110): `title` is brand.config.json
@@ -152,10 +183,10 @@ export default defineConfig({
   title: brand.name,
   icon: StudioIcon,
   subtitle: wording.subtitle,
-  i18n: { bundles: wording.bundles },
-  // The wordmark beside the icon. At the ROOT on purpose: the root's
-  // middleware sits innermost, right around Sanity's bar (StudioLook.tsx).
-  studio: { components: { navbar: StudioWordmarkNavbar } },
+  i18n: { bundles: [...wording.bundles, ...studio.bundles] },
+  // At the ROOT on purpose: the root's middleware sits innermost, right around
+  // Sanity's bar.
+  studio: { components: { navbar: studio.navbar } },
 
   // Always sign in by token, never by cookie. The kit's /api/studio/* routes
   // (Messages, Visitors, Earlier versions, deploy status) are sent the session
@@ -187,8 +218,10 @@ export default defineConfig({
 
   plugins: [
     structureTool({
-      structure: deskStructure,
+      structure: studio.structure,
     }),
+    // The editor: its bar and the side cards. Before presentationTool.
+    ...studio.editorPlugins,
     // Click-to-edit live preview against the Studio-only /preview/* routes
     // (src/sanity/resolve.ts and src/pages/preview/). previewMode only sets
     // `enable`; exiting is a plain link to /api/draft-mode/disable. REQUIRES the
@@ -200,13 +233,7 @@ export default defineConfig({
         initial: '/preview',
         previewMode: { enable: '/api/draft-mode/enable/' },
       },
-      components: {
-        unstable_navigator: {
-          component: PreviewNavigator,
-          minWidth: 160,
-          maxWidth: 280,
-        },
-      },
+      components: studio.preview,
     }),
     unsplashImageAsset(),
     media(),
@@ -223,6 +250,8 @@ export default defineConfig({
     // panes (card 117). No "Share a preview" here: she already has "Copy a
     // link..." (src/sanity/actions/shareLink.tsx), see docs/PENDING.md.
     ncsWorkflowTools({ shareTypes: [] }),
+    // "Ready to publish" and the focused desk. Straight before the kit.
+    ...studio.beforeKit,
     // The Studio kit (src/sanity/kit/, settings in src/sanity/kit.config.ts).
     // KEEP IT LAST of the tool plugins: its tools reducer orders every tool and
     // applies the staff view. See docs/agent/studio-kit.md.
@@ -231,15 +260,23 @@ export default defineConfig({
     masSiteGuide(),
     // Icons by meaning on every tool and plugin type (card 119). After the kit.
     brandIcons(),
+    // The menu and the bar. Last, so they see every tool.
+    ...studio.last,
   ],
 
   schema: {
     // Portable Text styles drawn in the site's fonts (card 116); every document
     // type gets its icon and a picture in list rows (card 119).
-    types: withBrandPreviews(withEditorTypography(schemaTypes, STUDIO_FONTS)),
+    types: withBrandPreviews(studio.types(withEditorTypography(schemaTypes, STUDIO_FONTS))),
     // Phase A: ready-made starting points for a new photo, clearance item and
     // question (src/sanity/templates.ts).
-    templates: (prev) => [...prev, ...STARTING_TEMPLATES],
+    templates: (prev) => [
+      ...prev.map((t) => {
+        const start = STARTING_TEMPLATES.find((s) => s.id === DEFAULT_START[t.id]);
+        return start ? { ...t, value: start.value } : t;
+      }),
+      ...STARTING_TEMPLATES,
+    ],
   },
 
   document: {
@@ -247,6 +284,7 @@ export default defineConfig({
     // description for Google), after Sanity's own.
     badges: (prev) => [...prev, ...documentBadges],
     comments: { enabled: false },
+    inspectors: (prev) => studio.inspectors(prev),
     newDocumentOptions: (prev, { creationContext }) => {
       // 'global' is the "+ Create" menu in the top bar: only what she makes.
       if (creationContext.type === 'global') {
@@ -262,6 +300,6 @@ export default defineConfig({
     // Singleton rules, Undo, Redo and "Copy a link...": src/sanity/editorActions.ts.
     // The kit (a plugin, so it runs first) has already added the note after
     // Publish and Move to Trash.
-    actions: (prev, { schemaType }) => withEditorActions(schemaType, prev),
+    actions: (prev, { schemaType }) => studio.actions(withEditorActions(schemaType, prev)),
   },
 });

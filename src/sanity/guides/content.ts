@@ -78,7 +78,7 @@ const coreGuides: Guide[] = [
           },
           {
             text: 'When it looks right, press `Publish` at the bottom right.',
-            see: 'A small note says it is published, and the line under the top bar counts down while your website updates.',
+            see: 'A small note says it is published, and the line at the top counts down while your website updates.',
           },
           {
             text: 'Wait 2 or 3 minutes, then refresh your website.',
@@ -96,12 +96,12 @@ const coreGuides: Guide[] = [
       { kind: 'h', text: 'Getting back to the start' },
       {
         kind: 'p',
-        text: 'Click `Home` at the left of the bar along the top whenever you feel lost. It has big buttons for the jobs you do most, your weekly 15 minutes, and says whether your last change is on your website yet.',
+        text: 'Click `Home` at the top of the menu whenever you feel lost. It has a tag for the jobs you do most, your weekly 15 minutes, and says whether your last change is on your website yet.',
       },
       {
         kind: 'path',
         label: 'Open Home',
-        detail: 'The first word in the bar along the top',
+        detail: 'The first word in the menu',
         to: { tool: 'home' },
       },
       { kind: 'seealso', ids: ['find-your-way', 'undo-a-change', 'nothing-happened'] },
@@ -113,34 +113,37 @@ const coreGuides: Guide[] = [
     title: 'Finding your way around',
     icon: 'list',
     badge: 'You can do this yourself',
-    summary: 'What is in the menu on the left and the bar at the top, in plain words.',
+    summary: 'What is in the menu on the left, in plain words.',
     time: 'About 3 minutes to read',
     blocks: [
-      { kind: 'h', text: 'The bar along the top' },
+      {
+        kind: 'p',
+        text: 'Everything is in the menu on the left. On your phone, press the menu button to open it.',
+      },
+      { kind: 'h', text: 'The screens' },
       {
         kind: 'bullets',
         items: [
-          '`Home` opens first: big buttons for the jobs you do most, your weekly 15 minutes, and anything worth fixing.',
-          '`Edit my content` is the menu on the left and the boxes you type in.',
+          '`Home` opens first: a tag for each job you do most, your weekly 15 minutes, and anything worth fixing.',
+          '`Edit my content` is all your lists and pages, with the boxes you type in.',
           '`Edit on the page` shows your website. You can click words on it and change them right there.',
           '`Messages` lists the quote requests people send from your website, once Nathan has switched it on. They still come to your email too.',
           '`My photo library` shows every photo you have ever added, in one place.',
           '`Site Guide` is these guides and the quick answers. You can print any of them.',
           '`Checkup` looks over your website and lists anything worth fixing, like a photo with no description.',
-          '`Make a QR code` and `My brand kit` are there too. They are also in the menu on the left.',
+          '`Make a QR code` and `My brand kit`: a QR code for your tags and cards, and your logo, colors and fonts.',
         ],
       },
-      { kind: 'h', text: 'The menu on the left' },
+      { kind: 'h', text: 'Your lists and pages' },
       {
         kind: 'bullets',
         items: [
           '`My business details`: your phone number, email, address, hours and the menus.',
           '`Pages on my website`: the words on every page, one page at a time.',
-          '`Photos of my work`: your gallery photos, in the same order as on your website. Drag a photo up or down to move it.',
+          '`Photos of my work`: your gallery photos, shown in hoops. `Put photos in order` is where you drag them.',
           '`Clearance and prices`: your clearance items and the price tags on your Pricing page.',
           '`Fonts, threads and categories`: your embroidery fonts, thread colors and shop categories.',
           '`Questions and answers`: the questions on your How It Works and Pricing pages.',
-          '`Make a QR code` and `My brand kit`: a QR code for your tags and cards, and your logo, colors and fonts.',
           '`My notes and ideas`: your own notes, who to ask for help, and ideas to grow your studio.',
           '`Trash (bring things back)`: anything you moved to Trash. Open one and press `Bring it back`.',
         ],
@@ -149,22 +152,22 @@ const coreGuides: Guide[] = [
         kind: 'callout',
         tone: 'tip',
         title: 'Lists you can put in order',
-        text: 'When a list says "drag to put them in the order you want" at the top, you can drag the rows to change the order on your website. See "Put my photos in the order I want".',
+        text: 'Lists you can drag have a link that starts with "Put", for example `Put photos in order`. Open it and drag the rows to change the order on your website. See "Put my photos in the order I want".',
       },
       {
         kind: 'steps',
         items: [
           {
             text: 'Click an item in the menu on the left.',
-            see: 'A new column opens beside it with what is inside.',
+            see: 'What is inside opens beside the menu.',
           },
           {
-            text: 'Click the thing you want in that new column.',
-            see: 'Its boxes open on the right, ready to type in.',
+            text: 'Click the thing you want.',
+            see: 'Its boxes open, ready to type in.',
           },
           {
-            text: 'To go back, click a different item in the menu on the left, or click `Home` in the bar along the top.',
-            see: 'The columns change to match what you clicked. Nothing is lost.',
+            text: 'To go back, click a different item in the menu on the left, or click `Home`.',
+            see: 'The screen changes to match what you clicked. Nothing is lost.',
           },
         ],
       },
@@ -237,7 +240,7 @@ const coreGuides: Guide[] = [
         kind: 'steps',
         items: [
           {
-            text: 'Click `Edit on the page` in the bar at the top of the Studio.',
+            text: 'Click `Edit on the page` in the menu on the left.',
             see: 'Your website appears, with a list of your pages beside it.',
           },
           {
@@ -553,7 +556,7 @@ const coreGuides: Guide[] = [
         kind: 'steps',
         items: [
           {
-            text: 'Click `Questions and answers`, then the + button at the top of the list (`Add a question`).',
+            text: 'Click `Questions and answers`, then the button `Add a question`.',
             see: 'A new question opens with words in [square brackets] to replace.',
           },
           {
@@ -592,8 +595,8 @@ const coreGuides: Guide[] = [
         kind: 'steps',
         items: [
           {
-            text: 'Click `Gift guides and seasons` in the menu on the left, then the + button at the top of the list.',
-            see: 'A short list of ready-made pages, one for each season. Pick the one you want.',
+            text: 'Click `Gift guides and seasons` in the menu on the left, then `Start a season page`.',
+            see: 'Ready-made pages, one for each season. Pick the one you want.',
           },
           {
             text: 'Fill in the words in [square brackets]: a few words about it, and the date to order by.',
@@ -667,7 +670,7 @@ const coreGuides: Guide[] = [
         kind: 'steps',
         items: [
           {
-            text: 'Click `Notices across the top` in the menu on the left, then the + button at the top of the list.',
+            text: 'Click `Notices across the top` in the menu on the left, then `Put up a notice`.',
             see: 'Ready-made notices: an order-by date for a holiday, new clearance items, and a week away.',
           },
           {
@@ -791,7 +794,7 @@ const coreGuides: Guide[] = [
         kind: 'steps',
         items: [
           {
-            text: 'On `Home`, click `Add a photo of my work`. (Or click `Photos of my work` in the menu, then the + button at the top, `Add a photo of my work`.)',
+            text: 'On `Home`, click `Add a photo of my work`. (Or click `Photos of my work` in the menu, then the button `Add a photo of my work`.)',
             see: 'A new, empty photo opens.',
           },
           {
@@ -845,7 +848,7 @@ const coreGuides: Guide[] = [
         kind: 'steps',
         items: [
           {
-            text: 'Click `Photos of my work` in the menu on the left.',
+            text: 'Click `Photos of my work` in the menu on the left, then `Put photos in order`.',
             see: 'Your photos in the same order as your Style Gallery. The top of the list says "drag to put them in the order you want".',
           },
           {
@@ -872,7 +875,7 @@ const coreGuides: Guide[] = [
         kind: 'callout',
         tone: 'tip',
         title: 'Other lists you can drag',
-        text: '`Clearance items for sale`, `Price tags on the Pricing page`, `Questions and answers`, `Embroidery fonts` and `Shop categories (Hats, Totes...)` work the same way. Thread colors are sorted by color for you.',
+        text: '`Put clearance in order`, `Put price tags in order`, `Put questions in order`, `Put fonts in order` and `Put shop categories in order` work the same way. Thread colors are sorted by color for you.',
       },
       { kind: 'path', label: 'Open Photos of my work', to: { pane: 'photos' } },
       { kind: 'seealso', ids: ['add-a-photo'] },
@@ -1007,7 +1010,7 @@ const coreGuides: Guide[] = [
         kind: 'steps',
         items: [
           {
-            text: 'Click `Clearance and prices`, then `Clearance items for sale`, then the + button at the top of the list (`Add a clearance item`).',
+            text: 'Click `Clearance and prices`, then `Clearance items for sale`, then the button `Add a clearance item`.',
             see: 'A new item opens with words in [square brackets] to replace.',
           },
           {
@@ -1063,7 +1066,7 @@ const coreGuides: Guide[] = [
         items: [
           {
             text: 'Click `Clearance and prices`, then `Clearance items for sale`.',
-            see: 'Your clearance items. Sold ones say so.',
+            see: 'The items that are for sale now. Sold ones are under the word Sold at the top.',
           },
           {
             text: 'Click the item that sold.',
@@ -1183,7 +1186,7 @@ const coreGuides: Guide[] = [
         kind: 'steps',
         items: [
           {
-            text: 'Click `Fonts, threads and categories`, then `Embroidery fonts`, then the + button at the top of the list (`Add a font`).',
+            text: 'Click `Fonts, threads and categories`, then `Embroidery fonts`, then the button `Add a font`.',
             see: 'A new, empty font.',
           },
           {
@@ -1222,7 +1225,7 @@ const coreGuides: Guide[] = [
         kind: 'steps',
         items: [
           {
-            text: 'Click `Fonts, threads and categories`, then `Thread colors`, then the + button at the top of the list.',
+            text: 'Click `Fonts, threads and categories`, then `Thread colors`, then the button `Add a thread color`.',
             see: 'A new, empty thread color.',
           },
           {
@@ -1270,7 +1273,7 @@ const coreGuides: Guide[] = [
         kind: 'steps',
         items: [
           {
-            text: 'Click `Fonts, threads and categories`, then `Shop categories (Hats, Totes...)`, then the + button (`Add a shop category`).',
+            text: 'Click `Fonts, threads and categories`, then `Shop categories (Hats, Totes...)`, then the button `Add a shop category`.',
             see: 'A new, empty category with tabs along the top.',
           },
           {

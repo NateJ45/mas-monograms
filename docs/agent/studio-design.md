@@ -1,6 +1,7 @@
 # Mary Ann's Studio: the interface design
 
-Written 2026-12-18. **Status: a design, not built yet.** It takes the new family Studio interface (grouped side menu,
+Written 2026-12-18, **built 2026-12-19** (starter card 241). What differs from this page is under "What was built
+differently" at the end; the settings are in `src/sanity/studioInterface.config.ts`. It takes the new family Studio interface (grouped side menu,
 calm Home, content as tables, focused editor), which was first built for another site and is being made shared in the
 starter, and works out what it should be for this one. Who edits and what they do is in `docs/agent/studio-plan.md`;
 this file says what the screen looks like and where everything goes.
@@ -283,3 +284,21 @@ Nothing here needs a new dependency, a schema change, a new Cloudflare resource 
 6. A Home whose card order and columns are the site's, with the weekly list and one card of the site's own.
 7. A publish watch that works from `/build-info.json` alone.
 8. `pricingTier` and `threadColor` able to stay in one column.
+
+## What was built differently (2026-12-19)
+
+The shared code has fixed shapes in a few places, so these parts of the design took its form:
+
+- **One extra column in each table.** Photos show the kind of item; clearance shows the price, what it was and how many
+  are left in one line; questions show where they appear. The other columns in the Lists table are one press away, in
+  the editor.
+- **"Sold" is not in a table row's menu.** It is in Quick update, on a Home tag and at the top of the editor.
+- **Home's two columns are even-handed** (the shared "split"), not a wide one beside a narrow one.
+- **Built-in tab names are the shared ones** (Drafts, not "Not published"). Her own tabs use her words.
+- **Dragging.** Each list that can be dragged sits beside its table as "Put ... in order", and keeps its old id
+  (`clearance-items`, `price-tags`, `fonts`, `categories`). Photos and questions got new ids for it, because
+  their old ids (`photos`, `questions`) now open the folder with the table.
+- **The two "as a table" panes are gone**, and so are their ids: nothing in the Studio linked to them. A browser
+  bookmark to one of them lands in Clearance and prices with nothing open beside it.
+- **Season pages and notices** start from a screen of cards ("Start a season page", "Put up a notice"), since a table's
+  New button makes one kind of thing only.

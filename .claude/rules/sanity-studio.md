@@ -68,7 +68,7 @@ generate`), not from a `studio/` workspace.
   publishing model, a Create menu of only the things she makes. Mary Ann is in `kitConfig.staff` (her public email until her
   invitation is accepted and her user id can replace it). The desk (`src/sanity/structure.ts`, wrapped in
   `staffDesk`): My business details, Pages on my website (legal pages inside), Photos of my work, Clearance and
-  prices (with two table panes), Fonts, threads and categories, Questions and answers, Gift guides and seasons
+  prices, Fonts, threads and categories, Questions and answers, Gift guides and seasons
   (`DESK.collections`), Notices across the top (`DESK.notices`), Make a QR code, My
   brand kit, My notes and ideas, Trash. **Every pane has an explicit `.id()`**, and the ids anything links
   to live in `DESK` (`src/sanity/studioTargets.ts`); a derived id comes from the title and breaks deep
@@ -188,6 +188,23 @@ generate`), not from a `studio/` workspace.
     WOFF2s into static TTFs in `scripts/assets/brand-kit-fonts/`. Tests: `src/lib/brand-kit.test.ts` (hex vs
     `globals.css`, exact pixel sizes, PDF page sizes, ZIP contents vs served files, deterministic ZIP writer,
     `_headers` rules, JARGON and no em-dash); `npm run audit:studio` section 6 scans the kit's words.
+- **The interface: "the worktable" (2026-12-19, starter card 241).** A side menu, a calm Home, lists as tables and a
+  two-column editor, all from `src/sanity/interface/` (PORTABLE, never edited here; guide
+  `docs/agent/studio-interface.md`). Where this page says "top bar", read "the menu".
+  - **Hers:** `src/sanity/studioInterface.config.ts` (menu, colors, Home, editor cards, last looks) and
+    `src/sanity/worktable/` (`collections.ts` = every list's names, tabs and column; `HomeCards`, `views` = hoops,
+    font samples, thread cards; `panes` = the page board and the season and notice starting points;
+    `worktable.css`). Why it looks like this: `docs/agent/studio-design.md`.
+  - **A desk item is a table only when its id is its type's name** (`table()` in `structure.ts`). It comes first in its
+    folder; the drag list sits beside it as "Put ... in order". `collections`, `notices`, `photos` and `questions`
+    are folders now, with the ids they always had.
+  - **Type size:** the interface enlarges its own text (`type.scale: 1.2`) and gets the kit's PLAIN theme; Sanity's
+    forms use `studioTheme` (readableTheme.ts). Passing `studioTheme` to `studioInterface()` would enlarge twice.
+  - **A table's New button names only a type**, so `DEFAULT_START` in `sanity.config.ts` gives those types her
+    ready-made starting words.
+  - Look at it without signing in: `node tools/studio-bench/shoot.mjs` (screens in `tools/studio-bench/screens.json`,
+    pictures in `.studio-shots/`, git-ignored). See `docs/TESTING.md`.
+  - Off switch: `enabled: false` in the config brings back the kit's own Home and bar.
 - A note on `npx sanity build`: it writes to `./dist` by default, which would clobber the
   Astro build. The Studio is built by `astro build`, so there is no `studio:build` script.
   A standalone bundle needs an explicit dir: `npx sanity build .studio-dist`.

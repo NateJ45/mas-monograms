@@ -18,7 +18,7 @@
 //                                      her handbook (HelpPane, sanity.config.ts)
 //   Move to Trash, Bring it back    -> the kit's Trash (same model, same words)
 //   "Published, 2 to 3 minutes"     -> the kit's note after Publish and the
-//                                      status line under the top bar
+//                                      status line by her account button
 // The full map is in .claude/rules/sanity-studio.md.
 //
 // The repo is public: no private contacts here. Her email below is the one her
@@ -116,7 +116,7 @@ export const kitConfig: KitConfig = {
     'qr-codes',
     'brand-kit',
   ],
-  // Her words for the top bar since 2026-10-05, kept so nothing she learned
+  // Her words for the tools since 2026-10-05, kept so nothing she learned
   // moves. Sanity-plugin-media has no title option, hence media here too.
   toolTitles: {
     structure: 'Edit my content',
@@ -161,7 +161,7 @@ export const kitConfig: KitConfig = {
       title: 'Mark anything that sold',
       detail: 'Any clearance item with none left gets Sold turned on, so its Buy button goes away.',
       query: `count(*[_type == "clearanceItem" && ${PUBLISHED} && sold != true && quantityAvailable == 0]) == 0`,
-      target: { pane: `${DESK.clearance};${DESK.clearanceItems}` },
+      target: { pane: `${DESK.clearance};${DESK.clearanceTable}` },
       targetLabel: 'Open my clearance items',
     },
     {
@@ -511,13 +511,13 @@ export const kitConfig: KitConfig = {
         { title: 'Photos of my work', target: { pane: DESK.photos } },
         {
           title: 'Clearance items for sale',
-          target: { pane: `${DESK.clearance};${DESK.clearanceItems}` },
+          target: { pane: `${DESK.clearance};${DESK.clearanceTable}` },
         },
         {
           title: 'Price tags on the Pricing page',
-          target: { pane: `${DESK.clearance};${DESK.priceTags}` },
+          target: { pane: `${DESK.clearance};${DESK.priceTable}` },
         },
-        { title: 'Embroidery fonts', target: { pane: `${DESK.reference};${DESK.fonts}` } },
+        { title: 'Embroidery fonts', target: { pane: `${DESK.reference};${DESK.fontTable}` } },
         { title: 'Thread colors', target: { pane: `${DESK.reference};${DESK.threads}` } },
         { title: 'Questions and answers', target: { pane: DESK.questions } },
       ],
@@ -607,13 +607,13 @@ export const kitConfig: KitConfig = {
     {
       title: 'Mark a clearance item sold, or add one',
       detail: 'Open one and turn on Sold, or press + to add a new one.',
-      target: { pane: `${DESK.clearance};${DESK.clearanceItems}` },
+      target: { pane: `${DESK.clearance};${DESK.clearanceTable}` },
       icon: typeIcon('clearanceItem'),
     },
     {
       title: 'Change a price',
       detail: 'The price tags on your Pricing page. Open one, change the number, then Publish.',
-      target: { pane: `${DESK.clearance};${DESK.priceTags}` },
+      target: { pane: `${DESK.clearance};${DESK.priceTable}` },
       icon: typeIcon('pricingTier'),
     },
     {

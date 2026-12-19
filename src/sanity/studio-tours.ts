@@ -27,10 +27,10 @@ export const TOURS: TourDef[] = [
       },
       {
         anchor: 'home-quick-actions',
-        title: 'Your big buttons',
-        short: 'Buttons',
+        title: 'Your tags',
+        short: 'Tags',
         meaning: 'post',
-        body: 'Add a photo, mark something sold, change a price, see your quote requests. Each one opens the right place.',
+        body: 'One tag for each job you do most: add a photo, mark something sold, change a price, see your quote requests. Each one opens the right place.',
       },
       {
         anchor: 'home-this-week',
@@ -47,21 +47,21 @@ export const TOURS: TourDef[] = [
         body: 'After you press Publish, this says when your change is live. It takes about 2 to 3 minutes.',
       },
       {
-        anchor: 'tool:quick-update',
+        anchor: 'tool-quick-update',
         title: 'Quick update, for your phone',
         short: 'Quick update',
         meaning: 'quickUpdate',
         body: 'A photo of your work, a sold sign, a new price, a notice or a week away, in a few presses.',
       },
       {
-        anchor: 'tool:structure',
+        anchor: 'tool-structure',
         title: 'Edit my content',
         short: 'Content',
         meaning: 'content',
-        body: 'All your lists: photos, clearance, prices, fonts, threads, questions and notices. Drag to put them in order.',
+        body: 'All your lists: photos, clearance, prices, fonts, threads, questions and notices. The ones you use most are in this menu too.',
       },
       {
-        anchor: 'tool:site-guide',
+        anchor: 'tool-site-guide',
         title: 'Help is always here',
         short: 'Help',
         meaning: 'help',
@@ -173,7 +173,7 @@ export const TOURS: TourDef[] = [
     role: 'staff',
     steps: [
       {
-        anchor: 'tool:messages',
+        anchor: 'tool-messages',
         goTo: { tool: 'home' },
         title: 'Every request in one list',
         short: 'Messages',
@@ -203,6 +203,16 @@ export const WELCOME: WelcomeConfig = {
 };
 
 export const WHATS_NEW: WhatsNewEntry[] = [
+  {
+    date: '2026-12-19',
+    title: 'Your Studio has a new look',
+    items: [
+      'Everything is in one menu down the left side now, with your own jobs at the top. All the names are the same.',
+      'Your photos show as a wall of hoops, and your fonts and threads as samples.',
+      'To drag things into order, open the list and press Put in order, for example Put photos in order.',
+    ],
+    tour: 'first-run',
+  },
   {
     date: '2026-10-19',
     title: 'New in your Studio',

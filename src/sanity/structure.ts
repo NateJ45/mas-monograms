@@ -4,21 +4,29 @@
 // docs/superpowers/specs/2026-10-05-studio-direction.md, principle 1). Since
 // 2026-10-18 the Studio opens on the shared kit's Home tool (big buttons, her
 // weekly 15 minutes, the Fix-it list), which replaced the old Welcome pane;
-// the Checkup and the Site Guide are top-bar tools.
+// the Checkup and the Site Guide are tools in the menu.
 //
 //   My business details           phone, email, address, hours, menus, footer
 //   Pages on my website           every page, as a visitor thinks of them,
 //                                 with the legal pages INSIDE (no stray entry)
 //   ─
-//   Photos of my work             the gallery photos, in site order (drag)
-//   Clearance and prices          clearance items and the price tags (drag)
-//   Fonts, threads and categories the reference lists (fonts, categories drag)
-//   Questions and answers         the FAQ (drag)
+//   Photos of my work             the gallery photos
+//   Clearance and prices          clearance items and the price tags
+//   Questions and answers         the FAQ
+//   Gift guides and seasons       season pages, and the ready-made ones
+//   Notices across the top        notices, and the ready-made ones
+//   Fonts, threads and categories the reference lists
 //   ─
-//   Make a QR code                the QR tool (also in the top bar)
-//   My brand kit                  logos, colors, fonts (also in the top bar)
+//   Make a QR code                the QR tool (also a tool of its own)
+//   My brand kit                  logos, colors, fonts (also a tool of its own)
 //   My notes and ideas            her notes (studioNotes) and "Ideas to grow"
 //   Trash (bring things back)     what "Move to Trash" took off (the kit's)
+//
+// TABLES AND DRAG LISTS (2026-12-19, starter card 241). S.documentTypeListItem(type), whose id is
+// the type's own name, is drawn as a table by the shared interface; its words and columns are in
+// worktable/collections.ts. The lists she puts in order by dragging sit beside it as "Put ... in
+// order", because a table cannot be dragged. The table comes FIRST in its folder: that is where
+// the folder opens, and where an editor's back link goes.
 //
 // THE ID RULE. Every pane has an explicit `.id()`, and the ids live in DESK
 // (./studioTargets.ts) wherever anything links to them. A list item with no
@@ -49,16 +57,14 @@ import BusinessOverview from './components/BusinessOverview';
 import { BrandKitPane } from './components/BrandKitPane';
 import StudioPlaybook from './components/StudioPlaybook';
 import { staffDesk } from './kit/shared';
-import { emptyAwareList } from './kit/emptyList';
 import { trashListItem } from './kit/trash';
 import { kitConfig } from './kit.config';
 import { brandIcon, typeIcon } from './brandIcons';
-import { tableListItem } from './workflow';
-import { TABLES } from './tables.config';
+import { NoticeStarter, PagesBoard, SeasonStarter } from './worktable/panes';
+import { COLLECTIONS } from './worktable/collections';
 import { STAFF_TYPE, WEEK_TYPE } from '../lib/studio-kit';
 import { TRASH_TYPE } from '../lib/studio-trash';
 import { SHARE_RECORD_TYPE } from '../lib/preview-share';
-import { NOTICE_TEMPLATES, SEASON_TEMPLATES } from './templates';
 
 /**
  * Every type the desk places on purpose. The safety net at the bottom lists
@@ -112,31 +118,11 @@ function page(S: StructureBuilder, type: string): ListItemBuilder {
   return S.documentListItem().id(type).schemaType(type);
 }
 
-/** A list of one type, with its own pane id, sort and "+" starting point. */
-function list(
-  S: StructureBuilder,
-  opts: {
-    id: string;
-    type: string;
-    title: string;
-    icon: ComponentType;
-    newestFirst?: boolean;
-    template?: string;
-  },
-): ListItemBuilder {
-  let child = S.documentTypeList(opts.type).id(`${opts.id}-list`).title(opts.title);
-  if (opts.newestFirst) {
-    child = child.defaultOrdering([{ field: '_createdAt', direction: 'desc' }]);
-  }
-  if (opts.template) {
-    child = child.initialValueTemplates([S.initialValueTemplateItem(opts.template)]);
-  }
-  return S.listItem()
-    .id(opts.id)
-    .title(opts.title)
-    .icon(opts.icon)
-    .schemaType(opts.type)
-    .child(child);
+/** A list of one type, drawn as a table. Its id is the type's name, which is what makes it one. */
+function table(S: StructureBuilder, type: string): ListItemBuilder {
+  return S.documentTypeListItem(type)
+    .title(COLLECTIONS[type]?.title ?? type)
+    .icon(typeIcon(type));
 }
 
 /** Her words at the top of every drag-to-reorder list. */
@@ -193,10 +179,6 @@ function dragList(
   return item;
 }
 
-/** One table pane per entry in tables.config.ts for this type (beside the normal list). */
-const tablesFor = (S: StructureBuilder, type: string) =>
-  TABLES.filter((t) => t.type === type).map((t) => tableListItem(S, t));
-
 // The staff view (Mary Ann) hides the panes in kitConfig.staffHiddenPanes
 // (src/sanity/kit/shared.tsx, staffDesk); everyone else sees all of it.
 export const deskStructure = (S: StructureBuilder, context: StructureResolverContext) =>
@@ -238,6 +220,12 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
             .id('pages-list')
             .title('Pages on my website')
             .items([
+              // Where the folder opens on a computer (content.homes in studioInterface.config.ts).
+              S.listItem()
+                .id(DESK.pagesBoard)
+                .title('All my pages')
+                .icon(brandIcon('pages'))
+                .child(S.component(PagesBoard).id(DESK.pagesBoard).title('Pages on my website')),
               page(S, 'homePage'),
               page(S, 'shopIndexPage'),
               page(S, 'styleGalleryPage'),
@@ -254,14 +242,16 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
               S.divider().title('Pages people see now and then'),
               page(S, 'thankYouPage'),
               page(S, 'notFoundPage'),
-              emptyAwareList(S, context, {
-                id: DESK.legal,
-                type: 'legalPage',
-                title: 'Privacy, terms and other legal pages',
-                icon: typeIcon('legalPage'),
-                explain:
-                  'Your privacy policy and any other legal pages. Adding a new one is a job for Nathan.',
-              }),
+              S.listItem()
+                .id(DESK.legal)
+                .title('Privacy, terms and other legal pages')
+                .icon(typeIcon('legalPage'))
+                .child(
+                  S.list()
+                    .id('legal-pages-list')
+                    .title('Privacy, terms and other legal pages')
+                    .items([table(S, 'legalPage')]),
+                ),
             ]),
         ),
 
@@ -272,14 +262,26 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
       // first on the site), and she drags a row to move a photo. A new photo
       // starts at the END, as it did with the old "99" position. Each row shows
       // the photo itself and its words (galleryItem's preview).
-      dragList(S, context, {
-        id: DESK.photos,
-        type: 'galleryItem',
-        title: 'Photos of my work',
-        icon: typeIcon('galleryItem'),
-        template: 'new-photo',
-        addLabel: 'Add a photo of my work',
-      }),
+      S.listItem()
+        .id(DESK.photos)
+        .title('Photos of my work')
+        .icon(typeIcon('galleryItem'))
+        .child(
+          S.list()
+            .id('photos-list')
+            .title('Photos of my work')
+            .items([
+              table(S, 'galleryItem'),
+              dragList(S, context, {
+                id: DESK.photosOrder,
+                type: 'galleryItem',
+                title: 'Put photos in order',
+                icon: typeIcon('galleryItem'),
+                template: 'new-photo',
+                addLabel: 'Add a photo of my work',
+              }),
+            ]),
+        ),
 
       // ── Clearance and prices ────────────────────────────────────────────────
       S.listItem()
@@ -291,23 +293,23 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
             .id('clearance-and-prices-list')
             .title('Clearance and prices')
             .items([
+              table(S, 'clearanceItem'),
+              table(S, 'pricingTier'),
               dragList(S, context, {
                 id: DESK.clearanceItems,
                 type: 'clearanceItem',
-                title: 'Clearance items for sale',
+                title: 'Put clearance in order',
                 icon: typeIcon('clearanceItem'),
                 template: 'new-clearance-item',
                 addLabel: 'Add a clearance item',
               }),
-              ...tablesFor(S, 'clearanceItem'),
               dragList(S, context, {
                 id: DESK.priceTags,
                 type: 'pricingTier',
-                title: 'Price tags on the Pricing page',
+                title: 'Put price tags in order',
                 icon: typeIcon('pricingTier'),
                 addLabel: 'Add a price tag',
               }),
-              ...tablesFor(S, 'pricingTier'),
             ]),
         ),
 
@@ -321,28 +323,25 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
             .id('fonts-threads-categories-list')
             .title('Fonts, threads and categories')
             .items([
-              dragList(S, context, {
-                id: DESK.fonts,
-                type: 'font',
-                title: 'Embroidery fonts',
-                icon: typeIcon('font'),
-                addLabel: 'Add a font',
-              }),
+              table(S, 'font'),
               // NOT draggable: the Thread Color Chart sorts the colors by hue in
               // code (src/components/thread/threadData.ts, sortThreads), so a
               // dragged order would never show on the site.
-              list(S, {
-                id: DESK.threads,
-                type: 'threadColor',
-                title: 'Thread colors',
-                icon: typeIcon('threadColor'),
+              table(S, 'threadColor'),
+              table(S, 'itemCategory'),
+              dragList(S, context, {
+                id: DESK.fonts,
+                type: 'font',
+                title: 'Put fonts in order',
+                icon: typeIcon('font'),
+                addLabel: 'Add a font',
               }),
               // Draggable (the order of the Shop by Item cards and the home page
               // circles); making or removing a category is still a job for Nathan.
               dragList(S, context, {
                 id: DESK.categories,
                 type: 'itemCategory',
-                title: 'Shop categories (Hats, Totes...)',
+                title: 'Put shop categories in order',
                 icon: typeIcon('itemCategory'),
                 addLabel: 'Add a shop category',
               }),
@@ -350,54 +349,72 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
         ),
 
       // ── Questions and answers ───────────────────────────────────────────────
-      dragList(S, context, {
-        id: DESK.questions,
-        type: 'faqItem',
-        title: 'Questions and answers',
-        icon: typeIcon('faqItem'),
-        template: 'new-question',
-        addLabel: 'Add a question',
-      }),
+      S.listItem()
+        .id(DESK.questions)
+        .title('Questions and answers')
+        .icon(typeIcon('faqItem'))
+        .child(
+          S.list()
+            .id('questions-list')
+            .title('Questions and answers')
+            .items([
+              table(S, 'faqItem'),
+              dragList(S, context, {
+                id: DESK.questionsOrder,
+                type: 'faqItem',
+                title: 'Put questions in order',
+                icon: typeIcon('faqItem'),
+                template: 'new-question',
+                addLabel: 'Add a question',
+              }),
+            ]),
+        ),
 
       // ── The seasons of her shop (2026-10-18) ────────────────────────────────
-      // Gift guides and season pages (/collections/<address>/), newest first,
-      // with a "+" that offers one starting point per season; and the notices
-      // across the top of every page, ending soonest first.
-      emptyAwareList(S, context, {
-        id: DESK.collections,
-        type: 'collection',
-        title: 'Gift guides and seasons',
-        icon: typeIcon('collection'),
-        explain:
-          'A page of your work for one season or occasion: a Christmas gift guide, wedding season, graduation, back to school. Each starts from a ready-made page with your words to fill in.',
-        createLabel: 'Make the first one',
-        list: (S) =>
-          S.documentTypeList('collection')
+      // Gift guides and season pages (/collections/<address>/), and the notices
+      // across the top of every page. Beside each list, its ready-made starting
+      // points (templates.ts) as cards, so a new one is never an empty form.
+      S.listItem()
+        .id(DESK.collections)
+        .title('Gift guides and seasons')
+        .icon(typeIcon('collection'))
+        .child(
+          S.list()
             .id('collections-list')
             .title('Gift guides and seasons')
-            .defaultOrdering([{ field: '_createdAt', direction: 'desc' }])
-            .initialValueTemplates(SEASON_TEMPLATES.map((id) => S.initialValueTemplateItem(id))),
-      }),
-      emptyAwareList(S, context, {
-        id: DESK.notices,
-        type: 'announcement',
-        title: 'Notices across the top',
-        icon: typeIcon('announcement'),
-        explain:
-          'A short line across the top of every page: an order-by date for a holiday, new clearance items, or a week away. It comes down by itself after its last day.',
-        createLabel: 'Put up the first one',
-        list: (S) =>
-          S.documentTypeList('announcement')
+            .items([
+              table(S, 'collection'),
+              S.listItem()
+                .id(DESK.startSeason)
+                .title('Start a season page')
+                .icon(brandIcon('pages'))
+                .child(
+                  S.component(SeasonStarter).id(DESK.startSeason).title('Start a season page'),
+                ),
+            ]),
+        ),
+      S.listItem()
+        .id(DESK.notices)
+        .title('Notices across the top')
+        .icon(typeIcon('announcement'))
+        .child(
+          S.list()
             .id('notices-list')
             .title('Notices across the top')
-            .defaultOrdering([{ field: 'endDate', direction: 'asc' }])
-            .initialValueTemplates(NOTICE_TEMPLATES.map((id) => S.initialValueTemplateItem(id))),
-      }),
+            .items([
+              table(S, 'announcement'),
+              S.listItem()
+                .id(DESK.startNotice)
+                .title('Put up a notice')
+                .icon(typeIcon('announcement'))
+                .child(S.component(NoticeStarter).id(DESK.startNotice).title('Put up a notice')),
+            ]),
+        ),
 
       S.divider(),
 
       // ── Make a QR code (Phase E) ────────────────────────────────────────────
-      // The same tool as the top bar's "Make a QR code", in the menu too.
+      // The same tool as the menu's "Make a QR code", in the menu too.
       S.listItem()
         .id(DESK.qrCodes)
         .title('Make a QR code')
@@ -406,7 +423,7 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
 
       // ── My brand kit (Phase F) ──────────────────────────────────────────────
       // Logos, social pictures, printables, colors, fonts and voice, with big
-      // download buttons (also the top-bar tool 'brand-kit'). It replaced the
+      // download buttons (also the tool 'brand-kit'). It replaced the
       // old static "Your brand colors and fonts" panel under Help.
       S.listItem()
         .id(DESK.brandKit)
