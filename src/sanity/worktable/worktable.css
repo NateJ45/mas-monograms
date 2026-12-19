@@ -603,3 +603,14 @@
 [data-panel].wk-article .wk-h h2 {
   font-size: 22px;
 }
+/* The card that explains a word, and the glossary page. */
+.ui-wk .wk-card.wk-card {
+  width: min(22rem, 100vw - 16px);
+  font-size: 18px;
+}
+.ui-wk .wk-card .wk-card__word {
+  font-size: 19px;
+}
+.ui-wk .wk-card .wk-card__foot a:not([data-ui]) {
+  font-size: 17px;
+}

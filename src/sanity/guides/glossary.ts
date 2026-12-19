@@ -7,7 +7,9 @@
 // in the Studio, never what a hoop is.
 // =============================================================================
 
-export const GLOSSARY = [
+import type { GlossaryEntry } from '../../lib/guide-glossary.ts';
+
+export const GLOSSARY: GlossaryEntry[] = [
   // ── In the Studio ──────────────────────────────────────────────────────────
   {
     word: 'Quick update',
@@ -42,11 +44,6 @@ export const GLOSSARY = [
     guide: 'season-page',
   },
   {
-    word: 'Order deadline',
-    means: 'The last day you can take an order and still finish it for a holiday.',
-    guide: 'order-deadline',
-  },
-  {
     word: 'Shop category',
     means:
       'One kind of item you stitch, such as towels or hats. Each has a card on Shop by Item and its own page.',
@@ -68,6 +65,23 @@ export const GLOSSARY = [
     word: 'Draft',
     means: 'A change you have made that is not on your website yet. Press Publish to put it there.',
     guide: 'the-editor',
+  },
+  {
+    word: 'Share link',
+    means:
+      'A web address that shows someone a change before it is on your website. It stops working after an hour.',
+    guide: 'share-before-publish',
+  },
+  {
+    word: 'Checkup',
+    means:
+      'A list of things worth fixing on your website, each with a button that takes you to it.',
+    guide: 'the-checkup',
+  },
+  {
+    word: 'Trash',
+    means: 'Where things you remove wait, so you can bring them back.',
+    guide: 'deleted-something',
   },
   // ── On your website ────────────────────────────────────────────────────────
   {
@@ -153,11 +167,6 @@ export const GLOSSARY = [
     means: 'An ordinary picture file. It works in Facebook, Word, Canva and email.',
     guide: 'brand-kit-anywhere#Which button',
   },
-  {
-    word: 'CMYK',
-    means: 'The four ink amounts a print shop mixes to make a color.',
-    guide: 'brand-colors-and-fonts',
-  },
   // ── Outside your website ───────────────────────────────────────────────────
   {
     word: 'Stripe',
@@ -212,11 +221,6 @@ export const GLOSSARY = [
     word: 'Boost',
     means: 'Paying Facebook to show one of your posts to more people.',
     guide: 'simple-online-ads',
-  },
-  {
-    word: 'Reach',
-    means: 'How many people saw a post.',
-    guide: 'is-it-working',
   },
 ];
 
