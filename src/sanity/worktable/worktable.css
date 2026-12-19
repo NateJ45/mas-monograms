@@ -360,11 +360,9 @@
 .wt-wall__name,
 .wt-sample__name,
 .wt-thread__name {
-  color: var(--si-ink);
   font-size: calc(14px * var(--si-scale, 1));
   font-weight: 600;
   line-height: 1.35;
-  text-decoration: none;
 }
 .wt-wall__name {
   display: -webkit-box;
@@ -372,20 +370,30 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-/* The whole picture opens it, not only the words. */
-.wt-wall__name::after,
-.wt-sample__name::after,
-.wt-thread__name::after {
+/* The name is a span the shared table draws AROUND its link (CollectionPane's renderLink), so the
+   link's own rules name the `a` inside. */
+:is(.wt-wall, .wt-samples, .wt-threads) :is(.wt-wall__name, .wt-sample__name, .wt-thread__name) a {
+  color: var(--si-ink);
+  text-decoration: none;
+}
+/* The whole picture opens it, not only the words. This layer must belong to the link: on the span
+   it covers the link and takes every click (2026-12-19, tests/studio-picture-lists.spec.ts). */
+:is(.wt-wall__name, .wt-sample__name, .wt-thread__name) a::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: 6px;
 }
-:is(.wt-wall__name, .wt-sample__name, .wt-thread__name):hover {
+:is(.wt-wall, .wt-samples, .wt-threads)
+  :is(.wt-wall__name, .wt-sample__name, .wt-thread__name)
+  a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-:is(.wt-wall__name, .wt-sample__name, .wt-thread__name):focus-visible {
+/* The ring goes round the whole tile instead (below). */
+:is(.wt-wall, .wt-samples, .wt-threads)
+  :is(.wt-wall__name, .wt-sample__name, .wt-thread__name)
+  a:focus-visible {
   outline: none;
 }
 :is(.wt-wall__item, .wt-sample, .wt-thread):has(a:focus-visible) {
