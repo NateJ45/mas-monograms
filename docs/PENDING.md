@@ -152,7 +152,7 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
 
 ## Open: code work queued
 
-- **Studio complete, Phase B (2026-10-19, branch `feat/studio-complete-b`): code, four videos and the shots done; signed-in checks left.** Card 137 resynced, tours wired (`src/sanity/studio-tours.ts`), Quick update has Mark sold, Change a price, Change a clearance price and a Messages link. Recorded with the pipeline and checked frame by frame: `change-a-price`, `order-deadline`, `away-notice` (registered in `src/sanity/guides/videos.ts`, on their guides and Home's row). `clearance-sold` is recorded and on its guide (2026-10-20, after starter card 141 made Quick update's yes/no a visible switch).
+- **Studio complete, Phase B (2026-10-19, branch `feat/studio-complete-b`): code and the shots done; signed-in checks left.** Card 137 resynced, tours wired (`src/sanity/studio-tours.ts`), Quick update has Mark sold, Change a price, Change a clearance price and a Messages link. Its four clips were removed on 2026-12-19, because they showed the old Studio.
 
 - **Starter card 128 (Studio design language) adopted 2026-10-19; left: signed-in checks and real guide
   pictures.** `brand/brand.config.json` `studio.look` names her devices (gold cross-stitch marker, round claret

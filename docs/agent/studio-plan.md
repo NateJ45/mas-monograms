@@ -14,13 +14,13 @@ There is one editor, so there is no approval step and no roles beyond staff and 
 
 ## Weekly jobs (the "My weekly 15 minutes" card on Home)
 
-| Job                                         | How often                      | Where she does it                                                                          | Phone?                             | Ticks itself?                        |
-| ------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------ | ---------------------------------- | ------------------------------------ |
-| Add a photo of something she made           | Weekly, often more             | Quick update, `Post a photo` (phone); Home, `Add a photo of my work` (desk)                | Yes                                | Yes, a new published photo this week |
-| Answer the quote requests (order enquiries) | As they arrive; checked weekly | Her email, then `Messages` to mark each one Replied (Quick update has a link tile)         | Reading yes, replying in her email | By hand (card 138 idea below)        |
-| Mark clearance items sold                   | When one sells                 | Quick update, `Mark a clearance item sold` (phone); or Home, then the item's `Sold` switch | Yes                                | Yes, no sold-out item still for sale |
-| Share one photo on Facebook or Instagram    | Weekly                         | Outside the Studio                                                                         | Yes                                | By hand                              |
-| Clear the Checkup                           | Weekly                         | `Checkup`                                                                                  | Desk is easier                     | Yes                                  |
+| Job                                         | How often                      | Where she does it                                                                          | Phone?                             |
+| ------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------ | ---------------------------------- |
+| Add a photo of something she made           | Weekly, often more             | Quick update, `Post a photo` (phone); Home, `Add a photo of my work` (desk)                | Yes                                |
+| Answer the quote requests (order enquiries) | As they arrive; checked weekly | Her email, then `Messages` to mark each one Replied (Quick update has a link tile)         | Reading yes, replying in her email |
+| Mark clearance items sold                   | When one sells                 | Quick update, `Mark a clearance item sold` (phone); or Home, then the item's `Sold` switch | Yes                                |
+| Share one photo on Facebook or Instagram    | Weekly                         | Outside the Studio                                                                         | Yes                                |
+| Clear the Checkup                           | Weekly                         | `Checkup`                                                                                  | Desk is easier                     |
 
 ## Monthly jobs
 
@@ -49,7 +49,7 @@ brand kit for print. Each has a guide in the Site Guide and a link on Home's "Yo
 ## The surfaces
 
 - **Home**: big buttons (photo, clearance, price, quote requests, phone number), "My weekly 15 minutes", whether the
-  last change is live, visitor numbers, "Your pages", "Watch how it is done" (empty until Phase B records videos).
+  last change is live, visitor numbers and "Your pages".
 - **Quick update** (her phone): `Post a photo` (a Style Gallery photo, saved for her to check and Publish),
   `Put up a notice`, `Order deadline`, `I am away for a while`, `Add a question and answer`. Notices, deadlines and
   questions publish straight away; the photo waits for Publish so she sees it on a bigger screen first.
@@ -62,8 +62,8 @@ brand kit for print. Each has a guide in the Site Guide and a link on Home's "Yo
 
 ## Guides per job, and what each needs
 
-`shot` means a capture in `src/sanity/guides/shots.ts`; `video` means a clip from the Phase B pipeline
-(scripts in `docs/agent/studio-videos.md`).
+`shot` means a capture in `src/sanity/guides/shots.ts`. The guides have no clips (removed 2026-12-19: they showed the
+old Studio).
 
 | Job                       | Guide                        | Picture                                    | Video |
 | ------------------------- | ---------------------------- | ------------------------------------------ | ----- |

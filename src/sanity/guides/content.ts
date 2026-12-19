@@ -329,7 +329,6 @@ const coreGuides: Guide[] = [
     summary:
       'Each price on your Pricing page is its own small price tag that you can open and change.',
     time: 'About 2 minutes',
-    video: 'change-a-price',
     blocks: [
       {
         kind: 'steps',
@@ -1059,7 +1058,6 @@ const coreGuides: Guide[] = [
     summary:
       'When the last one goes, turn on Sold. The item stays on the page with a Sold badge and the Buy button goes away.',
     time: 'About 1 minute',
-    video: 'clearance-sold',
     blocks: [
       {
         kind: 'steps',

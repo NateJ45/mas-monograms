@@ -189,7 +189,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     art: { src: '/studio-art/hoop-thread.svg', width: 262, height: 262 },
     cards: [
       ['needs', 'week', FreshOffTheHoop, YourPagesCard],
-      ['website', ComingUpCard, 'recent', 'visitors', 'rail', 'videos'],
+      ['website', ComingUpCard, 'recent', 'visitors', 'rail'],
     ],
     // Drawn as kraft hang tags in worktable.css; the main one is claret.
     actions: [

@@ -65,7 +65,7 @@ export const TOURS: TourDef[] = [
         title: 'Help is always here',
         short: 'Help',
         meaning: 'help',
-        body: 'Step-by-step help for every job, with pictures and short videos. You can print any guide.',
+        body: 'Step-by-step help for every job, with pictures. You can print any guide.',
       },
     ],
   },
