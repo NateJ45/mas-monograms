@@ -216,7 +216,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
       },
       {
         title: 'Put up a notice',
-        target: { pane: `${DESK.notices};${DESK.startNotice}` },
+        target: { create: 'announcement' },
         icon: typeIcon('announcement'),
       },
       {
@@ -279,7 +279,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
       [DESK.trash]: TrashIcon,
     },
     // The same things, in the same order, as CREATE_MENU in sanity.config.ts; the notices and the
-    // season pages each open their ready-made starting points.
+    // season pages ask which ready-made one to start from.
     newItems: [
       {
         title: 'Photo of my work',
@@ -296,12 +296,8 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
         to: { create: 'faqItem', template: 'new-question' },
         icon: HelpCircleIcon,
       },
-      { title: 'Notice', to: { pane: `${DESK.notices};${DESK.startNotice}` }, icon: BellIcon },
-      {
-        title: 'Gift guide or season page',
-        to: { pane: `${DESK.collections};${DESK.startSeason}` },
-        icon: CalendarIcon,
-      },
+      { type: 'announcement', title: 'Notice' },
+      { type: 'collection', title: 'Gift guide or season page' },
       { type: 'pricingTier', title: 'Price tag' },
       { type: 'font', title: 'Embroidery font' },
       { type: 'threadColor', title: 'Thread color' },

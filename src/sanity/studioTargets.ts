@@ -56,9 +56,6 @@ export const DESK = {
   /** 2026-10-18: gift guides and season pages, and the notices across the top. */
   collections: 'collections',
   notices: 'notices',
-  /** 2026-12-19: the ready-made season pages and notices, as cards. */
-  startSeason: 'start-a-season-page',
-  startNotice: 'start-a-notice',
   /** Phase E: "Make a QR code", also a top-bar tool with the same name. */
   qrCodes: 'qr-codes',
   /** Phase D: "Trash (bring things back)", what "Move to Trash" keeps. */

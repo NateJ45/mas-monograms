@@ -193,15 +193,15 @@ generate`), not from a `studio/` workspace.
   `docs/agent/studio-interface.md`). Where this page says "top bar", read "the menu".
   - **Hers:** `src/sanity/studioInterface.config.ts` (menu, colors, Home, editor cards, last looks) and
     `src/sanity/worktable/` (`collections.ts` = every list's names, tabs and column; `HomeCards`, `views` = hoops,
-    font samples, thread cards; `panes` = the page board and the season and notice starting points;
+    font samples, thread cards; `panes` = the page board;
     `worktable.css`). Why it looks like this: `docs/agent/studio-design.md`.
   - **A desk item is a table only when its id is its type's name** (`table()` in `structure.ts`). It comes first in its
     folder; the drag list sits beside it as "Put ... in order". `collections`, `notices`, `photos` and `questions`
     are folders now, with the ids they always had.
   - **Type size:** the interface enlarges its own text (`type.scale: 1.2`) and gets the kit's PLAIN theme; Sanity's
     forms use `studioTheme` (readableTheme.ts). Passing `studioTheme` to `studioInterface()` would enlarge twice.
-  - **A table's New button names only a type**, so `DEFAULT_START` in `sanity.config.ts` gives those types her
-    ready-made starting words.
+  - **New buttons** ask "start from" when a type has more than one starting point (six season pages, three notices) and
+    open the one otherwise. Both come from `CREATE_MENU` through `document.newDocumentOptions` in `sanity.config.ts`.
   - Look at it without signing in: `node tools/studio-bench/shoot.mjs` (screens in `tools/studio-bench/screens.json`,
     pictures in `.studio-shots/`, git-ignored). See `docs/TESTING.md`.
   - Off switch: `enabled: false` in the config brings back the kit's own Home and bar.

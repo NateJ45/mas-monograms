@@ -1,15 +1,12 @@
 // Safe to edit by hand
 // =============================================================================
-// Two small screens of her own inside "Edit my content"
+// A small screen of her own inside "Edit my content"
 // =============================================================================
 //   PagesBoard     "Pages on my website": every page as a card, with its address and whether a
 //                  change is waiting. The folder opens on it (content.homes in
 //                  src/sanity/studioInterface.config.ts).
-//   SeasonStarter  the six ready-made season pages, and
-//   NoticeStarter  the three ready-made notices, so a new one starts with words to fill in
-//                  (src/sanity/templates.ts) instead of an empty form.
 //
-// data-si-collection is the shared interface's marker: with one of these open on a wide screen the
+// data-si-collection is the shared interface's marker: with it open on a wide screen the
 // folder list beside it steps aside, as it does for a table.
 // =============================================================================
 import { useEffect, useState, type ReactNode } from 'react';
@@ -19,7 +16,6 @@ import { KitScope } from '../kit/ui';
 import { StatusPill } from '../interface/ui/status';
 import { deskTypeIcon } from '../interface/shell/deskIcons';
 import { DESK, type StudioTarget } from '../studioTargets';
-import { STARTING_TEMPLATES } from '../templates';
 import { pathForDoc } from '../urls';
 
 function Screen({ title, lead, children }: { title: string; lead: string; children: ReactNode }) {
@@ -140,45 +136,6 @@ export function PagesBoard() {
           </div>
         </section>
       ))}
-    </Screen>
-  );
-}
-
-// ── Ready-made starting points ────────────────────────────────────────────────
-
-function Starters({ type, strip }: { type: string; strip: RegExp }) {
-  return (
-    <div className="wt-picks">
-      {STARTING_TEMPLATES.filter((t) => t.schemaType === type).map((t) => (
-        <CardLink
-          key={t.id}
-          target={{ create: type, template: t.id }}
-          title={t.title.replace(strip, '').replace(/^./, (c) => c.toUpperCase())}
-          detail={t.description}
-        />
-      ))}
-    </div>
-  );
-}
-
-export function SeasonStarter() {
-  return (
-    <Screen
-      title="Start a season page"
-      lead="Each one is a ready-made page. Fill in the words in [square brackets], add your photos, then press Publish."
-    >
-      <Starters type="collection" strip={/^Season page: /} />
-    </Screen>
-  );
-}
-
-export function NoticeStarter() {
-  return (
-    <Screen
-      title="Put up a notice"
-      lead="Each one is already worded. Fill in the words in [square brackets], pick the last day to show it, then press Publish."
-    >
-      <Starters type="announcement" strip={/^Notice: /} />
     </Screen>
   );
 }

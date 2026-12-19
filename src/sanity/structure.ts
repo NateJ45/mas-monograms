@@ -13,8 +13,8 @@
 //   Photos of my work             the gallery photos
 //   Clearance and prices          clearance items and the price tags
 //   Questions and answers         the FAQ
-//   Gift guides and seasons       season pages, and the ready-made ones
-//   Notices across the top        notices, and the ready-made ones
+//   Gift guides and seasons       season pages
+//   Notices across the top        notices
 //   Fonts, threads and categories the reference lists
 //   ─
 //   Make a QR code                the QR tool (also a tool of its own)
@@ -60,7 +60,7 @@ import { staffDesk } from './kit/shared';
 import { trashListItem } from './kit/trash';
 import { kitConfig } from './kit.config';
 import { brandIcon, typeIcon } from './brandIcons';
-import { NoticeStarter, PagesBoard, SeasonStarter } from './worktable/panes';
+import { PagesBoard } from './worktable/panes';
 import { COLLECTIONS } from './worktable/collections';
 import { STAFF_TYPE, WEEK_TYPE } from '../lib/studio-kit';
 import { TRASH_TYPE } from '../lib/studio-trash';
@@ -374,8 +374,8 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
 
       // ── The seasons of her shop (2026-10-18) ────────────────────────────────
       // Gift guides and season pages (/collections/<address>/), and the notices
-      // across the top of every page. Beside each list, its ready-made starting
-      // points (templates.ts) as cards, so a new one is never an empty form.
+      // across the top of every page. Their New button asks which ready-made one
+      // to start from (templates.ts), so a new one is never an empty form.
       S.listItem()
         .id(DESK.collections)
         .title('Gift guides and seasons')
@@ -384,16 +384,7 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
           S.list()
             .id('collections-list')
             .title('Gift guides and seasons')
-            .items([
-              table(S, 'collection'),
-              S.listItem()
-                .id(DESK.startSeason)
-                .title('Start a season page')
-                .icon(brandIcon('pages'))
-                .child(
-                  S.component(SeasonStarter).id(DESK.startSeason).title('Start a season page'),
-                ),
-            ]),
+            .items([table(S, 'collection')]),
         ),
       S.listItem()
         .id(DESK.notices)
@@ -403,14 +394,7 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
           S.list()
             .id('notices-list')
             .title('Notices across the top')
-            .items([
-              table(S, 'announcement'),
-              S.listItem()
-                .id(DESK.startNotice)
-                .title('Put up a notice')
-                .icon(typeIcon('announcement'))
-                .child(S.component(NoticeStarter).id(DESK.startNotice).title('Put up a notice')),
-            ]),
+            .items([table(S, 'announcement')]),
         ),
 
       S.divider(),

@@ -48,7 +48,7 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
 - **Check the new Studio interface signed in (2026-12-19, starter card 241).** It was looked at in the bench
   (`tools/studio-bench`) with made-up documents, not with Mary Ann's. Open `/studio` and check: Home's tags each open
   the right place; Photos of my work shows hoops and "Put photos in order" still drags; a notice and a season page
-  start from their cards; Publish shows the countdown; Trash and Bring it back work; Edit on the page still opens
+  ask which ready-made one to start from; Publish shows the countdown; Trash and Bring it back work; Edit on the page still opens
   boxes by clicking. Then retake the guide pictures (`src/sanity/guides/shots.ts`): any that show the old bar or lists
   are out of date.
 - **Check the kit Studio signed in (2026-10-18).** It replaces the Phase A, B and D click lists below for

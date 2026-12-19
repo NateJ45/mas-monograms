@@ -8,7 +8,8 @@
 // =============================================================================
 import { useEffect, useState, type ReactNode } from 'react';
 import { useClient } from 'sanity';
-import { API_VERSION, useStudioLink } from '../kit/shared';
+import { API_VERSION } from '../kit/shared';
+import { useStartLink } from '../interface/shell/StartFrom';
 import { PagesMap } from '../kit/HomeCards';
 import { kitConfig } from '../kit.config';
 import { EmptyState, Skeleton } from '../interface/ui/EmptyState';
@@ -52,7 +53,7 @@ function Go({
   className?: string;
   children: ReactNode;
 }) {
-  const link = useStudioLink()(target);
+  const link = useStartLink()(target);
   return (
     <a className={className ?? 'ahm-link'} href={link.href} onClick={link.onClick}>
       {children}
@@ -167,10 +168,7 @@ export function ComingUpCard() {
           icon="publishing"
           title="No dates coming up"
           action={
-            <Go
-              target={{ pane: `${DESK.notices};${DESK.startNotice}` }}
-              className="ahm-btn ahm-btn--small"
-            >
+            <Go target={{ create: 'announcement' }} className="ahm-btn ahm-btn--small">
               Put up a notice
             </Go>
           }

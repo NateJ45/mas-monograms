@@ -166,16 +166,6 @@ const studio = studioInterface(studioInterfaceConfig, {
 });
 const kitConfig = studio.kit;
 
-/**
- * The "new" buttons that name only a type (a table's button, "Add one" in an empty list) start
- * from the same ready-made words as her Create menu.
- */
-const DEFAULT_START: Record<string, string> = {
-  galleryItem: 'new-photo',
-  clearanceItem: 'new-clearance-item',
-  faqItem: 'new-question',
-};
-
 export default defineConfig({
   name: 'mas-monograms-studio',
   // The site's own name and mark (card 110): `title` is brand.config.json
@@ -270,13 +260,7 @@ export default defineConfig({
     types: withBrandPreviews(studio.types(withEditorTypography(schemaTypes, STUDIO_FONTS))),
     // Phase A: ready-made starting points for a new photo, clearance item and
     // question (src/sanity/templates.ts).
-    templates: (prev) => [
-      ...prev.map((t) => {
-        const start = STARTING_TEMPLATES.find((s) => s.id === DEFAULT_START[t.id]);
-        return start ? { ...t, value: start.value } : t;
-      }),
-      ...STARTING_TEMPLATES,
-    ],
+    templates: (prev) => [...prev, ...STARTING_TEMPLATES],
   },
 
   document: {
@@ -286,8 +270,9 @@ export default defineConfig({
     comments: { enabled: false },
     inspectors: (prev) => studio.inspectors(prev),
     newDocumentOptions: (prev, { creationContext }) => {
-      // 'global' is the "+ Create" menu in the top bar: only what she makes.
-      if (creationContext.type === 'global') {
+      // 'global' is the "+ Create" menu, 'structure' a list's own New button (and the
+      // interface's "start from" window): only what she makes, each from its ready-made words.
+      if (creationContext.type === 'global' || creationContext.type === 'structure') {
         return CREATE_MENU.flatMap((id) => prev.filter((o) => o.templateId === id));
       }
       // 'document' is "Create new" inside a reference box: never a second copy

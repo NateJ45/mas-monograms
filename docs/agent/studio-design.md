@@ -300,5 +300,4 @@ The shared code has fixed shapes in a few places, so these parts of the design t
   their old ids (`photos`, `questions`) now open the folder with the table.
 - **The two "as a table" panes are gone**, and so are their ids: nothing in the Studio linked to them. A browser
   bookmark to one of them lands in Clearance and prices with nothing open beside it.
-- **Season pages and notices** start from a screen of cards ("Start a season page", "Put up a notice"), since a table's
-  New button makes one kind of thing only.
+- **Season pages and notices** keep one New button each; it asks which ready-made one to start from.

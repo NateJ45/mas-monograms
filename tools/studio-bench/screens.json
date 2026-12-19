@@ -5,7 +5,7 @@
   "prices": "structure/clearance-and-prices;pricingTier",
   "fonts": "structure/fonts-threads-categories;font",
   "threads": "structure/fonts-threads-categories;threadColor",
-  "seasons": "structure/collections;start-a-season-page",
+  "seasons": "structure/collections;collection",
   "notices": "structure/notices;announcement",
   "pages": "structure/pages",
   "business": "structure/siteSettings",
