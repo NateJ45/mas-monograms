@@ -7,7 +7,7 @@ Built by Nixon Creative Studio (nathanjnixon86@gmail.com · nixoncreativestudio.
 this matches the live footer credit in `siteSettings.footerCredit`.
 Migrated from Squarespace 7.1 → Astro 7 + Sanity 6 + Cloudflare Workers.
 
-## Status (current: 2026-10-18)
+## Status (current: 2026-12-19)
 
 **Live at https://mas-monograms.com** (also https://mas-monograms.nathanjnixon86.workers.dev). Every page
 wears **Direction D, "The Atelier"** (PR #75, 2026-10-04): a live **Monogram Atelier** (canvas embroidery
@@ -176,6 +176,7 @@ The numbered gotchas keep their original numbers because code comments cite them
 - **`docs/PENDING.md`** — the authoritative registry of open patches and
   waiting-on-a-human items. Edit it in the same commit that opens or closes one.
 - **`docs/TESTING.md`** — which check covers what, and how to run each.
+- **`docs/agent/studio-design.md`**: the Studio interface (menu, Home, tables, editor, colors), built 2026-12-19 on starter card 241. Settings: `src/sanity/studioInterface.config.ts`; her own cards and CSS: `src/sanity/worktable/`; shared code, never edited here: `src/sanity/interface/` (`docs/agent/studio-interface.md`).
 - **`docs/agent/studio-plan.md`** — Mary Ann's weekly, monthly and seasonal jobs and the Studio surface for each; tours, welcome and What's new (`src/sanity/studio-tours.ts`, starter card 137), Quick update jobs (`kit.config.ts`) and the video scripts and clips (`docs/agent/studio-videos.md`, `tools/tutorial-videos/scripts/`).
 - **`ncs-astro-sanity-starter/PORTS.md`** — the library of record for the shared
   build/QA plumbing this repo now carries. Files whose first lines say

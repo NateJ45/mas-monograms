@@ -1,0 +1,19 @@
+{
+  "photos": "structure/photos;galleryItem",
+  "order": "structure/photos;photos-order",
+  "clearance": "structure/clearance-and-prices;clearanceItem",
+  "prices": "structure/clearance-and-prices;pricingTier",
+  "fonts": "structure/fonts-threads-categories;font",
+  "threads": "structure/fonts-threads-categories;threadColor",
+  "seasons": "structure/collections;collection",
+  "notices": "structure/notices;announcement",
+  "pages": "structure/pages",
+  "business": "structure/siteSettings",
+  "messages": "messages",
+  "quick": "quick-update",
+  "qr": "qr-codes",
+  "kit": "brand-kit",
+  "trash": "structure/trash",
+  "editor": "structure/photos;galleryItem;photo-0",
+  "clearanceEditor": "structure/clearance-and-prices;clearanceItem;clr-0"
+}

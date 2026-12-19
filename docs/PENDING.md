@@ -45,6 +45,12 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
   Trash). Put up a notice from Quick update on a phone, see it across the top of the live site after the
   rebuild, and that it hides itself after its last day. The page itself was checked rendered with real
   photos (a local scratch page), not from a published document.
+- **Check the new Studio interface signed in (2026-12-19, starter card 241).** It was looked at in the bench
+  (`tools/studio-bench`) with made-up documents, not with Mary Ann's. Open `/studio` and check: Home's tags each open
+  the right place; Photos of my work shows hoops and "Put photos in order" still drags; a notice and a season page
+  ask which ready-made one to start from; Publish shows the countdown; Trash and Bring it back work; Edit on the page still opens
+  boxes by clicking. Then retake the guide pictures (`src/sanity/guides/shots.ts`): any that show the old bar or lists
+  are out of date.
 - **Check the kit Studio signed in (2026-10-18).** It replaces the Phase A, B and D click lists below for
   everything the kit now draws. Open `/studio` signed in, read the console, and check: Home opens first with
   the Indigo Deep banner, the Hoop Seal, "Monograms" in Petemoss and the gold thread along the foot; the four
@@ -52,7 +58,7 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
   minutes" ticks (and a hand tick sticks after a reload); the Fix-it list names things with Edit buttons; the
   status line under the top bar; the Site Guide shows her handbook (quick answers, search, print); "Help for
   this page" beside a photo lists the photo guides; Move to Trash and Bring it back on a throwaway question;
-  the two table panes under Clearance and prices; the icons (hoop, spool, needle, tag, tote, seal) in the
+  the icons (hoop, spool, needle, tag, tote, seal) in the
   desk and lists in light and dark; the larger type is still there; the tour shows once.
 
 - **Click-check Phase D (drag order, Google preview, locked addresses; 2026-10-05) in the signed-in browser.**
@@ -146,6 +152,11 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
 
 ## Open: code work queued
 
+- **Field labels and help text in the Studio's forms are small again (found 2026-12-19).** They draw at
+  13px in Inter, not her larger Mulish (`src/sanity/readableTheme.ts`). The old editor does the same with the
+  new interface switched off, so the new interface did not cause it. Likely since Sanity 7.1 (2026-12-18), which
+  draws them with its own `sui-text-*` classes. The boxes she types in and the new menu, Home and lists are
+  still large. Probably the same on every site in the family, so fix it in the starter.
 - **Studio complete, Phase B (2026-10-19, branch `feat/studio-complete-b`): code, four videos and the shots done; signed-in checks left.** Card 137 resynced, tours wired (`src/sanity/studio-tours.ts`), Quick update has Mark sold, Change a price, Change a clearance price and a Messages link. Recorded with the pipeline and checked frame by frame: `change-a-price`, `order-deadline`, `away-notice` (registered in `src/sanity/guides/videos.ts`, on their guides and Home's row). `clearance-sold` is recorded and on its guide (2026-10-20, after starter card 141 made Quick update's yes/no a visible switch).
 
 - **Starter card 128 (Studio design language) adopted 2026-10-19; left: signed-in checks and real guide

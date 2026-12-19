@@ -224,6 +224,10 @@ function studioNames(): Set<string> {
   add(/\.title\('((?:[^'\\]|\\.)+)'\)/g, STRUCTURE);
   add(/\btitle: '((?:[^'\\]|\\.)+)'/g, STRUCTURE);
   add(/\btitle: '((?:[^'\\]|\\.)+)'/g, CONFIG);
+  // The lists drawn as tables: their names and "Add a ..." buttons.
+  const COLLECTIONS = read('../sanity/worktable/collections.ts');
+  add(/\btitle: '((?:[^'\\]|\\.)+)'/g, COLLECTIONS);
+  add(/newLabel: '([^']+)'/g, COLLECTIONS);
   // The kit's tools and her names for Sanity's (kitConfig.toolTitles), Home's
   // big buttons, weekly jobs and "Your pages" links, and Home's own buttons.
   for (const t of ['Home', 'Site Guide', 'Checkup', 'Messages', 'Trash', 'Quick update'])

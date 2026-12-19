@@ -46,6 +46,16 @@ schema, field, document, URL, CTA...). Exit 1 if anything is found. Needs the `.
 schema change; it must end with "Studio is clean." The Studio itself cannot be driven by Playwright (it
 needs a Sanity login), so the visual check stays manual (see `docs/PENDING.md`).
 
+## The Studio bench (manual, no sign-in)
+
+`node tools/studio-bench/shoot.mjs` starts the dev server, opens the real Studio as a pretend administrator, answers
+Sanity from this computer and takes a picture of each screen at 320, 375, 1280 and 1440, light and dark, into
+`.studio-shots/` (git-ignored). It exits 1 when a screen scrolls sideways, throws or never draws. Pick with
+`--only home,photos --widths 1280 --schemes light`; add this site's screens in `tools/studio-bench/screens.json`.
+Its sample documents are general ones, so photos, clearance and threads are empty unless a
+`ci/sanity-snapshot.ndjson.gz` is put there for the run. Do not commit one: this repo's CI has no Sanity access on
+purpose. Run it after any change to the menu, Home, the tables or `worktable.css`.
+
 ## The live-preview check (manual, but do it)
 
 The preview stack is the one part of this repo that no automated gate covers, and

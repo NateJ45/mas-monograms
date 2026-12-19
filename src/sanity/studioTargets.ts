@@ -29,16 +29,30 @@ export const DESK = {
   notes: 'studioNotes',
   business: 'siteSettings',
   pages: 'pages',
+  /** 2026-12-19: every page as a card; "Pages on my website" opens on it. */
+  pagesBoard: 'all-pages',
   legal: 'legal-pages',
   photos: 'photos',
+  /** 2026-12-19: the drag list inside photos (the folder opens on the photos themselves). */
+  photosOrder: 'photos-order',
   clearance: 'clearance-and-prices',
   clearanceItems: 'clearance-items',
   priceTags: 'price-tags',
+  /**
+   * 2026-12-19: the tables. A table's id IS its document type: that is how the shared interface
+   * knows to draw one (src/sanity/interface/desk/readDesk.ts). clearanceItems, priceTags, fonts
+   * and categories above are the lists she drags into order.
+   */
+  clearanceTable: 'clearanceItem',
+  priceTable: 'pricingTier',
+  fontTable: 'font',
+  categoryTable: 'itemCategory',
   reference: 'fonts-threads-categories',
   fonts: 'fonts',
-  threads: 'threads',
+  threads: 'threadColor',
   categories: 'categories',
   questions: 'questions',
+  questionsOrder: 'questions-order',
   /** 2026-10-18: gift guides and season pages, and the notices across the top. */
   collections: 'collections',
   notices: 'notices',

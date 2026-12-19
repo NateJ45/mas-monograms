@@ -88,13 +88,13 @@ Sample data used across clips:
 
 ## 7. Publish, and is it live yet? (`start-here`), 1280 wide, about 45 s
 
-| #   | Shot                                            | Caption                                         |
-| --- | ----------------------------------------------- | ----------------------------------------------- |
-| 1   | A sample photo open with an unpublished change  | Your change is private until you press Publish. |
-| 2   | Publish pressed                                 | Press Publish.                                  |
-| 3   | The status line under the top bar counting down | This says when it is on your website.           |
-| 4   | Status line says live                           | Now refresh your website to see it.             |
-| 5   | Three dots, `Undo last change`                  | Changed your mind? Undo last change is here.    |
+| #   | Shot                                           | Caption                                         |
+| --- | ---------------------------------------------- | ----------------------------------------------- |
+| 1   | A sample photo open with an unpublished change | Your change is private until you press Publish. |
+| 2   | Publish pressed                                | Press Publish.                                  |
+| 3   | The status line at the top counting down       | This says when it is on your website.           |
+| 4   | Status line says live                          | Now refresh your website to see it.             |
+| 5   | Three dots, `Undo last change`                 | Changed your mind? Undo last change is here.    |
 
 ## 8. Quick update tour (`quick-update`), 390 wide, about 45 s
 

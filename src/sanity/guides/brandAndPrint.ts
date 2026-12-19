@@ -54,7 +54,7 @@ export const brandAndPrintGuides: Guide[] = [
       {
         kind: 'path',
         label: 'Make a QR code',
-        detail: '"Make a QR code", in the top bar of the Studio.',
+        detail: '"Make a QR code", in the menu of the Studio.',
         to: { tool: 'qr-codes' },
       },
       {
@@ -180,7 +180,7 @@ export const brandAndPrintGuides: Guide[] = [
       {
         kind: 'path',
         label: 'Open My brand kit',
-        detail: '"My brand kit", in the top bar of the Studio.',
+        detail: '"My brand kit", in the menu of the Studio.',
         to: BRAND_KIT,
       },
       {

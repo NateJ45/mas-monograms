@@ -55,7 +55,7 @@ const ANSWERS: Answer[] = [
       'Open the item, turn on Sold near the top, then press Publish. It stays on the page with a "Sold" badge and the Buy button goes away.',
     link: {
       label: 'Open my clearance items',
-      target: { pane: `${DESK.clearance};${DESK.clearanceItems}` },
+      target: { pane: `${DESK.clearance};${DESK.clearanceTable}` },
     },
   },
   {

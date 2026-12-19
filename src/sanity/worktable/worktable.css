@@ -1,0 +1,580 @@
+/* Safe to edit by hand
+   =============================================================================
+   The worktable: what makes this Studio hers (Direction D, DESIGN.md)
+   =============================================================================
+   On top of the shared interface's CSS (src/sanity/interface/), which it never edits. Colors are
+   the interface's --si-* variables (src/sanity/studioInterface.config.ts), so light and dark
+   follow. Three signatures, and no more: a gold running stitch for "you are here", kraft hang tags
+   for her jobs, and her work in wooden hoops.
+   Text sizes multiply by --si-scale: her larger type (src/sanity/readableTheme.ts).
+   ============================================================================= */
+
+/* The website's swash italic, for "Monograms" style words on one line per screen. */
+@font-face {
+  font-family: 'MAS Fraunces Swash';
+  src: url('/studio-banner/fraunces-swash.woff2') format('woff2');
+  font-weight: 300 360;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --wt-stitch: #d9b15f;
+  --wt-kraft: #e2cfa9;
+  --wt-kraft-edge: #b99c66;
+  --wt-kraft-ink: #26312e;
+  --wt-claret: #8c3a2e;
+  --wt-wood: conic-gradient(
+    from 20deg,
+    #f0d3a2,
+    #c69660,
+    #8d5c2e,
+    #b98450,
+    #efd2a3,
+    #b98450,
+    #8d5c2e,
+    #d2a46a,
+    #f0d3a2
+  );
+}
+
+/* ---------- The menu ---------- */
+.ash-rail .ash-brand--own {
+  border-bottom: 0;
+  padding: 0;
+}
+.wt-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px 20px;
+  /* the website header's running-stitch hem */
+  background: url('/studio-art/stitch-rule.svg') 18px 100% / 156px 6px repeat-x;
+}
+.wt-brand img {
+  display: block;
+  height: auto;
+  min-width: 0;
+}
+.wt-brand img:last-child {
+  flex: 1 1 auto;
+  max-width: 176px;
+}
+.ash-rail .ash-group__title,
+.ash-nav--drawer .ash-group__title {
+  font-family: var(--si-display);
+  font-size: calc(14px * var(--si-scale, 1));
+  font-weight: 450;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--wt-stitch);
+}
+/* Room around the rows whose names take two lines. */
+.ash-rail .ash-item {
+  min-height: 30px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+/* Where she is: four gold stitches down the side of the row, in place of a solid bar. */
+[data-marker='bar'] .ash-item[aria-current='page'] {
+  position: relative;
+  background: #172a42;
+  box-shadow: none;
+}
+[data-marker='bar'] .ash-item[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  inset: 5px auto 5px 3px;
+  width: 3px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(var(--wt-stitch) 0 5px, transparent 5px 8px);
+}
+.ash-rail .ash-badge--alert {
+  background: var(--wt-claret);
+  color: #fff;
+}
+
+/* The bar across the top: a paper edge with a stitched hem. */
+.si-shell__bar {
+  position: relative;
+}
+.si-shell__bar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 2px;
+  height: 0;
+  border-top: 1.5px dashed color-mix(in srgb, var(--wt-stitch) 70%, transparent);
+  pointer-events: none;
+}
+
+/* Sanity's own buttons keep their width, so a long title shortens and the search box never slides
+   under the Drafts switch. */
+.si-shell__bar:not(.si-shell__bar--phone) .ash-bar__sanity {
+  flex: 1 0 190px;
+}
+
+/* ---------- Home: the band ---------- */
+.ahm .ahm-band[data-greeting='filled'] {
+  background: url('/studio-art/weave-midnight.svg'), #0f1b2d;
+  border-color: #0f1b2d;
+  overflow: visible;
+  padding-bottom: 0;
+}
+.ahm .ahm-band[data-greeting='filled'] .ahm-greet__hello {
+  font-size: clamp(30px, 1.6vw + 20px, 44px);
+  font-weight: 380;
+  color: #f4eee3;
+}
+.ahm .ahm-band__art {
+  top: 16px;
+  right: 28px;
+  height: 190px;
+  max-height: none;
+}
+
+/* Her jobs as kraft hang tags, hanging from the band's stitched hem. */
+.ahm .ahm-actions {
+  margin: 0 -24px;
+  padding: 18px 24px 0;
+  gap: 12px;
+  background: url('/studio-art/stitch-rule.svg') 0 0 / 156px 6px repeat-x;
+  transform: translateY(20px);
+  margin-bottom: 0;
+}
+.ahm .ahm__in > .ahm-band + * {
+  margin-top: 20px;
+}
+.ahm .ahm-act {
+  position: relative;
+  min-height: 56px;
+  padding: 8px 18px 8px 36px;
+  border: 1px solid var(--wt-kraft-edge);
+  border-radius: 4px;
+  /* the two cut corners of a hang tag */
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  background: var(--wt-kraft);
+  color: var(--wt-kraft-ink);
+}
+.ahm .ahm-act::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #0f1b2d;
+  box-shadow: 0 0 0 2px #c49a4a;
+}
+.ahm .ahm-act svg {
+  width: 26px;
+  height: 26px;
+  /* the tags stay kraft in dark mode, so their pictures stay claret */
+  color: var(--wt-claret);
+}
+.ahm .ahm-act--main svg {
+  color: #fff;
+}
+.ahm .ahm-act:hover {
+  background: #f0e2c4;
+  border-color: var(--wt-claret);
+  color: var(--wt-kraft-ink);
+}
+.ahm .ahm-act--main,
+.ahm .ahm-act--main:hover {
+  background: var(--wt-claret);
+  border-color: #6e2c22;
+  color: #fff;
+}
+.ahm .ahm-act--main:hover {
+  background: #6e2c22;
+}
+/* The outline is cut off by clip-path, so focus is drawn inside the tag. */
+[data-si-shell] .ahm a.ahm-act:focus-visible {
+  outline: 3px solid #28486b;
+  outline-offset: -5px;
+}
+[data-si-shell] .ahm a.ahm-act--main:focus-visible {
+  outline-color: #f0d58a;
+}
+
+/* ---------- Home: cards of her own ---------- */
+.wt-card {
+  display: grid;
+  gap: 16px;
+}
+.wt-fresh {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.wt-fresh__link {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+  color: var(--si-ink);
+  text-decoration: none;
+  border-radius: 6px;
+}
+.wt-fresh__name {
+  font-size: calc(13px * var(--si-scale, 1));
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.wt-fresh__link:hover .wt-fresh__name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wt-fresh__link--add .wt-fresh__name {
+  color: var(--si-link);
+  font-weight: 700;
+}
+.wt-fresh__link:focus-visible,
+.wt-pick:focus-visible,
+.wt-pages summary:focus-visible {
+  outline: 2px solid var(--si-ring);
+  outline-offset: 3px;
+}
+.wt-pages summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--si-link);
+  font-size: calc(14.5px * var(--si-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+.wt-pages[open] summary {
+  margin-bottom: 12px;
+}
+
+/* ---------- A hoop ---------- */
+.wt-hoop {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 6.5%;
+  border-radius: 50%;
+  background: var(--wt-wood);
+}
+/* the brass screw that closes it */
+.wt-hoop::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -2.5%;
+  width: 12%;
+  height: 7%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7a5a22, #e8cf8f 30%, #c49a4a 55%, #6b4c1c);
+}
+.wt-hoop img,
+.wt-hoop__cloth {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f4eee3 url('/studio-art/weave-linen.svg');
+  outline: 1px solid rgb(30 18 8 / 35%);
+  outline-offset: -1px;
+}
+.wt-hoop__cloth {
+  background-image: url('/studio-art/cross-stitch.svg'), url('/studio-art/weave-linen.svg');
+  background-repeat: no-repeat, repeat;
+  background-position:
+    center,
+    0 0;
+  background-size:
+    26% auto,
+    auto;
+}
+/* Photos she keeps out of the round hoops: a paper mount instead. */
+.wt-hoop--square {
+  border-radius: 6px;
+  padding: 5%;
+  background: var(--si-soft);
+  box-shadow: inset 0 0 0 1px var(--si-rule);
+}
+.wt-hoop--square::before {
+  display: none;
+}
+.wt-hoop--square img {
+  border-radius: 3px;
+}
+.wt-emptyhoop {
+  display: block;
+  width: 88px;
+}
+
+/* ---------- Her lists as pictures ---------- */
+.wt-wall,
+.wt-samples,
+.wt-threads {
+  list-style: none;
+  margin: 0;
+  padding: 16px 0 0;
+  display: grid;
+  gap: 28px 20px;
+  color: var(--si-ink);
+}
+.wt-wall {
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+}
+.wt-samples {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+.wt-threads {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 12px 16px;
+}
+.wt-wall__item,
+.wt-sample,
+.wt-thread {
+  position: relative;
+  min-width: 0;
+}
+.wt-wall__item {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.wt-wall__item .wt-hoop {
+  margin-bottom: 8px;
+}
+.wt-wall__name,
+.wt-sample__name,
+.wt-thread__name {
+  color: var(--si-ink);
+  font-size: calc(14px * var(--si-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.wt-wall__name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* The whole picture opens it, not only the words. */
+.wt-wall__name::after,
+.wt-sample__name::after,
+.wt-thread__name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+:is(.wt-wall__name, .wt-sample__name, .wt-thread__name):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is(.wt-wall__name, .wt-sample__name, .wt-thread__name):focus-visible {
+  outline: none;
+}
+:is(.wt-wall__item, .wt-sample, .wt-thread):has(a:focus-visible) {
+  outline: 2px solid var(--si-ring);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.wt-wall__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: inherit;
+  gap: 4px 8px;
+  color: var(--si-muted);
+  font-size: calc(13px * var(--si-scale, 1));
+}
+.wt-wall__item .wt-wall__meta {
+  justify-content: center;
+}
+.wt-sample {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--si-rule);
+  border-radius: 6px;
+  background: var(--si-card);
+}
+.wt-sample__pic {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 2;
+  margin-bottom: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #fbf8f1;
+}
+.wt-sample__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.wt-thread {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px;
+  border: 1px solid var(--si-rule);
+  border-radius: 6px;
+  background: var(--si-card);
+}
+/* Thread wound on a card: the color, with the sheen of the strands over it. */
+.wt-thread__chip {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 44px;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgb(30 18 8 / 30%);
+}
+.wt-thread__chip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wt-thread__chip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    172deg,
+    rgb(255 255 255 / 20%) 0 1px,
+    transparent 1px 3px,
+    rgb(0 0 0 / 14%) 3px 4px
+  );
+}
+.wt-thread__words {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* ---------- Her small screens: pages, season and notice starting points ---------- */
+.wt-screen {
+  container-type: inline-size;
+  padding: 28px 28px 48px;
+  color: var(--si-ink);
+  font-family: var(--si-body);
+}
+.wt-screen__title {
+  margin: 0;
+  font-family: var(--si-display);
+  font-size: calc(24px * var(--si-scale, 1));
+  font-weight: 450;
+  line-height: 1.15;
+}
+.wt-screen .wt-screen__lead {
+  max-width: 60ch;
+  margin: 8px 0 24px;
+  color: var(--si-muted);
+  font-size: calc(14.5px * var(--si-scale, 1));
+  line-height: 1.5;
+}
+.wt-screen .wt-group + .wt-group {
+  margin-top: 28px;
+}
+.wt-screen .wt-group__title {
+  margin: 0 0 12px;
+  font-family: var(--si-display);
+  font-size: calc(16px * var(--si-scale, 1));
+  font-weight: 500;
+}
+.wt-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+}
+.wt-pick {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 16px;
+  border: 1px solid var(--si-rule);
+  border-radius: 6px;
+  background: var(--si-card);
+  color: var(--si-ink);
+  text-decoration: none;
+}
+.wt-pick:hover {
+  border-color: var(--si-accent);
+}
+.wt-pick__icon {
+  flex: none;
+  color: var(--si-link);
+  font-size: 26px;
+  line-height: 0;
+}
+.wt-pick__words {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.wt-pick__title {
+  font-size: calc(14.5px * var(--si-scale, 1));
+  font-weight: 650;
+}
+.wt-pick__detail {
+  color: var(--si-muted);
+  font-size: calc(13px * var(--si-scale, 1));
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- A phone ---------- */
+@container (max-width: 759px) {
+  /* What needs her, then her weekly list, before the pictures. */
+  .ahm-cols .ahm-needs {
+    order: -2;
+  }
+  .ahm-cols .ahm-col > :where(:not(.asu-card)):has([data-tour='home-this-week']),
+  .ahm-cols .ahm-col > [data-tour='home-this-week'] {
+    order: -1;
+  }
+  .wt-fresh {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ahm .ahm-actions {
+    margin: 0 -16px;
+    padding: 18px 16px 0;
+  }
+  .ahm .ahm-act {
+    min-height: 60px;
+    padding: 8px 10px 8px 32px;
+  }
+  /* The small picture leaves the words too little room on half a phone. */
+  .ahm .ahm-act svg {
+    display: none;
+  }
+}
+@media (max-width: 599px) {
+  .wt-screen {
+    padding: 20px 16px 40px;
+  }
+  .wt-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+}
