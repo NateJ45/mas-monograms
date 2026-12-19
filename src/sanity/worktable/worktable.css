@@ -60,13 +60,20 @@
   flex: 1 1 auto;
   max-width: 176px;
 }
-.ash-rail .ash-group__title {
+.ash-rail .ash-group__title,
+.ash-nav--drawer .ash-group__title {
   font-family: var(--si-display);
   font-size: calc(14px * var(--si-scale, 1));
   font-weight: 450;
   letter-spacing: 0;
   text-transform: none;
   color: var(--wt-stitch);
+}
+/* Room around the rows whose names take two lines. */
+.ash-rail .ash-item {
+  min-height: 30px;
+  padding-top: 5px;
+  padding-bottom: 5px;
 }
 /* Where she is: four gold stitches down the side of the row, in place of a solid bar. */
 [data-marker='bar'] .ash-item[aria-current='page'] {
@@ -98,6 +105,12 @@
   height: 0;
   border-top: 1.5px dashed color-mix(in srgb, var(--wt-stitch) 70%, transparent);
   pointer-events: none;
+}
+
+/* Sanity's own buttons keep their width, so a long title shortens and the search box never slides
+   under the Drafts switch. */
+.si-shell__bar:not(.si-shell__bar--phone) .ash-bar__sanity {
+  flex: 1 0 190px;
 }
 
 /* ---------- Home: the band ---------- */
@@ -157,6 +170,11 @@
 .ahm .ahm-act svg {
   width: 26px;
   height: 26px;
+  /* the tags stay kraft in dark mode, so their pictures stay claret */
+  color: var(--wt-claret);
+}
+.ahm .ahm-act--main svg {
+  color: #fff;
 }
 .ahm .ahm-act:hover {
   background: #f0e2c4;
@@ -466,17 +484,17 @@
   font-weight: 450;
   line-height: 1.15;
 }
-.wt-screen__lead {
+.wt-screen .wt-screen__lead {
   max-width: 60ch;
   margin: 8px 0 24px;
   color: var(--si-muted);
   font-size: calc(14.5px * var(--si-scale, 1));
   line-height: 1.5;
 }
-.wt-group + .wt-group {
+.wt-screen .wt-group + .wt-group {
   margin-top: 28px;
 }
-.wt-group__title {
+.wt-screen .wt-group__title {
   margin: 0 0 12px;
   font-family: var(--si-display);
   font-size: calc(16px * var(--si-scale, 1));
@@ -527,6 +545,14 @@
 
 /* ---------- A phone ---------- */
 @container (max-width: 759px) {
+  /* What needs her, then her weekly list, before the pictures. */
+  .ahm-cols .ahm-needs {
+    order: -2;
+  }
+  .ahm-cols .ahm-col > :where(:not(.asu-card)):has([data-tour='home-this-week']),
+  .ahm-cols .ahm-col > [data-tour='home-this-week'] {
+    order: -1;
+  }
   .wt-fresh {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
