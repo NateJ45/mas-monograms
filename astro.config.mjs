@@ -76,12 +76,13 @@ export default defineConfig({
     // the sitemap too — otherwise we'd be advertising a page we tell crawlers to
     // skip. /studio and /preview are Studio plumbing (SSR, noindex); the sitemap
     // only walks prerendered routes so they are mostly excluded already, but the
-    // filter makes it explicit and future-proof.
+    // filter makes it explicit and future-proof. /styleguide is the noindex design wall.
     sitemap({
       filter: (page) =>
         !page.includes('/404') &&
         !page.includes('/thank-you') &&
         !page.includes('/studio') &&
+        !page.includes('/styleguide') &&
         !page.includes('/preview'),
     }),
     react(),

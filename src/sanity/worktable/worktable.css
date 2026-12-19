@@ -315,9 +315,10 @@
 .wt-hoop--square img {
   border-radius: 3px;
 }
+/* The shared empty message gives its drawing a 56px box (.asu-empty__art); bigger covers the title. */
 .wt-emptyhoop {
   display: block;
-  width: 88px;
+  width: 56px;
 }
 
 /* ---------- Her lists as pictures ---------- */
