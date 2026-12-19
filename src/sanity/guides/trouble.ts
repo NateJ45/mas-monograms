@@ -73,7 +73,7 @@ export const troubleGuides: Guide[] = [
         kind: 'steps',
         items: [
           {
-            text: 'Click the three dots beside `Publish` at the bottom right.',
+            text: 'Click the three dots at the bottom right.',
             see: 'A short menu opens.',
           },
           {
@@ -172,7 +172,7 @@ export const troubleGuides: Guide[] = [
       { kind: 'h', text: 'Move something to Trash on purpose' },
       {
         kind: 'p',
-        text: 'Open it, click the three dots beside `Publish`, choose `Move to Trash`, then `Yes, move it to Trash`. It comes off your website in about 2 to 3 minutes, with no Publish to press.',
+        text: 'Open it, click the three dots at the bottom right, choose `Move to Trash`, then `Yes, move it to Trash`. It comes off your website in about 2 to 3 minutes, with no Publish to press.',
       },
       {
         kind: 'p',

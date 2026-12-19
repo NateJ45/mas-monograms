@@ -14,7 +14,7 @@
 //     (src/sanity/kit/publishNote.tsx), with the countdown in the status line.
 //   - UNDO and REDO ("Undo last change", "Redo") are added to every type she
 //     edits (PORTS.md card 27, PORTABLE components/UndoRedo.tsx + undoRedo.ts).
-//     They sit in the three-dots menu beside Publish; Ctrl+Z / Ctrl+Shift+Z do
+//     They sit in the three-dots menu at the bottom right; Ctrl+Z / Ctrl+Shift+Z do
 //     the same outside a text box, through the undoRedoShortcuts plugin
 //     registered in sanity.config.ts.
 //   - TRASH (Phase D, 2026-10-05; the kit's since 2026-10-18): "Move to Trash"

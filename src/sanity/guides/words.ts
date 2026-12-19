@@ -354,7 +354,7 @@ export const wordGuides: Guide[] = [
         items: [
           { text: 'Open the page or photo you changed.' },
           {
-            text: 'Click the three dots beside `Publish` at the bottom right, and choose `Copy a link so someone can see this before it is on your website`.',
+            text: 'Click the three dots at the bottom right, and choose `Copy a link so someone can see this before it is on your website`.',
             see: 'A note says "Link copied".',
           },
           {
