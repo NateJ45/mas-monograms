@@ -319,9 +319,9 @@ Brought in from the starter the same day. Settings and shared code are described
   `sanityFetch` passes answers through `withoutGaps`, and the Checkup names untidy addresses
   (`addressRules` in `kit.config.ts`, a route for each type with a page). This site has no `redirect` or `shortLink`
   type, so `redirects.ts` and `short-links.ts` are copied only because the Checkup rules import them. CI runs
-  `npm run test:awkward` after the link check: one build from deliberately awkward content. Its copy of
-  `scripts/awkward-build.mjs` is a fork on purpose (no PORTABLE marker): the final "good redirect survives" check runs only
-  when there is a `redirect` type.
+  `npm run test:awkward` after the link check: one build from deliberately awkward content.
+- **Card 248.** `scripts/awkward-build.mjs` is the shared copy again: it looks for the good redirect only where a site has a
+  `redirect` type. "Before you publish" and the Checkup look links up among everything published, skipped types included.
 - **Card 246.** `BaseLayout.astro` builds the tab title with `pageTitle()` (joined with " — ", as before, so no tab
   changed); pages that show an entry's name use `firstText()`. Guides and tours say "the three dots at the bottom
   right"; Publish is in the top bar on a computer and at the bottom on a phone.
