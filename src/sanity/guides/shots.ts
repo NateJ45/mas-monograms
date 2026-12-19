@@ -94,4 +94,18 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
     height: 770,
     marks: [{ kind: 'ring', x: 4, y: 89.5, w: 92, h: 8.5 }],
   },
+  'away-form': {
+    src: '/guide-shots/away-form.webp',
+    alt: 'The I am away for a while form on a phone: first and last day away, what it says, and the button that puts it on the website.',
+    width: 400,
+    height: 732,
+    marks: [{ kind: 'ring', x: 4, y: 89, w: 92, h: 9 }],
+  },
+  'post-photo-form': {
+    src: '/guide-shots/post-photo-form.webp',
+    alt: 'Post a photo on a phone: a note saying to pick My Style Gallery, three numbered steps, and the buttons to take or choose a photo.',
+    width: 400,
+    height: 764,
+    marks: [{ kind: 'ring', x: 4, y: 91, w: 92, h: 8 }],
+  },
 };
