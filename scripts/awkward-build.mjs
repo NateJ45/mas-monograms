@@ -1,6 +1,4 @@
-// FORKED from the starter's copy on purpose (2026-12-19), so no PORTABLE marker: this site has no
-// `redirect` type, so the last check (the good redirect survives the bad ones) only runs when the
-// awkward content included redirects. The starter's copy asks for it always; fold this back there.
+// PORTABLE: canonical copy - ncs-astro-sanity-starter is the library of record for this file
 // =============================================================================
 // awkward-build.mjs - one build from the worst content we can think of (card 245)
 // =============================================================================
@@ -243,6 +241,7 @@ async function main() {
       `${untitled.length} page(s) have an empty or "null" title, such as ${untitled[0]}. Use firstText() from src/lib/page-title.ts.`,
     );
   }
+  // Only a site with a `redirect` type had the good one to lose (card 248).
   if (
     docs.some((d) => d._type === 'redirect') &&
     !/^\/fine\/?\s+\/contact/m.test(read('_redirects'))
