@@ -26,7 +26,8 @@
 // =============================================================================
 
 import type { ObjectInputProps } from 'sanity';
-import { useEditState, useFormValue } from 'sanity';
+import { useFormValue } from 'sanity';
+import { useEditState } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy';
 import { Card, Stack, Text } from '@sanity/ui';
 import { LockIcon } from '@sanity/icons/Lock';
 import { pathForDoc } from '../urls';

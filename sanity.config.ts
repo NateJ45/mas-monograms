@@ -176,7 +176,6 @@ export default defineConfig({
   // comments are team features; "What's new" is Sanity's product news.
   releases: { enabled: false },
   scheduledDrafts: { enabled: false },
-  scheduledPublishing: { enabled: false },
   tasks: { enabled: false },
   announcements: { enabled: false },
 
