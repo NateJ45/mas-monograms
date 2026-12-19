@@ -15,10 +15,14 @@ import { hasGa } from '@/lib/analytics-config';
 import { eventsConfig } from '@/config/events';
 import { withEventsSentence } from '@/lib/privacy-events';
 import { getSiteSettings, getAllLegalPages, getLegalPageBySlug } from '@/lib/queries';
+import { buildableAddress } from '@/lib/web-address';
+import { firstText } from '@/lib/page-title';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const pages = await getAllLegalPages();
-  return (pages ?? []).filter((p: any) => p.slug).map((p: any) => ({ params: { slug: p.slug } }));
+  return (pages ?? [])
+    .filter((p: any) => buildableAddress(p.slug))
+    .map((p: any) => ({ params: { slug: p.slug } }));
 };
 
 const { slug } = Astro.params as { slug: string };
@@ -31,7 +35,8 @@ if (!page && import.meta.env.PROD) {
   throw new Error(`[legal] "${slug}" was listed but came back empty; refusing to publish it blank`);
 }
 
-const title = page?.title ? `${page.title} — MAS Monograms` : 'MAS Monograms';
+const pageName = firstText(page?.title);
+const title = pageName ? `${pageName} — MAS Monograms` : 'MAS Monograms';
 const description = page?.seoDescription ?? `${page?.title ?? 'Policy'} for MAS Monograms.`;
 const updated = page?.lastUpdated ? formatDate(page.lastUpdated) || null : null;
 // The privacy page also says what clicks and form actions are counted, worked out from

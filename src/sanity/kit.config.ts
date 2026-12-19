@@ -29,6 +29,8 @@
 import type { KitConfig } from './kit/types';
 import { genericRules, type CheckupRule } from '../lib/studio-checkup';
 import { MAS_RULES } from './checkupRules';
+import { addressRules } from '../lib/studio-checkup-addresses';
+import { RESERVED_SLUGS } from '../lib/reservedSlugs';
 import { GUIDE_CATEGORIES, GUIDE_FOR_FIELD, GUIDES_FOR_TYPE, guides } from './guides/content';
 import { makeGuideView } from './components/GuideView';
 import { envVal } from './urls';
@@ -70,6 +72,16 @@ const rules: CheckupRule[] = [
     altExemptFields: ['logo', 'favicon', 'icon', 'logoImage', 'seoImage', 'ogImage'],
   }),
   ...MAS_RULES,
+  // Card 245: untidy addresses, in plain words. A route for every type with a page of its own
+  // (src/pages), no trailing slash. The custom page, journal and service types have no page yet.
+  ...addressRules({
+    reserved: RESERVED_SLUGS,
+    routes: {
+      itemCategory: (slug) => `/${slug}`,
+      collection: (slug) => `/collections/${slug}`,
+      legalPage: (slug) => `/legal/${slug}`,
+    },
+  }),
 ];
 
 export const kitConfig: KitConfig = {

@@ -11,7 +11,7 @@ import { DocumentIcon } from '@sanity/icons/Document';
 import { SEO_DESCRIPTION, SEO_DESCRIPTION_TOO_LONG, TOO_LONG } from './_copy';
 import { SEO_PREVIEW } from './_seoPreview';
 import { LockedAddressInput } from '../components/LockedAddressInput';
-import { liveAddress, newAddress } from './_address';
+import { addressRule } from '../addressRule';
 
 export const legalPage = defineType({
   name: 'legalPage',
@@ -89,11 +89,7 @@ export const legalPage = defineType({
       options: { source: 'title', maxLength: 60 },
       // Phase D: locked once published (components/LockedAddressInput.tsx).
       components: { input: LockedAddressInput },
-      validation: (Rule) => [
-        Rule.required().error('Please press Generate so this page has a web address.'),
-        Rule.custom(newAddress),
-        Rule.custom(liveAddress).warning(),
-      ],
+      validation: addressRule(),
     }),
     defineField({
       name: 'displayOrder',

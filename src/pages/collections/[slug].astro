@@ -38,10 +38,12 @@ import { getSiteSettings, getAllCollectionSlugs } from '@/lib/queries';
 import { editField, editItem, editOther } from '@/lib/edit-target';
 import { loadCollection, type PageProps, type CollectionData } from '@/lib/page-data';
 import { collectionPhotos, collectionQuoteHref } from '@/lib/collections';
+import { buildableAddress } from '@/lib/web-address';
+import { firstText } from '@/lib/page-title';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const slugs = await getAllCollectionSlugs();
-  return (slugs ?? []).filter(Boolean).map((slug) => ({ params: { slug } }));
+  return (slugs ?? []).filter(buildableAddress).map((slug) => ({ params: { slug } }));
 };
 
 const { slug } = Astro.params as { slug: string };
@@ -85,7 +87,8 @@ const banner = ownBanner
       subhead: shopPage?.ctaSubhead ?? undefined,
     };
 
-const title = collection.seoTitle || `${collection.name} | ${site.name}`;
+const title =
+  firstText(collection.seoTitle) ?? `${firstText(collection.name) ?? 'Collection'} | ${site.name}`;
 const description =
   collection.seoDescription ||
   collection.intro ||

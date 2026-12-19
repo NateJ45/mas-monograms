@@ -13,7 +13,7 @@ import { defineType, defineField, defineArrayMember } from 'sanity';
 import { orderRankField } from '@sanity/orderable-document-list';
 import { TextIcon } from '@sanity/icons/Text';
 import { PHOTO_WORDS, PHOTO_WORDS_NEEDED } from './_copy';
-import { liveAddress, newAddress } from './_address';
+import { addressRule } from '../addressRule';
 
 export const font = defineType({
   name: 'font',
@@ -125,7 +125,7 @@ export const font = defineType({
       type: 'slug',
       description: 'Made from the font name. Press Generate if it is empty.',
       options: { source: 'name', maxLength: 50 },
-      validation: (Rule) => [Rule.custom(newAddress), Rule.custom(liveAddress).warning()],
+      validation: addressRule({ optional: true }),
     }),
   ],
   __experimental_search: [{ path: 'name', weight: 10 }],

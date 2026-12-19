@@ -10,7 +10,7 @@
 // actual post copy; everything else is metadata.
 
 import { defineType, defineField, defineArrayMember } from 'sanity';
-import { liveAddress, newAddress } from './_address';
+import { addressRule } from '../addressRule';
 
 export const journalEntry = defineType({
   name: 'journalEntry',
@@ -47,11 +47,7 @@ export const journalEntry = defineType({
         'URL-friendly version (auto-generated from title). The post lives at /journal/{slug}.',
       options: { source: 'title', maxLength: 96 },
       group: 'meta',
-      validation: (Rule) => [
-        Rule.required(),
-        Rule.custom(newAddress),
-        Rule.custom(liveAddress).warning(),
-      ],
+      validation: addressRule(),
     }),
     defineField({
       name: 'excerpt',
