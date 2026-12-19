@@ -45,9 +45,8 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
   Trash). Put up a notice from Quick update on a phone, see it across the top of the live site after the
   rebuild, and that it hides itself after its last day. The page itself was checked rendered with real
   photos (a local scratch page), not from a published document.
-- **Take the Site Guide's pictures (2026-12-19).** The old ones showed the old Studio, so the guides have none for now.
-  `tools/guide-shots/` (`shots.json`, `shots-phone.json`) lists the eleven; add each to `src/sanity/guides/shots.ts` and
-  its guide shows it. Until then `content.ts` leaves them out.
+- **Two Site Guide pictures left (2026-12-19).** Nine of eleven are retaken; `away-form` and `post-photo-form` are not.
+  Add each to `src/sanity/guides/shots.ts` and its guide shows it. Until then `content.ts` leaves them out.
 - **Check the new Studio interface signed in (2026-12-19, starter card 241).** It was looked at in the bench
   (`tools/studio-bench`) with made-up documents, not with Mary Ann's. Open `/studio` and check: Home's tags each open
   the right place; Photos of my work shows hoops and "Put photos in order" still drags; a notice and a season page

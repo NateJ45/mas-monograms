@@ -26,7 +26,72 @@
 import type { GuideShotData } from '../../lib/studio-look.ts';
 
 export const GUIDE_SHOTS: Record<string, GuideShotData> = {
-  // Empty since 2026-12-19: the pictures taken on 2026-10-19 showed the old Studio. New ones
-  // come from tools/guide-shots/ (shots.json and shots-phone.json hold the keys). Until a key
-  // has an entry here, content.ts leaves its picture out of the guide.
+  // Taken 2026-12-19 on the test bench (tools/studio-bench), with made-up items and no
+  // avatar or name in view.
+  'home-weekly': {
+    src: '/guide-shots/home-weekly.webp',
+    alt: 'The "My weekly 15 minutes" card on Home: five jobs in a line, two of them checked, with buttons to open Messages and the Checkup.',
+    width: 574,
+    height: 628,
+    marks: [
+      { kind: 'stone', x: 69, y: 12.4, label: 'A check means it is done for this week.' },
+      { kind: 'stone', x: 45, y: 57, label: 'A button takes you straight to the job.' },
+    ],
+  },
+  'publish-button': {
+    src: '/guide-shots/publish-button.webp',
+    alt: 'The top of an open item: its name, a note that it is up to date on the website, and the Publish button at the right.',
+    width: 610,
+    height: 180,
+    marks: [{ kind: 'ring', x: 77, y: 35, w: 22.5, h: 29 }],
+  },
+  'price-tag-form': {
+    src: '/guide-shots/price-tag-form.webp',
+    alt: 'A price tag in the editor: the name on the tag, and the box for the price per piece in dollars.',
+    width: 610,
+    height: 400,
+    marks: [{ kind: 'ring', x: 4, y: 82, w: 92, h: 11.5 }],
+  },
+  'photo-new-form': {
+    src: '/guide-shots/photo-new-form.webp',
+    alt: 'A new photo in the editor: the Photo box with its Upload button, and the box to describe the photo in a few words.',
+    width: 610,
+    height: 460,
+    marks: [{ kind: 'ring', x: 60.5, y: 43, w: 16, h: 8 }],
+  },
+  'clearance-new-form': {
+    src: '/guide-shots/clearance-new-form.webp',
+    alt: 'A new clearance item in the editor: the name of the item and, below it, the Sold switch.',
+    width: 610,
+    height: 460,
+    marks: [{ kind: 'stone', x: 24, y: 63, label: 'Turn Sold on when it sells.' }],
+  },
+  'question-form': {
+    src: '/guide-shots/question-form.webp',
+    alt: 'A new question and answer in the editor: a box for the question, and a box for the answer with a small toolbar.',
+    width: 610,
+    height: 460,
+    marks: [],
+  },
+  'notice-templates': {
+    src: '/guide-shots/notice-templates.webp',
+    alt: 'The window that asks what a new notice should start from: an order date, new clearance items, or being away.',
+    width: 638,
+    height: 296,
+    marks: [],
+  },
+  'quick-update-tiles': {
+    src: '/guide-shots/quick-update-tiles.webp',
+    alt: 'Quick update on a phone: big buttons for Post a photo, Mark a clearance item sold and Change a price.',
+    width: 400,
+    height: 770,
+    marks: [{ kind: 'ring', x: 4, y: 32.5, w: 92, h: 20 }],
+  },
+  'deadline-form': {
+    src: '/guide-shots/deadline-form.webp',
+    alt: 'The Order deadline form on a phone: what it is for, the last day to order, your own words, and the button that puts it on the website.',
+    width: 400,
+    height: 770,
+    marks: [{ kind: 'ring', x: 4, y: 89.5, w: 92, h: 8.5 }],
+  },
 };
