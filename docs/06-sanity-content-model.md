@@ -59,8 +59,8 @@ Spec: `docs/superpowers/specs/2026-10-05-studio-direction.md`. What changed in t
   question and answer", with [bracketed prompts] in her voice; a box still holding brackets gets a yellow note
   (`bracketsLeft` in `_copy.ts`). Tested by `src/lib/studio-templates.test.ts`.
 - **Phase B (2026-10-05): `studioNotes.helpContact`** ("Who to ask for help", optional string, Studio-only,
-  never on the website). The Help page's "Still stuck? Ask ..." line reads it; empty, it says "the person who
-  built your website" (`HELP_CONTACT_FALLBACK` in `src/sanity/components/HelpPane.tsx`). Nothing is
+  never on the website). The Site Guide's "Ask for help" guide shows it at the top; empty, the guide just
+  names Nathan (`src/sanity/components/useGuides.ts`). Nothing is
   pre-filled: Nathan fills it in. `studioNotes` shows on the desk as Help > "My notes". The `studioGuide`
   document is no longer on the desk (the repo handbook in `src/sanity/guides` replaced it) but is kept.
 

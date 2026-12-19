@@ -586,3 +586,20 @@
     gap: 24px 14px;
   }
 }
+
+/* ---------- The Site Guide ---------- */
+/* The shared wiki draws a guide a size down in the help panel beside the editor
+   (kit/guide/wikiCss.ts). Hers stays at reading size there too. */
+.ui-wk [data-panel].wk-article,
+[data-panel].wk-article {
+  font-size: 18px;
+}
+[data-panel].wk-article .wk-top h1 {
+  font-size: 25px;
+}
+[data-panel].wk-article .wk-top__lead {
+  font-size: 18.5px;
+}
+[data-panel].wk-article .wk-h h2 {
+  font-size: 22px;
+}

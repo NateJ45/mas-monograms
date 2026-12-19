@@ -49,14 +49,14 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
   (`tools/studio-bench`) with made-up documents, not with Mary Ann's. Open `/studio` and check: Home's tags each open
   the right place; Photos of my work shows hoops and "Put photos in order" still drags; a notice and a season page
   ask which ready-made one to start from; Publish shows the countdown; Trash and Bring it back work; Edit on the page still opens
-  boxes by clicking. Then retake the guide pictures (`src/sanity/guides/shots.ts`): any that show the old bar or lists
-  are out of date.
+  boxes by clicking.
+  In the Site Guide: search finds a guide, "Ask for help" shows the contact from My notes, and Print prints only the guide.
 - **Check the kit Studio signed in (2026-10-18).** It replaces the Phase A, B and D click lists below for
   everything the kit now draws. Open `/studio` signed in, read the console, and check: Home opens first with
   the Indigo Deep banner, the Hoop Seal, "Monograms" in Petemoss and the gold thread along the foot; the four
   big buttons land on a new photo, the clearance items, the price tags and the phone box; "My weekly 15
   minutes" ticks (and a hand tick sticks after a reload); the Fix-it list names things with Edit buttons; the
-  status line under the top bar; the Site Guide shows her handbook (quick answers, search, print); "Help for
+  status line under the top bar; the Site Guide opens (search, print); "Help for
   this page" beside a photo lists the photo guides; Move to Trash and Bring it back on a throwaway question;
   the icons (hoop, spool, needle, tag, tote, seal) in the
   desk and lists in light and dark; the larger type is still there; the tour shows once.
@@ -73,9 +73,6 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
   "+" button; a new photo from the "+" lands at the end; "Copy a link..." on the Pricing page gives a link
   that opens the page with unpublished changes in a private window (on the deployed https Studio only); the
   Google preview updates as she types; a shop category's address shows locked with the "Ask Nathan" note.
-- **Handbook guides out of date after Phase D** (B owns `src/sanity/guides`): anything saying Delete is
-  permanent or that there is no Trash, anything telling her to type a "Position" number, and anything saying
-  photos are listed newest first. See the Phase D report for the list.
 
 - **Click-check "My brand kit" (Phase F, 2026-10-05) in the signed-in browser.** Verified by types, lint,
   build, `src/lib/brand-kit.test.ts` and by viewing every generated picture, not by clicking. Check: the
@@ -109,15 +106,6 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
   menu lists only the seven things she makes; a reference box offers no "Create new Home page"; Publish
   shows the "about 2 to 3 minutes" toast once the publish lands; "Undo last change" and "Redo" are in the
   three-dots menu; the Sold / Needs a photo / Google badges appear; the thread list shows colour dots.
-- **Check the Phase B handbook and checkup in the signed-in browser (2026-10-05).** Verified by types,
-  unit tests and reading only. Help (how do I...?) > "Guides and quick answers": the five quick answers,
-  the search box (try "sold", "phone"), "Guides by topic" (empty topics hidden), a guide opens in place with
-  big numbered steps, "What you will see" lines and the badge; every "Take me there" card lands on the right
-  form, box or list (hash routing); the Stripe card opens a new tab; "See also" buttons switch guides; "Print
-  this guide" previews ONLY the guide (`#mas-guide-print`); "Back to all guides". "My notes" opens with
-  Overview and "Edit notes" tabs and the new "Who to ask for help" box. "What needs attention" opens from the
-  desk, the Welcome card and the top-bar tool, shows "All clear" or cards with working buttons, and lists no
-  Sanity system records as unpublished changes. "How the website works" is gone from the desk.
 - **"Who to ask for help"** is set (2026-10-05): "Nathan Nixon, nathanjnixon86@gmail.com", published, and the
   live Help page shows it. Add a phone number there if Nathan wants her to be able to call.
 - **Tell Mary Ann her editor moved** and move her bookmark to `<site>/studio`. (The old "Start Here" guide
@@ -158,12 +146,9 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
   pictures.** `brand/brand.config.json` `studio.look` names her devices (gold cross-stitch marker, round claret
   stones joined by a claret running stitch that draws itself, indigo / gold / claret callouts, the thread hem
   along banner feet, the Midnight weave on featured panels, banner titles in the swash italic in thread gold).
-  Her Site Guide (`HelpPane` + `GuideView`, her own richer guide format) is drawn in the kit's pieces
-  (`src/sanity/kit/ui/`); guide icons are registry meanings (`GUIDE_MEANINGS` in `src/sanity/guides/iconNames.ts`).
   "View the website" on Home's banner wears her site's paper-patch button (`homeBanner.style.chip`, shape `stitched`, in `src/sanity/kit.config.ts`; card 135), and
   the /studio splash is her hoop with the name set as her headlines are (`StudioSplashMotif.astro`, in the slot of the shared `StudioSplash.astro`, card 132), with the kit's stone path as its progress; the offline page shares the partial and shows her thread motif.
-  Still to do: check the signed-in Studio (Home banner, Site Guide, Help for this page) in a real browser; the
-  kit's own `/kit-harness/guide/` view reads the kit's guide shape, not hers, so use `/kit-harness/studio/site-guide`.
+  Still to do: check the signed-in Studio (Home banner, Site Guide, Help for this page) in a real browser.
   Art sources in `public/studio-art/` (drawn by `node scripts/gen-studio-art.mjs`).
 
 - **Starter card 122 (private and hidden pages) to adopt next round.** Only its PORTABLE copies are in
@@ -214,14 +199,6 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
 - **`Hero.astro` and its scripts are now unused** (HeroBackground, HeroFillScript, HeroSlideshowScript,
   HeroTriScript): the old preview was their last user. Only `src/lib/page-fields.test.ts` reads Hero.astro
   (for the "no accent picker" absence). Delete them and move that assertion when convenient.
-- **Get found: guide text to catch up with the site (site side done 2026-10-05, see Recently closed).**
-  For the Studio guides owner (`src/sanity/guides/getFound.ts`, not edited by the site pass): mention the
-  footer and thank-you review link in `reviews-and-word-of-mouth` and `google-business-profile` (it shows
-  once `Your Google review link` is filled; its words are `Words on your review link`); tell her to paste
-  her listing into `Your Google listing link` (`siteSettings.googleBusinessUrl`) in
-  `google-business-profile`; `is-it-working` can now say each quote email shows "Where they found you"
-  for QR scans, and that the four new answers are already in the list; the `facebook-page` maintenance
-  note's platform list gained Nextdoor.
 - **No email signup.** The site cannot collect a newsletter list; the guide says so. Only build one if
   Nathan decides it is worth it.
 - **First real quote with a QR tag.** The utm path is proven by unit tests and a Playwright test up to the

@@ -2,8 +2,8 @@
 // =============================================================================
 // Mary Ann's Site Guide: every guide, its sections, and where the help buttons lead
 // =============================================================================
-// Written for this site on 2026-12-19 from docs/agent/guide-audit.md, in the shared wiki
-// layout (starter PORTS.md card 242, drawn by src/sanity/kit/guide/). This is DATA, not code.
+// Written for this site on 2026-12-19 in the shared wiki layout
+// (starter PORTS.md card 242, drawn by src/sanity/kit/guide/). This is DATA, not code.
 // How to write a guide, with every block: docs/agent/studio-guides.md.
 //
 // One file per section (getFound is two). This file only joins them up, so a new guide

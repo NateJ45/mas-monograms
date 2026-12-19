@@ -30,7 +30,7 @@ export const TOURS: TourDef[] = [
         title: 'Your tags',
         short: 'Tags',
         meaning: 'post',
-        body: 'One tag for each job you do most: add a photo, mark something sold, change a price, see your quote requests. Each one opens the right place.',
+        body: 'One tag for each job you do most: add a photo, mark something sold, change a price, see your quote requests. For anything else, press New at the top right.',
       },
       {
         anchor: 'home-this-week',
@@ -51,7 +51,7 @@ export const TOURS: TourDef[] = [
         title: 'Quick update, for your phone',
         short: 'Quick update',
         meaning: 'quickUpdate',
-        body: 'A photo of your work, a sold sign, a new price, a notice or a week away, in a few presses.',
+        body: 'A sold sign, a new price, a notice or a week away, in a few presses. These go on your website straight away. Only a photo waits for Publish.',
       },
       {
         anchor: 'tool-structure',
@@ -65,7 +65,7 @@ export const TOURS: TourDef[] = [
         title: 'Help is always here',
         short: 'Help',
         meaning: 'help',
-        body: 'Step-by-step help for every job, with pictures. You can print any guide.',
+        body: 'Step-by-step help for every job. Type a word to find the right guide, or start with the four at the top. You can print any of them.',
       },
     ],
   },
@@ -77,15 +77,15 @@ export const TOURS: TourDef[] = [
     steps: [
       {
         anchor: 'home-this-week',
-        title: 'This week',
+        title: 'My weekly 15 minutes',
         meaning: 'step',
         body: 'The jobs that come round every week. Each one checks itself when it is done, and the ones you do by hand have a checkbox.',
       },
       {
         anchor: 'home-is-it-live',
-        title: 'Is it live?',
+        title: 'Is it on my website yet?',
         meaning: 'publishing',
-        body: 'After you publish, this says when your website has caught up, usually within a few minutes.',
+        body: 'After you publish, this says when your website has caught up, in about 2 to 3 minutes.',
       },
       {
         anchor: 'home-recent',
@@ -120,7 +120,7 @@ export const TOURS: TourDef[] = [
         title: 'Change a price',
         short: 'Price',
         meaning: 'give',
-        body: 'Pick a price tag, type the new price and save. Your Pricing page updates in a few minutes.',
+        body: 'Pick a price tag, type the new price and save. Your Pricing page shows it in about 2 to 3 minutes.',
       },
       {
         anchor: 'quick:deadline',
@@ -163,7 +163,7 @@ export const TOURS: TourDef[] = [
         title: 'Then Publish',
         short: 'Publish',
         meaning: 'publishing',
-        body: 'Nothing is on your website until you press Publish. Then wait 2 to 3 minutes.',
+        body: 'Press Publish at the top or at the bottom: they do the same thing. Your photo is on your website in about 2 to 3 minutes.',
       },
     ],
   },
@@ -203,6 +203,15 @@ export const WELCOME: WelcomeConfig = {
 };
 
 export const WHATS_NEW: WhatsNewEntry[] = [
+  {
+    date: '2026-12-19',
+    title: 'Your Site Guide is rewritten',
+    items: [
+      'Every guide matches your new Studio, and most are shorter.',
+      'Type a word at the top of the Site Guide to find the right one.',
+      'The words for your Google, Facebook and Instagram pages have a Copy button.',
+    ],
+  },
   {
     date: '2026-12-19',
     title: 'Your Studio has a new look',
