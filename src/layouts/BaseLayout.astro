@@ -1,6 +1,6 @@
 ---
 import { internalHref } from '@/lib/internal-href';
-import { pageTitle } from '@/lib/page-title';
+import { firstText, pageTitle } from '@/lib/page-title';
 // Foundation, edit with care
 // Site-wide layout. Provides:
 //   - <html lang>, document head, OG/Twitter meta
@@ -108,7 +108,11 @@ const absOg = resolvedOg.startsWith('http') ? resolvedOg : new URL(resolvedOg, s
 // Build the document title with pageTitle() (src/lib/page-title.ts, PORTS.md card 246): the
 // site's name once on the end, joined by " — " as this site always has, a title that says the
 // name already left as it is, and no title at all gives the site's name.
-const { full: fullTitle } = pageTitle(title, site.name);
+// A title that already says the name keeps its own mark too ("Fall | MAS Monograms").
+const givenTitle = firstText(title);
+const fullTitle = givenTitle?.toLowerCase().includes(site.name.toLowerCase())
+  ? givenTitle
+  : pageTitle(title, site.name).full;
 
 // Auto-inject LocalBusiness on every page when siteSettings is available.
 // Pages can still pass their own additional schemas (Service, FAQPage, BreadcrumbList).

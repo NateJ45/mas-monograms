@@ -40,10 +40,10 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
   },
   'publish-button': {
     src: '/guide-shots/publish-button.webp',
-    alt: 'The top of an open item: its name, a note that it is up to date on the website, and the Publish button at the right.',
+    alt: 'The top of an open item: the way back to the list, a note that it is up to date on the website, and the Publish button at the right.',
     width: 610,
     height: 180,
-    marks: [{ kind: 'ring', x: 77, y: 35, w: 22.5, h: 29 }],
+    marks: [{ kind: 'ring', x: 76.9, y: 32, w: 22.8, h: 29 }],
   },
   'price-tag-form': {
     src: '/guide-shots/price-tag-form.webp',
