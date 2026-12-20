@@ -32,6 +32,7 @@ import { TagIcon } from '@sanity/icons/Tag';
 import { TextIcon } from '@sanity/icons/Text';
 import { TrashIcon } from '@sanity/icons/Trash';
 import type { StudioInterfaceConfig } from '../lib/studio-interface';
+import { largeArtFrom } from '../lib/studio-large-art';
 import { STAFF_TYPE, WEEK_TYPE } from '../lib/studio-kit';
 import { TRASH_TYPE } from '../lib/studio-trash';
 import { SHARE_RECORD_TYPE } from '../lib/preview-share';
@@ -186,7 +187,6 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     arrangement: 'split',
     greeting: 'filled',
     thumbnail: false, // the home page draws on a canvas, so a still of it is blank
-    art: { src: '/studio-art/hoop-thread.svg', width: 262, height: 262 },
     cards: [
       ['needs', 'week', FreshOffTheHoop, YourPagesCard],
       ['website', ComingUpCard, 'recent', 'visitors', 'rail'],
@@ -442,6 +442,10 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
 
   // One editor: Home's "Needs you" and the count on Messages already say it.
   bell: { hide: true },
+
+  // One large drawing a screen (starter card 249); the monogrammed tote stands for an empty gallery list.
+  // Home used to show hoop-thread.svg as its own picture (home.art, 262px); put that line back to restore it.
+  largeArt: largeArtFrom('/studio-art/large', undefined, { galleryItem: 'edit' }),
 
   emptyArt: { checkup: EmptyHoop, image: EmptyHoop, publishing: EmptyHoop, page: EmptyHoop },
 
