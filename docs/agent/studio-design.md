@@ -93,8 +93,8 @@ deadline, I am away for a while, Change my phone number or email, Make a QR code
 Not a grid of equal cards. On a computer it is a band across the top, then one wide column of things to do beside a
 narrower column of things to know.
 
-1. **The band.** Midnight, with her existing stitched banner (seal, gold running stitch into the gilded hoop, claret
-   thread). "Good morning, Mary Ann." in Fraunces, with the word _Monograms_ in the gold swash lettering as today, and
+1. **The band.** Midnight, with a large sketched drawing ("The worktable", from the `largeArt` set) beside the greeting. It replaced the earlier banner picture `hoop-thread.svg` on 2026-12-20; the seal, gold running stitch and claret
+   thread stay in the band's own styling. "Good morning, Mary Ann." in Fraunces, with the word _Monograms_ in the gold swash lettering as today, and
    the line "Nothing changes on your website until you press Publish."
 2. **Quick actions, as hang tags** that hang from the stitched hem of the band: kraft card, a punched hole, one of her
    own small pictures (hoop, tag, tote) and the words. On a phone they are a two-across grid, 48px or taller.
@@ -202,7 +202,7 @@ a gold running stitch for "you are here", kraft hang tags for actions, work show
 - **Type.** Fraunces for screen names, card titles and the greeting (440 to 560, never bold); the swash italic for one
   word on a screen; Mulish for everything else. Body 16px or more, 13px the floor.
 - **Motion.** The stitch at the current item and the weekly line draw once, 200ms. Reduced motion shows them finished.
-- **Empty and loading states.** The empty hoop with its claret thread tail (`hoop-thread.svg`), one line, one button.
+- **Empty and loading states.** One large sketched drawing (starter card 249, `public/studio-art/large/`; the tote stands for an empty photo list, "Gallery pieces"), a short line and one button. The old empty hoop with its claret thread tail (`hoop-thread.svg`, `EmptyHoop`) remains where no large drawing covers the screen.
   Loading bars are flat Linen with no shimmer.
 
 ### Colors and contrast
