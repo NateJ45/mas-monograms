@@ -1,21 +1,43 @@
 ---
 // Client wiring for AtelierStudio: every control drives the stage.
-//   initials  -> re-stitch (debounced 250ms; Enter renders at once)
-//   style     -> re-stitch
+//   who       -> names for one person or a couple, or the plain letters box
+//   names     -> the letters are put in order (src/lib/monogram-order.ts) and
+//                re-stitched when they change (debounced 250ms; Enter and
+//                leaving the box at once)
+//   initials  -> the plain letters box ("Just letters"), same timing
+//   style     -> re-stitch, and one person's letters are ordered again when the
+//                rule for the new style is a different one
 //   thread    -> recolour in place (mid-stitch too)
 //   fabric    -> re-weave and recolour in place
 //   Replay    -> stitch the current design again
-// Keeps the canvas aria-label, the status line (aria-live), the thread name,
-// the style blurb and the fabric note in step. Listens for
-// 'atelier:use-initials' (the home hero hands its typed initials over).
-// Its own component: never a <script> in a JSX expression.
+// Until somebody types, the stage, the gray words in the boxes and the reading
+// line all show the same made-up example, and a request leaves without letters.
+// Names never leave the page: their boxes belong to no form, and the one line
+// for the quote form goes through sessionStorage (leaveNames).
+// Keeps the canvas aria-label, the status line, the live region (after a pause,
+// so a screen reader hears whole names), the thread name, the style blurb and the
+// fabric note in step. Listens for 'atelier:use-initials' (the home hero hands
+// its typed initials over). Its own component: never a <script> in a JSX expression.
 ---
 
 <script>
   import type { Atelier } from '@/lib/atelier/engine';
+  import {
+    fullNames,
+    leaveNames,
+    lettersOf,
+    placeLetters,
+    readingLine,
+    readingParts,
+    tabStore,
+    type MonogramFor,
+    type MonogramNames,
+  } from '@/lib/monogram-order';
+  import { selectOnTap } from '@/lib/select-on-tap';
 
   type StageEl = HTMLElement & { __atelier?: Atelier };
   const DEBOUNCE_MS = 250;
+  const SAY_MS = 800;
 
   function cleanInitials(v: string): string {
     return Array.from(v.normalize('NFC'))
@@ -39,19 +61,35 @@
     root.dataset.studioInit = '1';
     const form = root.querySelector<HTMLFormElement>('[data-atelier-form]');
     const stage = root.querySelector<StageEl>('[data-atelier-stage]');
+    const who = root.querySelector<HTMLElement>('[data-atelier-who]');
     const input = root.querySelector<HTMLInputElement>('[data-atelier-initials]');
-    const status = root.querySelector<HTMLElement>('[data-atelier-status]');
-    const replay = root.querySelector<HTMLButtonElement>('[data-atelier-replay]');
-    const threadName = root.querySelector<HTMLElement>('[data-thread-name]');
-    const threadDot = root.querySelector<HTMLElement>('[data-thread-dot]');
-    if (!form || !stage) return;
+    if (!form || !stage || !who || !input) return;
+    const text = (sel: string) => root.querySelector<HTMLElement>(sel);
     const canvas = stage.querySelector('canvas');
+    const status = text('[data-atelier-status]');
+    const live = text('[data-atelier-live]');
+    const reading = text('[data-atelier-reading]');
+    const threadName = text('[data-thread-name]');
+    const threadDot = text('[data-thread-dot]');
+    const replay = root.querySelector<HTMLButtonElement>('[data-atelier-replay]');
+    const swap = root.querySelector<HTMLButtonElement>('[data-atelier-swap]');
+    const boxes = Array.from(root.querySelectorAll<HTMLInputElement>('[data-name]'));
+    const choices = Array.from(root.querySelectorAll<HTMLInputElement>('[data-who-choice]'));
+    const words = {
+      readingLetter: who.dataset.readingLetter ?? '',
+      readingMiddle: who.dataset.readingMiddle ?? '',
+    };
 
     const checked = (name: string) =>
       form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
-
-    let text = cleanInitials(input?.value ?? '') || stage.dataset.text || '';
-    let typeTimer = 0;
+    const mode = () => (choices.find((c) => c.checked)?.value ?? 'letters') as MonogramFor;
+    const exampleKey = () => (mode() === 'couple' ? 'egCouple' : 'egOne');
+    const typedNames = () =>
+      Object.fromEntries(boxes.map((b) => [b.dataset.name, b.value])) as MonogramNames;
+    const exampleNames = () =>
+      Object.fromEntries(
+        boxes.map((b) => [b.dataset.name, b.dataset[exampleKey()]]),
+      ) as MonogramNames;
 
     function read() {
       const s = checked('style');
@@ -69,15 +107,33 @@
       };
     }
 
+    /** The letters to stitch, in order, and whether somebody typed them. */
+    function letters() {
+      const style = read().style;
+      const as = mode() === 'couple' ? 'couple' : 'one';
+      const sample = placeLetters(as, exampleNames(), style);
+      if (mode() === 'letters') {
+        const typed = cleanInitials(input!.value);
+        return { text: typed || lettersOf(sample), typed: !!typed, placed: [] };
+      }
+      const placed = placeLetters(as, typedNames(), style);
+      const typed = placed.length > 0;
+      return { text: lettersOf(typed ? placed : sample), typed, placed: typed ? placed : sample };
+    }
+
     function describe() {
       const d = read();
+      const { text } = letters();
       const shown = d.style === 'single' ? Array.from(text).slice(0, 1).join('') : text;
       return [shown, d.styleLabel, d.threadLabel, d.fabricLabel].filter(Boolean).join(', ');
     }
 
+    /** Everything in words and colour. Cheap, so it runs on every key. */
     function sync() {
       const d = read();
-      stage!.dataset.text = text;
+      const now = letters();
+      root.dataset.who = mode();
+      stage!.dataset.text = now.text;
       stage!.dataset.style = d.style;
       stage!.dataset.thread = d.thread;
       stage!.dataset.fabric = d.fabric;
@@ -87,6 +143,15 @@
       const label = describe();
       canvas?.setAttribute('aria-label', label);
       if (status && status.textContent !== label) status.textContent = label;
+      const held = {
+        '[data-held-letters]': d.style === 'single' ? label.split(',')[0] : now.text,
+        '[data-held-style]': d.styleLabel,
+        '[data-held-cloth]': [d.threadLabel, d.fabricLabel].filter(Boolean).join(', '),
+      };
+      for (const [sel, words] of Object.entries(held)) {
+        const el = text(sel);
+        if (el) el.textContent = words;
+      }
       if (threadName) threadName.textContent = d.threadLabel;
       threadDot?.style.setProperty('--dot', d.thread);
       root.querySelectorAll<HTMLElement>('[data-style-blurb]').forEach((p) => {
@@ -95,16 +160,35 @@
       root.querySelectorAll<HTMLElement>('[data-fabric-note]').forEach((p) => {
         p.hidden = p.dataset.fabricNote !== d.fabricKey;
       });
-      return d;
+
+      // The gray example goes the moment a name is typed: a gray "Ann" beside a
+      // real first name could be taken for part of the order.
+      for (const b of boxes) b.placeholder = now.typed ? '' : (b.dataset[exampleKey()] ?? '');
+      if (mode() === 'letters' && !now.typed) input!.placeholder = now.text;
+      if (reading && mode() !== 'letters') {
+        reading.toggleAttribute('data-example', !now.typed);
+        reading.replaceChildren(
+          ...readingParts(now.placed, words).flatMap((one) => {
+            const span = document.createElement('span');
+            for (const p of one) {
+              if (!p.mark) span.append(p.text);
+              else span.appendChild(document.createElement('b')).textContent = p.text;
+            }
+            return [span, ' '];
+          }),
+        );
+      }
+      return { ...d, text: now.text };
     }
 
     function render(opts?: { animate?: boolean }) {
       const d = sync();
+      stitched = `${d.text}|${d.style}`;
       const a = stage!.__atelier;
-      if (!a || !text) return;
+      if (!a || !d.text) return;
       void a.setDesign(
         {
-          text,
+          text: d.text,
           style: d.style as never,
           thread: d.thread,
           fabric: d.fabric,
@@ -114,31 +198,120 @@
       );
     }
 
-    form.addEventListener('change', (e) => {
-      const el = e.target as HTMLInputElement;
-      if (el.name === 'style') render({ animate: true });
-      else if (el.name === 'thread' || el.name === 'fabric') render({ animate: false });
+    /** Stitch again only when there are other letters, or the same in another style. */
+    let stitched = '';
+    function stitch() {
+      const d = sync();
+      if (stitched !== `${d.text}|${d.style}`) render({ animate: true });
+    }
+
+    // ---- what a screen reader hears: whole names, and how to read the letters ----
+    let sayTimer = 0;
+    let said = '';
+    const howToRead = () => (mode() === 'letters' ? '' : readingLine(letters().placed, words));
+    function say(words: string, wait = 0) {
+      window.clearTimeout(sayTimer);
+      if (!words || words === said) return;
+      sayTimer = window.setTimeout(() => {
+        said = words;
+        if (live) live.textContent = words;
+      }, wait);
+    }
+
+    let typeTimer = 0;
+    function typing() {
+      sync();
+      window.clearTimeout(typeTimer);
+      typeTimer = window.setTimeout(stitch, DEBOUNCE_MS);
+      say(howToRead() || describe(), SAY_MS);
+    }
+    function settle() {
+      window.clearTimeout(typeTimer);
+      stitch();
+      if (letters().typed) say(howToRead() || describe());
+    }
+
+    const touch = window.matchMedia('(pointer: coarse)');
+    for (const b of boxes) {
+      b.addEventListener('input', typing);
+      b.addEventListener('blur', settle);
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || e.isComposing) return;
+        e.preventDefault();
+        settle();
+        if (!touch.matches) return;
+        // on a phone the key says Next, then Done
+        const next = boxes
+          .slice(boxes.indexOf(b) + 1)
+          .find((n) => !n.value && n.getClientRects().length > 0);
+        if (next) next.focus();
+        else b.blur();
+      });
+    }
+
+    swap?.addEventListener('click', () => {
+      const first = boxes.find((b) => b.dataset.name === 'first');
+      const other = boxes.find((b) => b.dataset.name === 'partner');
+      if (!first || !other) return;
+      [first.value, other.value] = [other.value, first.value];
+      [first.dataset.egCouple, other.dataset.egCouple] = [
+        other.dataset.egCouple,
+        first.dataset.egCouple,
+      ];
+      window.clearTimeout(typeTimer);
+      stitch();
+      say(howToRead());
     });
 
-    input?.addEventListener('input', () => {
+    form.addEventListener('change', (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.matches('[data-who-choice]')) {
+        // going over to "Just letters" takes the letters along
+        const before = root.dataset.who;
+        if (mode() === 'letters' && (before === 'one' || before === 'couple')) {
+          const typed = lettersOf(placeLetters(before, typedNames(), read().style));
+          if (typed) input.value = typed;
+        }
+        window.clearTimeout(typeTimer);
+        stitch();
+        say(howToRead() || describe());
+      } else if (el.name === 'style') {
+        const before = stage!.dataset.text;
+        render({ animate: true });
+        const moved = before !== stage!.dataset.text;
+        say([describe(), moved && howToRead()].filter(Boolean).join('. '));
+      } else if (el.name === 'thread' || el.name === 'fabric') {
+        render({ animate: false });
+        say(describe());
+      }
+    });
+
+    selectOnTap(input);
+    input.addEventListener('input', () => {
       const clean = cleanInitials(input.value);
       if (input.value !== clean) input.value = clean;
-      window.clearTimeout(typeTimer);
-      if (!clean) return; // keep the last design until there is a letter
-      text = clean;
-      sync();
-      typeTimer = window.setTimeout(() => render({ animate: true }), DEBOUNCE_MS);
+      typing();
     });
-    input?.addEventListener('keydown', (e) => {
+    input.addEventListener('blur', settle);
+    input.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter') return;
       // Enter previews; the button sends the request
       e.preventDefault();
-      window.clearTimeout(typeTimer);
-      if (text) render({ animate: true });
+      settle();
+    });
+
+    // The request carries the letters in their order and never the example.
+    form.addEventListener('formdata', (e) => {
+      const now = letters();
+      if (now.typed) e.formData.set('initials', now.text);
+      else e.formData.delete('initials');
     });
     form.addEventListener('submit', () => {
-      // never send an empty or messy initials value
-      if (input) input.value = text;
+      const now = letters();
+      const as = mode();
+      const names = as === 'letters' ? '' : fullNames(as, typedNames(), who.dataset.namesAnd ?? '');
+      const line = names && (who.dataset.namesLine ?? '').replace('{names}', () => names);
+      leaveNames(tabStore(), now.typed ? now.text : '', line);
     });
 
     replay?.addEventListener('click', () => {
@@ -148,32 +321,32 @@
 
     document.addEventListener('atelier:use-initials', (e) => {
       const next = cleanInitials((e as CustomEvent<{ text: string }>).detail?.text ?? '');
-      if (!next) return;
-      text = next;
-      if (input) input.value = next;
-      render({ animate: true });
+      const plain = choices.find((c) => c.value === 'letters');
+      if (!next || !plain) return;
+      plain.checked = true;
+      input.value = next;
+      stitch();
     });
 
     // A "try it" link from the font guide (/?style=script#atelier, or the
     // /#atelier?style=script form) preselects that style. Only a key that is
     // one of the rendered style radios is accepted; anything else is ignored.
     const wanted = requestedStyle();
-    if (wanted) {
-      const radio = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="style"]')).find(
-        (r) => r.value === wanted,
-      );
-      if (radio && !radio.checked) {
-        radio.checked = true;
-        render({ animate: true });
-      }
-      // the hash form is not an element id, so the browser did not scroll
-      if (window.location.hash.startsWith(`#${root.closest('[id]')?.id}?`)) {
-        root.closest('[id]')?.scrollIntoView();
-      }
+    const radio = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="style"]')).find(
+      (r) => r.value === wanted,
+    );
+    if (radio) radio.checked = true;
+    // the hash form is not an element id, so the browser did not scroll
+    if (wanted && window.location.hash.startsWith(`#${root.closest('[id]')?.id}?`)) {
+      root.closest('[id]')?.scrollIntoView();
     }
 
-    // first paint uses the server defaults; keep the text alternative honest
-    sync();
+    // The server drew the example in the default style. Anything else (a style
+    // asked for in the address, or words a browser kept over a reload) is
+    // stitched now; otherwise this only keeps the text alternative honest.
+    stitched = `${stage.dataset.text}|${stage.dataset.style}`;
+    stitch();
+    said = howToRead() || describe();
   }
 
   function initAll() {

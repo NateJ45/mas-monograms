@@ -36,12 +36,18 @@ export const NON_STEGA_FIELDS: ReadonlySet<string> = new Set([
   'category',
   'colorFamily',
   'days',
+  'exampleCouple', // atelierSettings: split on commas into the sample names
+  'exampleOne',
   'hexColor', // threadColor: parsed as a colour by the thread chart and the Atelier
   'hoopFit', // galleryItem: 'poor' keeps a photo out of round hoops (src/lib/hoop.ts)
   'linkType',
+  'namesAnd', // atelierSettings: these five are put together with typed names in the browser
+  'namesLine',
   'navGroup',
   'platform',
   'priceRange',
+  'readingLetter',
+  'readingMiddle',
   'styleTag',
   'tags', // galleryItem: the gallery filter matches them exactly
   'opens', // openingHours: times, parsed for the JSON-LD

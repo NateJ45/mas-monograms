@@ -204,6 +204,16 @@ export const WELCOME: WelcomeConfig = {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    date: '2027-01-02',
+    title: 'Your website puts the letters in order',
+    items: [
+      'In the monogram preview, visitors can type names for one person or a couple. The last name goes in the middle when the middle letter is big.',
+      'A quote request can now say who the letters are for, such as "For Emily and Daniel Walker".',
+      'Your Font and Lettering Guide page explains which letter goes where, with three stitched samples.',
+      'You can change all of these words. Open Monogram preview, then the tab Who is it for?',
+    ],
+  },
+  {
     date: '2026-12-19',
     title: 'Your Site Guide is rewritten',
     items: [

@@ -111,7 +111,9 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     word: 'Monogram preview',
-    means: 'The part of your home page where visitors type initials and see them stitched.',
+    means:
+      'The part of your home page where visitors type names or initials and see them stitched.',
+    more: 'It puts the letters of a name in the right order by itself.',
     guide: 'monogram-preview',
   },
   {

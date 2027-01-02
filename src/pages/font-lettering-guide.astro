@@ -1,6 +1,7 @@
 ---
 // /font-lettering-guide (Direction D, "The Atelier", 2026-10-04).
-// Midnight intro; Mary Ann's note on Paper; then the specimen drawers on
+// Midnight intro; Mary Ann's note on Paper; "Which letter goes where in a
+// monogram" on Sage (LetterOrder.astro, 2027-01-02); then the specimen drawers on
 // Linen: one row per style (Sanity font.styleTag), each specimen a pinked
 // swatch card carrying the real stitched sample (font.previewImage). The
 // custom-font note hangs on a kraft tag; the CTA closes. Copy is Sanity
@@ -12,6 +13,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SanityImage from '@/components/SanityImage.astro';
 import PortableText from '@/components/PortableText';
 import CtaBanner from '@/components/CtaBanner.astro';
+import LetterOrder from '@/components/atelier/LetterOrder.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import SwatchCard from '@/components/motifs/SwatchCard.astro';
 import HangTag from '@/components/motifs/HangTag.astro';
@@ -30,7 +32,7 @@ const { preview } = Astro.props as PageProps<FontGuideData>;
 const [siteSettings, data] = preview
   ? [preview.siteSettings, preview.data]
   : await Promise.all([getSiteSettings(), loadFontGuide()]);
-const { page, allFonts } = data;
+const { page, allFonts, atelier } = data;
 const edit = preview?.edit;
 const Layout = (preview?.layout ?? BaseLayout) as typeof BaseLayout;
 
@@ -40,7 +42,7 @@ const fonts = (allFonts ?? []).filter((f: any) => f.previewImage?.asset);
 const title = page?.seoTitle ?? 'Font & Lettering Guide — MAS Monograms';
 const description =
   page?.seoDescription ??
-  'Browse all embroidery fonts and lettering styles available at MAS Monograms. See preview photos of each font on actual embroidered fabric.';
+  'Which letter goes where in a monogram, for one person or a couple, with stitched examples. Then browse the embroidery fonts and lettering styles at MAS Monograms.';
 
 // Group fonts by styleTag
 const styleGroups = fonts.reduce(
@@ -102,6 +104,8 @@ const slugId = (font: any) => `font-${font.slug?.current ?? font._id}`;
       </div>
     </section>
   )}
+
+  <LetterOrder page={page} atelier={atelier} />
 
   {/* The specimen drawers */}
   <section class="surface-linen py-section-lg" aria-labelledby="font-grid-heading">

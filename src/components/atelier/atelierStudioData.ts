@@ -3,6 +3,8 @@
 // cloth, and the hero's sample cycle. No copy lives here; every visible string
 // comes from Sanity (atelierSettings, threadColor) and is passed through.
 
+import { hasBigMiddle } from '../../lib/monogram-order.ts';
+
 export type StyleKey = 'classic' | 'script' | 'block' | 'circle' | 'single';
 export type FabricTexture = 'linen' | 'canvas' | 'cotton' | 'terry';
 
@@ -155,6 +157,27 @@ export interface SampleDesign {
   texture: FabricTexture;
 }
 
+/** Her own mark. It reads M A S, so it is never drawn with a large middle A. */
+const BRAND = 'MAS';
+
+/** The first style whose letters are all one size, for letters nobody has put in order. */
+export function evenStyle(styles: StyleKey[]): StyleKey | undefined {
+  return styles.find((k) => !hasBigMiddle(k) && k !== 'single');
+}
+
+/** One style per sample, in turn. The brand swaps turns if its own has a large middle. */
+function sampleStyles(texts: string[], order: StyleKey[]): StyleKey[] {
+  const turns = texts.map((_, i) => order[i % order.length]);
+  const brand = texts.indexOf(BRAND);
+  const even = evenStyle(order);
+  if (brand >= 0 && even && hasBigMiddle(turns[brand])) {
+    const other = turns.indexOf(even);
+    if (other >= 0) turns[other] = turns[brand];
+    turns[brand] = even;
+  }
+  return turns;
+}
+
 /**
  * The hero cycle: each sample monogram gets the next style, alternates light
  * and dark cloth, and a thread that reads on that cloth (contrast >= 2.6).
@@ -189,6 +212,7 @@ export function heroSamples(
   }
 
   const bySlug = new Map(threads.map((t) => [t.slug ?? '', t]));
+  const turns = sampleStyles(texts, order);
   let li = 0;
   let di = 0;
   return texts.map((text, i) => {
@@ -207,7 +231,7 @@ export function heroSamples(
     }
     return {
       text,
-      style: order[i % order.length],
+      style: turns[i],
       thread: t.hexColor as string,
       threadName: t.name,
       threadId: threadId(t),

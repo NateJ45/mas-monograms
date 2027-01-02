@@ -261,6 +261,13 @@ generate`), not from a `studio/` workspace.
   on the published doc AND `drafts.homePage` if one exists, so a re-run never overwrites Mary Ann's
   edits. A dataset backup was taken 2026-10-04 in `tmp/backups/` (gitignored). Procedure for any live
   write: backup, dry run, apply, verify read-only. Never run `seed-core.mjs`.
+- **Letter order words (2027-01-02).** `atelierSettings` has a "Who is it for?" group (19 fields) and
+  `fontGuidePage` a "Which letter goes where" group (11 fields). Every field is optional and falls back to the
+  same words in `src/lib/monogram-words.ts`, so an empty box never leaves a hole. The ORDER is code
+  (`src/lib/monogram-order.ts`), never a setting. Seeded by **`scripts/seed-monogram-words.mjs`** (sanity-lib
+  dry-run gate, setIfMissing on doc and draft, one write per document). The same script corrects three
+  sentences of ours that only spoke of initials, each only while it is still word for word ours; a second
+  `--apply` = 0 changes.
 - **After adding schema fields**, run `npm run typegen` and commit `src/lib/sanity.types.ts` (gotcha 1),
   and add the new field to the GROQ projection in `src/lib/queries.ts` or the page will not see it.
 - Any new seed or patch script should import `scripts/lib/sanity-lib.mjs` rather

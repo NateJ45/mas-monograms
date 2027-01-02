@@ -121,9 +121,24 @@ section `eyebrow`/`headline`/`subhead`; control labels (`initialsLabel`, `initia
 the code, `label`, `blurb`); `fabrics[]` (`key`, `label`, `color` hex, `note`); `sampleMonograms[]` (made-up
 initials only, 1 to 3 letters); `replayLabel`, `ctaLabel`, `disclaimer` (the "preview, Mary Ann confirms the
 proof" line); `heroTryLabel`, `heroPlaceholder`. Desk: Pages on my website > "Monogram preview".
+"Who is it for?" group (2027-01-02, 19 optional strings): the question and its three choices (`whoLabel`,
+`whoOne`, `whoCouple`, `whoLetters`), the name boxes (`firstNameLabel`, `middleNameLabel`, `lastNameLabel`,
+`otherNameLabel`, `sharedNameLabel`, `oneHint`, `coupleHint`, `swapLabel`), the reading line (`readingLetter`,
+`readingMiddle`, with `{letter}` and `{name}`), the quote form's line (`namesLine` with `{names}`, `namesAnd`), the
+rule in one line (`orderRule`, also on the quote form and the thread chart) and the two example names
+(`exampleOne`, `exampleCouple`, three names with commas). Empty means the same words from
+`src/lib/monogram-words.ts`, which are also each box's gray words; `monogramWords()` picks. The ORDER of the
+letters is code (`src/lib/monogram-order.ts`), not a setting. Seeded by `scripts/seed-monogram-words.mjs`.
 Read with `getAtelierSettings()`. Seeded by `scripts/seed-atelier.mjs` (dry run by default, `--apply` to write;
 `createIfNotExists` so a re-run never overwrites Mary Ann's edits). It is in `SINGLETON_TYPES` in
 `src/sanity/editorActions.ts` (since 2026-10-05 the one list), so the Studio cannot duplicate or delete it.
+
+**`fontGuidePage`, "Which letter goes where" group (2027-01-02, 11 optional strings):** `orderEyebrow`,
+`orderHeadline`, `orderIntro`, a title and text for each of the three stitched samples (`orderOneBigTitle` /
+`orderOneBigText`, `orderOneEvenTitle` / `orderOneEvenText`, `orderCoupleTitle` / `orderCoupleText`),
+`orderSingleNote` and `orderLinkLabel`. Drawn by `components/atelier/LetterOrder.astro`; empty shows
+`LETTER_ORDER_WORDS` (`src/lib/monogram-words.ts`). The names in the samples are `atelierSettings.exampleOne`
+and `exampleCouple`. Same seed script.
 
 **`homePage` additions (2026-10-04, all optional):** `marqueeEyebrow` (trust group), `categoriesNote`,
 `makerQuote` / `makerSignature` / `makerFacts[]` (about group), studio wall `wallEyebrow` / `wallHeadline` /

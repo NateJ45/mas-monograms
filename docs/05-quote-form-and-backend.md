@@ -46,7 +46,8 @@ me" option, and the page copy invites it.
 
 **Group 5: Logistics**
 
-- Quantity (number, default 1)
+- Quantity (a text box with a number pad, never `type="number"`: the mouse wheel changes that kind when it
+  passes over it. "About 12" is fine, Mary Ann reads it)
 - This is a gift (checkbox)
 - Deadline / need-by date (date, optional)
 - Rush (checkbox): "I need this by a specific date"
@@ -80,7 +81,7 @@ Validate on the client for friendliness and on the server for safety. Never trus
 
 - Required: name, email, item type, ownership.
 - Email format check.
-- Quantity is a positive integer.
+- Quantity is free text, up to 40 characters, and goes to Mary Ann as written.
 - Cap notes length and total payload size.
 - File upload: restrict to images (jpg, png, heic, webp, pdf), cap the size (e.g. 10 MB), reject
   anything else server-side.

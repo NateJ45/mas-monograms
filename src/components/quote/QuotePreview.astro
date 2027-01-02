@@ -48,6 +48,8 @@ const { data, heading, disclaimer } = Astro.props as Props;
       class="qp__stage"
     />
   </div>
+  {/* "For Emily and Daniel Walker", when names were typed in the studio */}
+  <p class="qp__names" data-qp-names hidden></p>
   <dl class="qp__spec" data-qp-spec></dl>
   {disclaimer && <p class="qp__note">{disclaimer}</p>}
 </aside>
@@ -98,6 +100,14 @@ const { data, heading, disclaimer } = Astro.props as Props;
   }
   .qp__frame :global(.qp__stage) {
     border-radius: 4px;
+  }
+  .qp__names {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.35;
+    color: var(--foreground);
+    overflow-wrap: anywhere;
   }
   .qp__spec {
     display: grid;

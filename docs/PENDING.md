@@ -39,6 +39,14 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
     repo. `SANITY_AUTH_TOKEN` is already set (the backup uses it).
   - **`PUBLIC_STUDIO_HELP_EMAIL`** build variable in Workers Builds, so Home's "Ask Nathan" has an email
     button (kept out of the repo on purpose).
+- **Letter order: one question for Mary Ann (2027-01-02).** From the names, the studio on Home and the
+  lettering guide now place the letters: M S A for Mary Ann Stone when the middle letter is large, M A S when
+  the letters are all one size, E W D for Emily and Daniel Walker in every style. The quote form says the same
+  in one line. Ask her whether this is how she stitches it, and whether she puts hers first for a couple (the
+  page says "By tradition her name goes first, but either order is fine"). The words are hers to change in the
+  Studio (Monogram preview, "Who is it for?"; Font & Lettering Guide, "Which letter goes where"); the order
+  itself is `src/lib/monogram-order.ts`. Once signed in, follow the "Who is it for?" part of the guide to the
+  monogram preview and set that guide's `checked` date (`src/sanity/guides/words.ts`).
 - **Check the season pages and notices signed in (2026-10-18, PR 2).** Make a season page from "Season page:
   Christmas gift guide" (the "+" of "Gift guides and seasons"), press Generate, check the photos tagged
   "christmas" appear in Edit on the page (`/preview/collections/<address>`), then press Discard (or Move to

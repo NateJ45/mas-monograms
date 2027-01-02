@@ -1,0 +1,71 @@
+---
+// Keeps the studio's preview in sight on a phone (2027-01-02): while the style,
+// thread and cloth are chosen, the stitched piece holds at the top of the screen,
+// small, just below the header. Below 1024px and on screens at least 30rem tall
+// (a phone on its side, or a page zoomed in a lot, has no room to spare).
+//
+// It is the SAME stage, never a second one: the box keeps its full height in the
+// page (nothing moves), sticks with its foot in view, and CSS scales the swatch
+// into that foot. This script only measures: --full (the box), --held (how tall the
+// small one is), --held-scale, data-hold on the studio (it can hold) and
+// data-held on the box (it is holding now). An observer on a mark at the box's
+// natural foot does the switch, so there is no scroll listener. The styles are in
+// AtelierStudio.astro.
+---
+
+<script>
+  function init(root: HTMLElement) {
+    const box = root.querySelector<HTMLElement>('[data-atelier-hold]');
+    const swatch = root.querySelector<HTMLElement>('[data-atelier-swatch]');
+    if (!box || !swatch || !box.parentElement || root.dataset.holdInit) return;
+    root.dataset.holdInit = '1';
+    const roomy = window.matchMedia('(max-width: 1023.98px) and (min-height: 30rem)');
+    const mark = document.createElement('span');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.style.cssText = 'position:absolute;left:0;width:1px;height:1px;pointer-events:none';
+    swatch.closest('form')?.append(mark);
+
+    let io: IntersectionObserver | null = null;
+    let width = -1;
+
+    function measure() {
+      io?.disconnect();
+      io = null;
+      width = root.clientWidth;
+      box!.removeAttribute('data-held');
+      root.removeAttribute('data-hold');
+      if (!roomy.matches || !width) return;
+
+      const held = Math.round(Math.min(150, Math.max(92, window.innerHeight * 0.14)));
+      root.style.setProperty('--held', `${held}px`);
+      root.style.setProperty('--held-scale', (held / swatch!.offsetHeight).toFixed(4));
+      root.setAttribute('data-hold', '');
+      const full = box!.offsetHeight;
+      root.style.setProperty('--full', `${full}px`);
+      mark.style.top = `${full}px`;
+
+      // The line on the screen where the box's foot comes to rest. Everything below it
+      // counts as "in", far past the foot of the screen too: a jump (a link, the Back
+      // button, a focus move) can carry the mark from below the screen to above the
+      // line in one go, and an observer only speaks when in turns to out.
+      const rest = Math.round((parseFloat(getComputedStyle(box!).top) || 0) + full);
+      io = new IntersectionObserver(
+        ([entry]) => box!.toggleAttribute('data-held', !entry.isIntersecting),
+        { rootMargin: `${-rest}px 0px 100000px 0px` },
+      );
+      io.observe(mark);
+    }
+
+    measure();
+    roomy.addEventListener('change', measure);
+    new ResizeObserver(() => {
+      if (root.clientWidth !== width) measure();
+    }).observe(root);
+  }
+
+  function initAll() {
+    document.querySelectorAll<HTMLElement>('[data-atelier-studio]').forEach(init);
+  }
+  initAll();
+  document.addEventListener('astro:page-load', initAll);
+</script>

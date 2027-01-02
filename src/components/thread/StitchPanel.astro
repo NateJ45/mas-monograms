@@ -30,6 +30,8 @@ interface Props {
   fabricLabel?: string | null;
   initialsLabel?: string | null;
   initialsHint?: string | null;
+  /** The letter rule in one line (atelierSettings.orderRule): this stage has a large middle. */
+  initialsRule?: string | null;
   replayLabel?: string | null;
   ctaLabel?: string | null;
   disclaimer?: string | null;
@@ -45,6 +47,7 @@ const {
   fabricLabel,
   initialsLabel,
   initialsHint,
+  initialsRule,
   replayLabel,
   ctaLabel,
   disclaimer,
@@ -65,7 +68,8 @@ const label = [
   .filter(Boolean)
   .join('. ');
 
-const params = new URLSearchParams({ initials, style: 'classic', thread: thread.slug });
+// No letters in the link until somebody types some: the ones on the stage are an example.
+const params = new URLSearchParams({ style: 'classic', thread: thread.slug });
 if (fabric.key) params.set('fabric', fabric.key);
 const quoteBase = internalHref(quoteHref);
 const href = `${quoteBase}?${params.toString()}`;
@@ -155,17 +159,26 @@ const href = `${quoteBase}?${params.toString()}`;
           id="thread-initials"
           type="text"
           class="panel__initials-input"
-          value={initials}
+          placeholder={initials}
           maxlength="3"
           autocomplete="off"
           autocapitalize="characters"
           spellcheck="false"
-          aria-describedby={initialsHint ? 'thread-initials-hint' : undefined}
+          aria-describedby={
+            [initialsHint && 'thread-initials-hint', initialsRule && 'thread-initials-rule']
+              .filter(Boolean)
+              .join(' ') || undefined
+          }
           data-initials
         />
         {initialsHint && (
           <p id="thread-initials-hint" class="panel__hint">
             {initialsHint}
+          </p>
+        )}
+        {initialsRule && (
+          <p id="thread-initials-rule" class="panel__hint">
+            {initialsRule}
           </p>
         )}
       </div>
@@ -417,6 +430,10 @@ const href = `${quoteBase}?${params.toString()}`;
     font-size: 1.5rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;
+  }
+  .panel__initials-input::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
   }
   .panel__initials-input:focus-visible {
     outline: 2px solid var(--ring);
