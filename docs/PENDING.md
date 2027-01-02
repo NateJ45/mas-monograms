@@ -163,17 +163,6 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
   copy `preview-share-server.ts` and `api/studio/share-preview.ts`, set `SHARE_PREVIEW_SECRET`, retire
   "Copy a link..." and update the `share-before-publish` guide in the same change.
 
-- **Quote-form words with no Studio box.** The redesigned form (`request-a-quote.astro` `L` table) reads
-  `itemTypePlaceholder`, `*Error` messages, `personalization*`, `threadColor*`, `gift*`, `attachmentsHelp` /
-  `attachmentsError`, `notesLabel` / `notesPlaceholder` and `submittingLabel`, none of which the schema
-  declares, so they always show their built-in words (some in Title Case, against the house style). The old
-  boxes that held her versions (`monogramDetails*`, `colorPreference*`, `fileUpload*`,
-  `specialInstructions*`) are hidden since 2026-10-05. Fix: declare the new names, add them to
-  `getRequestAQuotePage`, and seed each from its old twin with setIfMissing (backup first). Needs Nathan's
-  go-ahead for the dataset write.
-- **Home's closing banner in the in-canvas card.** `src/lib/page-fields.ts` lists `ctaHeadline` / `ctaSubhead`
-  / `ctaLabel` for `homePage`, but the real home page draws `final*` (they shadow `cta*`, now hidden). When
-  the Presentation rebuild draws the real home page, the card should edit `final*` there.
 - **Swash fallback reflow on a slow first load.** Until the 46 KB swash subset arrives (~1.8s on a
   1.6 Mbps throttle) the swash word paints in the system italic, which is wider and can rewrap the
   headline. Metric overrides cannot fix it (width ratio runs 0.78 to 0.92 across sizes). Option if it
@@ -182,23 +171,12 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
   `F` bases) mitre with a slightly ragged edge; a `B`, `S` or `K` curve fans a little on its outside; a
   faint row-family seam can cross a wide column; the block `N` diagonal ends on a short level mitre.
   (`src/lib/atelier/columns.ts`, `stitches.ts`; see `.claude/rules/atelier-engine.md`.)
-- **The pin story in `.claude/rules/dependencies-and-deploy.md` is stale.** It says `@astrojs/cloudflare` is
-  pinned exactly 14.2.4 and wrangler `~4.110.0` (gotchas 9, 10); `package.json` has carried `^14.3.0` and
-  `^4.129.0` since 796f5fd (2026-09-05), and builds and deploys are green. Re-verify the reasoning before
-  rewriting those gotchas (found 2026-10-05; CLAUDE.md now states the installed ranges).
-- **Unregistered starter schemas are still on disk.** `sections.ts`, `richSections.ts`, `page.ts`,
-  `processPage.ts`, `servicesPage.ts`, `service.ts`, `philosophyPoint.ts`, `journalEntry.ts` and friends
-  live in `src/sanity/schemaTypes/` but are not imported by `index.ts`, so a grep for `pageBuilder` finds
-  arrays this site does not have. Deleting them is safe; deferred only as unrelated churn.
 - **"Edit on the page" needs one signed-in walk-through (Phase C, 2026-10-05).** The canvas now renders
   the real pages from drafts (rules: `.claude/rules/live-preview.md`); everything that runs without a
   Sanity login was verified locally with `?dev-draft=1` (all 13 pages render, text identical to the live
   page, zero broken stega runs). Still to see in the real Studio: the "Edit here" card saving on a few of
   the ~100 new lines, a photo click opening its field, the list controls on pricing add-ons and about
   values, live refresh after an edit, and the stitching canvas surviving a refresh.
-- **`Hero.astro` and its scripts are now unused** (HeroBackground, HeroFillScript, HeroSlideshowScript,
-  HeroTriScript): the old preview was their last user. Only `src/lib/page-fields.test.ts` reads Hero.astro
-  (for the "no accent picker" absence). Delete them and move that assertion when convenient.
 - **No email signup.** The site cannot collect a newsletter list; the guide says so. Only build one if
   Nathan decides it is worth it.
 - **First real quote with a QR tag.** The utm path is proven by unit tests and a Playwright test up to the
@@ -236,6 +214,11 @@ Launch content and env-var work is tracked in `docs/08-deployment-and-status.md`
 
 ## Recently closed
 
+- 2027-01-01: code queue. The quote form's words now have Studio boxes (request-a-quote page); her older
+  wording was copied into the letters, thread colour and last-question boxes (not the photo help, which named PDF
+  and 10 MB, nor "Anything else?", which would repeat its heading). Removed the unused `Hero.astro` set and 18
+  unregistered starter schemas (with them the "Show in the top menu" switch nothing read). The closing banner was
+  already editable as `final*`. Pin story in the dependency rules corrected.
 - **Small field labels in the Studio's forms, closed 2026-12-19.** Sanity 7.1 draws labels and help text with its own
   fixed 13px Inter. The shared `src/lib/studio-field-text.ts` (starter card 241) gives them her font, colors and
   larger size, and its test fails if a Sanity upgrade renames what it relies on.

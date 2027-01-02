@@ -32,9 +32,9 @@
 //
 //   NO ACCENT-WORD PICKER. `splitScriptAccent` (src/lib/scriptAccent.ts) and
 //   SectionHeading's `.font-script` branch exist, but NO Sanity field feeds
-//   them: Hero.astro has no `scriptAccent` prop, so no page can pass one. The
-//   one live heading flourish is `heroItalicWord`, and it is not a word picked
-//   out of the headline - Hero APPENDS it in italics after the headline. A
+//   them, so no page can pass one. The one live heading flourish is
+//   `heroItalicWord`, and it is not a word picked out of the headline -
+//   HomeHero APPENDS it in italics after the headline. A
 //   pick-a-word control would therefore be a lie about what the renderer does,
 //   so `heroItalicWord` gets a plain text card like any other line.
 //
@@ -393,6 +393,35 @@ export const EDITABLE_LINES: readonly EditableLine[] = [
     rows: 1,
     onTypes: ['requestAQuotePage'],
   },
+  {
+    name: 'personalizationLabel',
+    label: 'Question: letters or text',
+    rows: 1,
+    onTypes: ['requestAQuotePage'],
+  },
+  {
+    name: 'personalizationHelp',
+    label: 'Help under: letters or text',
+    rows: 2,
+    onTypes: ['requestAQuotePage'],
+  },
+  {
+    name: 'threadColorLabel',
+    label: 'Question: thread color',
+    rows: 1,
+    onTypes: ['requestAQuotePage'],
+  },
+  {
+    name: 'threadColorHelp',
+    label: 'Help under: thread color',
+    rows: 2,
+    onTypes: ['requestAQuotePage'],
+  },
+  { name: 'giftLabel', label: 'Question: is it a gift', rows: 1, onTypes: ['requestAQuotePage'] },
+  { name: 'giftOptionYes', label: 'Gift answer: yes', rows: 1, onTypes: ['requestAQuotePage'] },
+  { name: 'giftOptionNo', label: 'Gift answer: no', rows: 1, onTypes: ['requestAQuotePage'] },
+  { name: 'attachmentsHelp', label: 'Help under: photos', rows: 2, onTypes: ['requestAQuotePage'] },
+  { name: 'notesLabel', label: 'Question: anything else', rows: 1, onTypes: ['requestAQuotePage'] },
   { name: 'submitLabel', label: 'Send button', rows: 1, onTypes: ['requestAQuotePage'] },
   {
     name: 'privacyNote',
