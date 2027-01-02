@@ -42,7 +42,6 @@ const read = (relative: string) =>
 
 const SCHEMA_INDEX = read('../sanity/schemaTypes/index.ts');
 const PREVIEW_ROUTE = read('../pages/preview/[...slug].astro');
-const HERO = read('../components/Hero.astro');
 const HOME_HERO = read('../components/home/HomeHero.astro');
 
 /**
@@ -87,6 +86,22 @@ const NOT_A_CARD: Record<string, string> = {
   placementPlaceholder: 'a placeholder inside an empty box',
   colorPreferencePlaceholder: 'a placeholder inside an empty box',
   specialInstructionsPlaceholder: 'a placeholder inside an empty box',
+  itemTypePlaceholder: 'a placeholder inside an empty box',
+  personalizationPlaceholder: 'a placeholder inside an empty box',
+  threadColorPlaceholder: 'a placeholder inside an empty box',
+  notesPlaceholder: 'a placeholder inside an empty box',
+  itemTypeError: 'an error message, hidden until the form is sent wrong',
+  ownershipError: 'an error message, hidden until the form is sent wrong',
+  monogramStyleError: 'an error message, hidden until the form is sent wrong',
+  placementSelectError: 'an error message, hidden until the form is sent wrong',
+  sizeError: 'an error message, hidden until the form is sent wrong',
+  threadCountError: 'an error message, hidden until the form is sent wrong',
+  personalizationError: 'an error message, hidden until the form is sent wrong',
+  nameError: 'an error message, hidden until the form is sent wrong',
+  emailError: 'an error message, hidden until the form is sent wrong',
+  phoneError: 'an error message, hidden until the form is sent wrong',
+  attachmentsError: 'an error message, hidden until the form is sent wrong',
+  submittingLabel: 'only shown on the button while the form is sending',
   noScriptMessage: 'only shown to a visitor whose browser has JavaScript off',
   resultsAnnouncement: 'a {filter}/{count} template read aloud to screen readers',
   fontCaption: 'a {font} template filled in per photo',
@@ -261,15 +276,13 @@ test('there is no band colour to offer: no page declares a surface field', () =>
 });
 
 test('there is no accent word to pick: no page feeds splitScriptAccent', () => {
-  // SectionHeading has a `.font-script` branch, but Hero declares no
-  // `scriptAccent` prop and no page schema declares the field, so nothing can
-  // reach it. A pick-a-word control would promise a flourish nothing draws.
+  // SectionHeading has a `.font-script` branch, but no page schema declares a
+  // `scriptAccent` field, so nothing can reach it. A pick-a-word control would promise a flourish nothing draws.
   for (const type of PAGE_TYPES) {
     const fields = topLevelFields(sources.get(type)!);
     assert.ok(!fields.includes('scriptAccent'), `${type} now declares 'scriptAccent'`);
     assert.ok(!fields.includes('heroScriptAccent'), `${type} now declares 'heroScriptAccent'`);
   }
-  assert.ok(!HERO.includes('scriptAccent'), 'Hero.astro now takes a scriptAccent prop');
 });
 
 test('heroItalicWord is APPENDED after the headline, not matched inside it', () => {

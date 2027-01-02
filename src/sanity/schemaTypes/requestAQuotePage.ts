@@ -133,6 +133,20 @@ export const requestAQuotePage = defineType({
       initialValue: 'What would you like embroidered?',
     }),
     defineField({
+      name: 'itemTypePlaceholder',
+      title: 'Faint example for the item question',
+      type: 'string',
+      group: 'order',
+      description: orDefault('e.g. bath towels, a tote bag, onesies…'),
+    }),
+    defineField({
+      name: 'itemTypeError',
+      title: 'Message if no item is chosen',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Please choose an item type.'),
+    }),
+    defineField({
       name: 'itemTypeHelp',
       title: 'Hint: what item?',
       type: 'string',
@@ -153,6 +167,13 @@ export const requestAQuotePage = defineType({
       type: 'string',
       group: 'order',
       description: HINT,
+    }),
+    defineField({
+      name: 'ownershipError',
+      title: 'Message if the item question is skipped',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Please let us know about the item.'),
     }),
     defineField({
       name: 'itemDescriptionLabel',
@@ -193,6 +214,13 @@ export const requestAQuotePage = defineType({
       description: HINT,
     }),
     defineField({
+      name: 'monogramStyleError',
+      title: 'Message if no style is chosen',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Please choose a monogram style.'),
+    }),
+    defineField({
       name: 'placementSelectLabel',
       title: 'Question: where on the item?',
       type: 'string',
@@ -206,6 +234,13 @@ export const requestAQuotePage = defineType({
       type: 'string',
       group: 'order',
       description: HINT,
+    }),
+    defineField({
+      name: 'placementSelectError',
+      title: 'Message if no placement is chosen',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Please choose a placement.'),
     }),
     defineField({
       name: 'sizeLabel',
@@ -223,6 +258,13 @@ export const requestAQuotePage = defineType({
       description: HINT,
     }),
     defineField({
+      name: 'sizeError',
+      title: 'Message if no size is chosen',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Please choose an approximate size.'),
+    }),
+    defineField({
       name: 'threadCountLabel',
       title: 'Question: how many thread colors?',
       type: 'string',
@@ -236,6 +278,13 @@ export const requestAQuotePage = defineType({
       type: 'string',
       group: 'order',
       description: HINT,
+    }),
+    defineField({
+      name: 'threadCountError',
+      title: 'Message if no number of colors is chosen',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Please choose the number of thread colors.'),
     }),
     defineField({
       name: 'quantityLabel',
@@ -261,6 +310,34 @@ export const requestAQuotePage = defineType({
       description: HINT,
     }),
     defineField({
+      name: 'personalizationLabel',
+      title: 'Question: letters, names or text',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Personalization Details'),
+    }),
+    defineField({
+      name: 'personalizationPlaceholder',
+      title: 'Faint example for the letters question',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Names, initials, dates, monogram style…'),
+    }),
+    defineField({
+      name: 'personalizationHelp',
+      title: 'Help line under the letters question',
+      type: 'string',
+      group: 'order',
+      description: HINT,
+    }),
+    defineField({
+      name: 'personalizationError',
+      title: 'Message if the letters question is empty',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Please describe your personalization.'),
+    }),
+    defineField({
       name: 'fontPreferenceLabel',
       title: 'Question: which font?',
       type: 'string',
@@ -274,6 +351,27 @@ export const requestAQuotePage = defineType({
       type: 'string',
       group: 'order',
       description: orDefault('Not sure? Browse the Font Guide.'),
+    }),
+    defineField({
+      name: 'threadColorLabel',
+      title: 'Question: thread color',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Thread Color Preference (Optional)'),
+    }),
+    defineField({
+      name: 'threadColorPlaceholder',
+      title: 'Faint example for the thread color question',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Color name or code, or "I trust your judgment"'),
+    }),
+    defineField({
+      name: 'threadColorHelp',
+      title: 'Help line under the thread color question',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Browse the Thread Color Chart for reference.'),
     }),
     defineField({
       name: 'neededByLabel',
@@ -305,6 +403,27 @@ export const requestAQuotePage = defineType({
       group: 'order',
       description: HINT,
     }),
+    defineField({
+      name: 'giftLabel',
+      title: 'Question: is it a gift?',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Is this a gift?'),
+    }),
+    defineField({
+      name: 'giftOptionYes',
+      title: 'Gift answer: yes',
+      type: 'string',
+      group: 'order',
+      description: orDefault('Yes, please keep it a surprise!'),
+    }),
+    defineField({
+      name: 'giftOptionNo',
+      title: 'Gift answer: no',
+      type: 'string',
+      group: 'order',
+      description: orDefault('No'),
+    }),
 
     // ── Questions about them ─────────────────────────────────────────────────
     defineField({
@@ -332,6 +451,13 @@ export const requestAQuotePage = defineType({
       initialValue: 'Jane Smith',
     }),
     defineField({
+      name: 'nameError',
+      title: 'Message if the name is missing',
+      type: 'string',
+      group: 'contact',
+      description: orDefault('Please enter your name.'),
+    }),
+    defineField({
       name: 'emailLabel',
       title: 'Question: their email',
       type: 'string',
@@ -348,6 +474,13 @@ export const requestAQuotePage = defineType({
       initialValue: 'you@example.com',
     }),
     defineField({
+      name: 'emailError',
+      title: 'Message if the email is missing or wrong',
+      type: 'string',
+      group: 'contact',
+      description: orDefault('Please enter a valid email.'),
+    }),
+    defineField({
       name: 'phoneLabel',
       title: 'Question: their phone number',
       type: 'string',
@@ -362,6 +495,13 @@ export const requestAQuotePage = defineType({
       group: 'contact',
       description: orDefault('(843) 555-0100'),
       initialValue: '(803) 555-1234',
+    }),
+    defineField({
+      name: 'phoneError',
+      title: 'Message if the phone number is missing',
+      type: 'string',
+      group: 'contact',
+      description: orDefault('Please enter a phone number.'),
     }),
     defineField({
       name: 'referralLabel',
@@ -400,12 +540,40 @@ export const requestAQuotePage = defineType({
       initialValue: 'Photos (Optional)',
     }),
     defineField({
+      name: 'attachmentsHelp',
+      title: 'Help line under the photo upload',
+      type: 'string',
+      group: 'submit',
+      description: orDefault('Upload up to 5 photos (JPG, PNG, WEBP). Max 5 MB each.'),
+    }),
+    defineField({
+      name: 'attachmentsError',
+      title: 'Message if a photo is too big',
+      type: 'string',
+      group: 'submit',
+      description: orDefault('Each file must be under 5 MB.'),
+    }),
+    defineField({
       name: 'additionalHeading',
       title: 'Heading above the last notes box',
       type: 'string',
       group: 'submit',
       description: orDefault('Anything Else?'),
       initialValue: 'Anything Else?',
+    }),
+    defineField({
+      name: 'notesLabel',
+      title: 'Question: anything else',
+      type: 'string',
+      group: 'submit',
+      description: orDefault('Additional Notes'),
+    }),
+    defineField({
+      name: 'notesPlaceholder',
+      title: 'Faint example for the last question',
+      type: 'string',
+      group: 'submit',
+      description: orDefault('Anything else Mary Ann should know?'),
     }),
     defineField({
       name: 'submitLabel',
@@ -415,6 +583,13 @@ export const requestAQuotePage = defineType({
       description: orDefault('Send My Quote Request'),
       initialValue: 'Send my quote request',
       validation: (R) => R.max(50).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'submittingLabel',
+      title: 'Words on the button while it sends',
+      type: 'string',
+      group: 'submit',
+      description: orDefault('Sending…'),
     }),
     defineField({
       name: 'privacyNote',

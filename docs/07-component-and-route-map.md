@@ -43,9 +43,6 @@ src/
                                 Keeps React (~80 KB) off the first paint. tests/features.spec.ts covers it
     Footer.astro
     Logo.astro                  the logo system: Hoop Seal (mark, seal) + Signature Thread wordmark
-    Hero.astro                  legacy page hero, now UNUSED by any page or the preview (2026-10-05); only
-                                src/lib/page-fields.test.ts reads it (with HeroBackground, HeroFillScript,
-                                HeroSlideshowScript, HeroTriScript). The live pages use their own heroes
     ScriptKicker.astro          the one-per-page Petemoss kicker (claret on light / gold on dark)
     SectionHeading.astro        eyebrow + headline (+ italic swash word) + subhead heading block
     CategoryCard.astro          shop-category card (shop-by-item and category pages)

@@ -1,6 +1,6 @@
 // Safe to edit by hand
 // Shared utility for splitting a headline around a script-font accent word.
-// Used by Hero.astro and SectionHeading.astro so both surfaces apply exactly
+// Used by SectionHeading.astro, which applies exactly
 // the same logic: trim-safe, case-sensitive, first-occurrence only.
 //
 // Usage:
