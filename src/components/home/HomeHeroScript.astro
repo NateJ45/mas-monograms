@@ -12,15 +12,19 @@
 // The cycle runs ONCE through the samples and then rests on the last piece.
 // It holds (never advances) while the hoop or the input is hovered or focused,
 // while the hero is off-screen, and while the tab is hidden; typing takes it
-// over completely. Under reduced motion it never cycles: the stage shows one
-// finished piece. WCAG 2.2.2: the Pause/Play button ([data-hero-pause]) is
-// shown only while the cycle runs; Pause stops the stitching where it is and
-// holds the cycle, Play carries on. It hides again once the cycle rests or the
-// visitor types (both end the motion). Its own component (never a <script> in a JSX expression).
+// over completely. Typed letters are drawn all one size: a large middle letter
+// says "last name", and here nobody has been asked for names (the studio does).
+// Under reduced motion it never cycles: the stage shows one finished piece.
+// WCAG 2.2.2: the Pause/Play button ([data-hero-pause]) is shown only while the
+// cycle runs; Pause stops the stitching where it is and holds the cycle, Play
+// carries on. It hides again once the cycle rests or the visitor types (both end
+// the motion). Its own component (never a <script> in a JSX expression).
 ---
 
 <script>
   import type { Atelier } from '@/lib/atelier/engine';
+  import { hasBigMiddle } from '@/lib/monogram-order';
+  import { selectOnTap } from '@/lib/select-on-tap';
 
   type StageEl = HTMLElement & { __atelier?: Atelier };
   interface Sample {
@@ -253,7 +257,15 @@
       }
     }).observe(hoop);
 
+    const even = (s: Sample) => !hasBigMiddle(s.style) && s.style !== 'single';
+    /** The piece on show, in a style with letters all one size. */
+    function plainLook(): Sample {
+      const s = even(current) ? current : (samples.find(even) ?? current);
+      return { ...current, style: s.style, styleLabel: s.styleLabel };
+    }
+
     // typing takes over the hoop
+    selectOnTap(input);
     input?.addEventListener('input', () => {
       const clean = cleanInitials(input.value);
       if (input.value !== clean) input.value = clean;
@@ -271,7 +283,7 @@
       // typing ends the cycle: lift any pause so their initials can stitch
       if (paused) setPaused(false);
       showPause(false);
-      typeTimer = window.setTimeout(() => apply(current, clean), DEBOUNCE_MS);
+      typeTimer = window.setTimeout(() => apply(plainLook(), clean), DEBOUNCE_MS);
     });
 
     // hand the typed initials to the full studio below

@@ -19,6 +19,7 @@
 // first sight and checked again on the first frame.
 // Keep the canvas aria-label in step with the design (it is the text alternative).
 import AtelierStageScript from './AtelierStageScript.astro';
+import { hasBigMiddle } from '@/lib/monogram-order';
 
 type StyleKey = 'classic' | 'script' | 'block' | 'circle' | 'single';
 type FabricTexture = 'linen' | 'canvas' | 'cotton' | 'terry';
@@ -66,6 +67,10 @@ const initials = Array.from(String(text).toLocaleUpperCase())
   .filter((c) => /[\p{L}\p{N}&]/u.test(c))
   .slice(0, 3)
   .join('');
+// Before the stitching is drawn, the plain letters follow the style too: a large
+// middle one says "last name" (src/lib/monogram-order.ts).
+const [before, middle, after] = Array.from(initials);
+const bigMiddle = Boolean(after) && hasBigMiddle(style);
 ---
 
 <div
@@ -83,7 +88,17 @@ const initials = Array.from(String(text).toLocaleUpperCase())
   style={`--atelier-fabric:${fabric};--atelier-thread:${thread};aspect-ratio:${aspect};`}
 >
   <div class="atelier-stage__fallback" aria-hidden="true">
-    <span class="atelier-stage__initials">{initials}</span>
+    <span class="atelier-stage__initials">
+      {bigMiddle ? (
+        <>
+          {before}
+          <b>{middle}</b>
+          {after}
+        </>
+      ) : (
+        initials
+      )}
+    </span>
   </div>
   <canvas class="atelier-stage__canvas" role="img" aria-label={label}></canvas>
 </div>
@@ -115,6 +130,15 @@ const initials = Array.from(String(text).toLocaleUpperCase())
     line-height: 1;
     color: var(--atelier-thread);
     text-shadow: 1px 2px 2px rgb(0 0 0 / 0.18);
+  }
+  /* a flex row, so the line breaks between the letters leave no gaps */
+  .atelier-stage__initials:has(b) {
+    display: inline-flex;
+    align-items: center;
+  }
+  .atelier-stage__initials b {
+    font-size: 1.5em;
+    font-weight: inherit;
   }
   .atelier-stage {
     container-type: inline-size;

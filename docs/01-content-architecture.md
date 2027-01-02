@@ -280,6 +280,12 @@ into named line fonts, monogram styles, and decorative/appliqué fonts. Full bre
 sizes, and asset mapping in `docs/04-fonts-and-lettering.md`. This page and the quote form's font
 dropdown read from the same `font` documents, so the list stays in sync.
 
+Before the fonts, "Which letter goes where in a monogram" (`#letter-order`, 2027-01-02) answers the question
+gift buyers search for: three samples stitched by the site's own engine (one person with a large middle
+letter, one person with letters all one size, a couple), each name under its own letter, then the single
+letter and a link to the studio on Home. The letters come from `src/lib/monogram-order.ts`, the same code the
+studio uses, so the guide and the preview cannot disagree.
+
 ---
 
 ## Thread Color Chart (`/thread-color-chart`)

@@ -11,7 +11,7 @@ Migrated from Squarespace 7.1 → Astro 7 + Sanity 6 + Cloudflare Workers.
 
 **Live at https://mas-monograms.com** (also https://mas-monograms.nathanjnixon86.workers.dev). Every page
 wears **Direction D, "The Atelier"** (PR #75, 2026-10-04): a live **Monogram Atelier** (canvas embroidery
-engine, `src/lib/atelier/`) where visitors type initials and watch them stitched in real thread colours,
+engine, `src/lib/atelier/`) where visitors type names or initials and watch them stitched in real thread colours,
 a golden thread sewn down the page, hoops, spools, swatch cards and hang tags, on the Heirloom Coast
 palette plus Midnight and a thread-gold gradient. Logo: the Hoop Seal and the Signature Thread wordmark
 (`src/lib/brand/brandSvg.js`). Header: a centred row that becomes a frosted glass pill on scroll.

@@ -148,6 +148,8 @@ test('owner email: rush badge, reply button, tap to call, needed-by near the top
 test('helpers', () => {
   assert.equal(parseInitials('Your initials: ABC\nStyle: Script'), 'ABC');
   assert.equal(parseInitials('Just my name please'), null);
+  // accented letters, and the line of names the studio sends along after the letters
+  assert.equal(parseInitials('Your initials: ÉWD\nFor Élodie and Daniel Walker'), 'ÉWD');
   assert.equal(formatNeededBy('2026-11-20'), 'Fri, Nov 20, 2026');
   assert.equal(formatNeededBy('next month'), 'next month');
   assert.equal(formatNeededBy('2026-02-31'), '2026-02-31');

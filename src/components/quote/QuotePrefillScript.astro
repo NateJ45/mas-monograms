@@ -21,12 +21,18 @@
 //                                and fills the form's hidden utm_* inputs.
 // Labels come from atelierSettings (Sanity). Nothing the visitor has already
 // typed or chosen is overwritten, and a line already present is not repeated.
+//
+// Names are NOT in the address. When they were typed in the studio, the line
+// "For Emily and Daniel Walker" waits in sessionStorage (monogram-order.ts). It
+// is taken out on every visit to this page, and used only when its letters are the
+// ones in ?initials=, so it can never turn up beside somebody else's.
 // With valid initials the preview (QuotePreview.astro) is revealed and the
 // stage is set to the requested design before it starts stitching.
 ---
 
 <script>
   import type { Atelier } from '@/lib/atelier/engine';
+  import { takeNames, tabStore } from '@/lib/monogram-order';
   import { fillUtmFields } from '@/lib/utm';
 
   type Prefill = {
@@ -107,6 +113,8 @@
     if (!form || preview?.dataset.prefilled) return;
     if (preview) preview.dataset.prefilled = '1';
     const params = new URLSearchParams(window.location.search);
+    const initials = cleanInitials(param(params, 'initials'));
+    const forNames = takeNames(tabStore(), initials);
     if (![...params.keys()].length) return;
     const data = readData(preview);
 
@@ -136,7 +144,6 @@
       : undefined;
     if (thread) setText('threadColor', thread.name);
 
-    const initials = cleanInitials(param(params, 'initials'));
     const styleKey = param(params, 'style').toLowerCase();
     const style = STYLE_KEYS.includes(styleKey)
       ? (data?.styles.find((s) => s.key === styleKey) ?? null)
@@ -149,6 +156,7 @@
       appendLine('personalization', `${L?.initials || 'Initials'}: ${initials}`);
       if (initials.length === 3)
         selectBy('monogramStyle', (o) => o.value === 'Three-letter monogram');
+      appendLine('personalization', forNames);
     }
     if (style) appendLine('personalization', `${L?.style || 'Style'}: ${style.label}`);
     if (fabric) setText('itemDescription', `${L?.fabric || 'Fabric'}: ${fabric.label}`);
@@ -156,6 +164,11 @@
     if (!initials || !preview || !data) return;
 
     // Reveal the preview with the requested design.
+    const namesLine = preview.querySelector<HTMLElement>('[data-qp-names]');
+    if (namesLine && forNames) {
+      namesLine.textContent = forNames;
+      namesLine.hidden = false;
+    }
     const stage = preview.querySelector<StageEl>('[data-atelier-stage]');
     const spec = preview.querySelector<HTMLElement>('[data-qp-spec]');
     const rows: Array<[string, string]> = [[L?.initials ?? '', initials]];

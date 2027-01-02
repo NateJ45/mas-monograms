@@ -1,9 +1,14 @@
 ---
 // AtelierStudio: the full Monogram Atelier (Direction D's standout feature).
-// A large live stage on a pinked fabric swatch, real form controls (initials,
-// style, fabric, and a rack of thread spools from the threadColor documents),
-// Replay, a live text alternative, the "it's a preview" disclaimer, and the
-// hand-off to the quote form.
+// A large live stage on a pinked fabric swatch, real form controls (who it is
+// for and their names, style, fabric, and a rack of thread spools from the
+// threadColor documents), Replay, a live text alternative, the "it's a preview"
+// disclaimer, and the hand-off to the quote form.
+//
+// "Who is it for?" (2027-01-02): people type names and the letters are put in
+// order for them (src/lib/monogram-order.ts). The names stay on the page: their
+// boxes belong to no form (OFF_FORM), so they can never reach the address. With
+// no JS there is only the plain letters box, which works as it always has.
 //
 // It is a real GET form to /request-a-quote, so the hand-off works with no JS:
 //   /request-a-quote?initials=MAS&style=classic&fabric=natural-linen&thread=burgundy#quote-form
@@ -14,8 +19,11 @@
 // All copy comes in as props from Sanity (atelierSettings); the only logic in
 // code is rendering logic (weave per fabric, default pairings).
 import AtelierStage from './AtelierStage.astro';
+import AtelierHoldScript from './AtelierHoldScript.astro';
 import AtelierStudioScript from './AtelierStudioScript.astro';
 import { internalHref } from '@/lib/internal-href';
+import { NAME_MAX, lettersOf, placeLetters, readingParts } from '@/lib/monogram-order';
+import { exampleNames, monogramWords } from '@/lib/monogram-words';
 import { motifId } from '@/components/motifs/uid';
 import {
   cleanFabrics,
@@ -53,15 +61,8 @@ const styles = (settings?.styles ?? []).filter((s) => s?.key && s?.label);
 const fabrics = cleanFabrics(settings?.fabrics as any);
 const threads = cleanThreads(threadsIn);
 
-const firstSample = (settings?.sampleMonograms ?? [])
-  .map((s) =>
-    Array.from(String(s).toLocaleUpperCase())
-      .filter((c) => /\p{L}/u.test(c))
-      .slice(0, 3)
-      .join(''),
-  )
-  .find(Boolean);
-const initials = firstSample ?? '';
+const words = monogramWords(settings);
+const example = exampleNames(words);
 const style: StyleKey = (styles.find((s) => s.key === 'classic')?.key ??
   styles[0]?.key ??
   'classic') as StyleKey;
@@ -70,6 +71,9 @@ const thread = nearestThread(threads, '#8c3a2e') ?? threads[0];
 const threadHex = thread?.hexColor ?? '#8c3a2e';
 const fabricHex = fabric?.color ?? '#e8dcc8';
 const styleLabel = styles.find((s) => s.key === style)?.label;
+// The sample follows the rule as well: the example person, in this style's order.
+const sample = placeLetters('one', example.one, style);
+const initials = lettersOf(sample);
 const label = describeDesign(initials, style, styleLabel, thread?.name, fabric?.label);
 
 // The headline's last word is the swash (rendering choice; the words are Sanity's).
@@ -86,10 +90,44 @@ const sp = motifId('rack');
 const ids = {
   initials: `${headingId}-initials`,
   hint: `${headingId}-hint`,
+  rule: `${headingId}-rule`,
+  oneHint: `${headingId}-one-hint`,
+  coupleHint: `${headingId}-couple-hint`,
   status: `${headingId}-status`,
   disclaimer: `${headingId}-disclaimer`,
   threadName: `${headingId}-thread-name`,
 };
+
+// The id of no form at all. A control that names it belongs to no form, so what
+// is typed in it is never submitted and Enter never sends the request.
+const OFF_FORM = 'stays-on-this-page';
+const whoChoices = [
+  { value: 'one', label: words.whoOne },
+  { value: 'couple', label: words.whoCouple },
+  { value: 'letters', label: words.whoLetters },
+];
+const nameBoxes = [
+  {
+    key: 'first',
+    label: words.firstNameLabel,
+    one: example.one.first,
+    couple: example.couple.first,
+  },
+  { key: 'middle', label: words.middleNameLabel, one: example.one.middle, hint: ids.oneHint },
+  {
+    key: 'partner',
+    label: words.otherNameLabel,
+    couple: example.couple.partner,
+    hint: ids.coupleHint,
+  },
+  {
+    key: 'last',
+    label: words.lastNameLabel,
+    coupleLabel: words.sharedNameLabel,
+    one: example.one.last,
+    couple: example.couple.last,
+  },
+];
 ---
 
 <div class:list={['atelier-studio', className]} data-atelier-studio>
@@ -124,62 +162,162 @@ const ids = {
     <div class="atelier-studio__grid">
       {/* ---- the stage ---- */}
       <div class="atelier-studio__stage-col">
-        <div class="atelier-studio__swatch">
-          <div class="atelier-studio__cloth">
-            <AtelierStage
-              text={initials}
-              style={style}
-              thread={threadHex}
-              fabric={fabricHex}
-              fabricTexture={fabric ? textureFor(fabric) : 'linen'}
-              quality="studio"
-              aspect="4 / 3"
-              label={label}
-              class="atelier-studio__stage"
-            />
-          </div>
-          <span class="atelier-studio__pin" aria-hidden="true"></span>
-        </div>
-        <div class="atelier-studio__under">
-          <p
-            id={ids.status}
-            class="atelier-studio__status"
-            role="status"
-            aria-live="polite"
-            data-atelier-status
-          >
-            {label}
-          </p>
-          {settings?.replayLabel && (
-            <button
-              type="button"
-              class="btn btn-secondary atelier-studio__replay"
-              data-atelier-replay
-            >
-              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-                <path
-                  d="M4 10a6 6 0 1 0 1.8-4.3M4 3.5v3.2h3.2"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+        <div class="atelier-studio__stage-stick">
+          {/* On a phone this box holds at the top while the choices below it are made
+            (AtelierHoldScript); the note says in words what the small picture shows. */}
+          <div class="atelier-studio__hold" data-atelier-hold>
+            <div class="atelier-studio__swatch" data-atelier-swatch>
+              <div class="atelier-studio__cloth">
+                <AtelierStage
+                  text={initials}
+                  style={style}
+                  thread={threadHex}
+                  fabric={fabricHex}
+                  fabricTexture={fabric ? textureFor(fabric) : 'linen'}
+                  quality="studio"
+                  aspect="4 / 3"
+                  label={label}
+                  class="atelier-studio__stage"
                 />
-              </svg>
-              <span>{settings.replayLabel}</span>
-            </button>
+              </div>
+              <span class="atelier-studio__pin" aria-hidden="true"></span>
+            </div>
+            <p class="atelier-studio__held-note" aria-hidden="true">
+              <b data-held-letters>{initials}</b>
+              <span data-held-style>{styleLabel}</span>
+              <span data-held-cloth>
+                {[thread?.name, fabric?.label].filter(Boolean).join(', ')}
+              </span>
+            </p>
+          </div>
+          <div class="atelier-studio__under">
+            <p id={ids.status} class="atelier-studio__status" data-atelier-status>
+              {label}
+            </p>
+            {/* What a screen reader hears, written by the script after a pause in the typing. */}
+            <p class="sr-only" role="status" aria-live="polite" data-atelier-live></p>
+            {settings?.replayLabel && (
+              <button
+                type="button"
+                class="btn btn-secondary atelier-studio__replay"
+                data-atelier-replay
+              >
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                  <path
+                    d="M4 10a6 6 0 1 0 1.8-4.3M4 3.5v3.2h3.2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>{settings.replayLabel}</span>
+              </button>
+            )}
+          </div>
+          {settings?.disclaimer && (
+            <p id={ids.disclaimer} class="atelier-studio__disclaimer">
+              {settings.disclaimer}
+            </p>
           )}
         </div>
-        {settings?.disclaimer && (
-          <p id={ids.disclaimer} class="atelier-studio__disclaimer">
-            {settings.disclaimer}
-          </p>
-        )}
       </div>
 
       {/* ---- the controls ---- */}
       <div class="atelier-studio__controls">
-        <div class="atelier-studio__field">
+        <fieldset
+          class="atelier-studio__field atelier-studio__who"
+          data-atelier-who
+          data-reading-letter={words.readingLetter}
+          data-reading-middle={words.readingMiddle}
+          data-names-line={words.namesLine}
+          data-names-and={words.namesAnd}
+        >
+          <legend class="atelier-studio__label">{words.whoLabel}</legend>
+          <div class="atelier-studio__choices">
+            {whoChoices.map((c, i) => (
+              <label class="atelier-studio__choice">
+                <input
+                  type="radio"
+                  name={`${headingId}-who`}
+                  value={c.value}
+                  checked={i === 0}
+                  form={OFF_FORM}
+                  data-who-choice
+                />
+                <span>{c.label}</span>
+              </label>
+            ))}
+          </div>
+
+          <div class="atelier-studio__names">
+            {nameBoxes.map((b) => (
+              <div
+                class:list={['atelier-studio__name', `atelier-studio__name--${b.key}`]}
+                data-when={b.one && b.couple ? undefined : b.one ? 'one' : 'couple'}
+              >
+                <label for={`${headingId}-name-${b.key}`}>
+                  {b.coupleLabel ? (
+                    <>
+                      <span data-when="one">{b.label}</span>
+                      <span data-when="couple">{b.coupleLabel}</span>
+                    </>
+                  ) : (
+                    b.label
+                  )}
+                </label>
+                <input
+                  id={`${headingId}-name-${b.key}`}
+                  type="text"
+                  form={OFF_FORM}
+                  autocomplete="off"
+                  autocapitalize="words"
+                  spellcheck="false"
+                  enterkeyhint={b.key === 'last' ? 'done' : 'next'}
+                  maxlength={NAME_MAX}
+                  placeholder={b.one ?? b.couple}
+                  aria-describedby={b.hint}
+                  data-name={b.key}
+                  data-eg-one={b.one}
+                  data-eg-couple={b.couple}
+                />
+              </div>
+            ))}
+          </div>
+
+          <p id={ids.oneHint} class="atelier-studio__hint" data-when="one">
+            {words.oneHint}
+          </p>
+          <div class="atelier-studio__couple" data-when="couple">
+            <p id={ids.coupleHint} class="atelier-studio__hint">
+              {words.coupleHint}
+            </p>
+            <button type="button" class="atelier-studio__swap" data-atelier-swap>
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path
+                  d="M3 7h13m0 0-3.2-3.2M16 7l-3.2 3.2M17 13H4m0 0 3.2-3.2M4 13l3.2 3.2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>{words.swapLabel}</span>
+            </button>
+          </div>
+
+          <p class="atelier-studio__reading" data-atelier-reading data-example>
+            {readingParts(sample, words).map((one) => (
+              <>
+                <span>{one.map((p) => (p.mark ? <b>{p.text}</b> : p.text))}</span>{' '}
+              </>
+            ))}
+          </p>
+        </fieldset>
+
+        <div class="atelier-studio__field atelier-studio__letters">
           <label for={ids.initials} class="atelier-studio__label">
             {settings?.initialsLabel}
           </label>
@@ -193,8 +331,10 @@ const ids = {
             autocapitalize="characters"
             spellcheck="false"
             maxlength="3"
-            value={initials}
-            aria-describedby={settings?.initialsHint ? ids.hint : undefined}
+            placeholder={initials}
+            aria-describedby={[settings?.initialsHint && ids.hint, ids.rule]
+              .filter(Boolean)
+              .join(' ')}
             data-atelier-initials
           />
           {settings?.initialsHint && (
@@ -202,6 +342,9 @@ const ids = {
               {settings.initialsHint}
             </p>
           )}
+          <p id={ids.rule} class="atelier-studio__hint">
+            {words.orderRule}
+          </p>
         </div>
 
         {styles.length > 0 && (
@@ -477,20 +620,30 @@ const ids = {
   </form>
 </div>
 <AtelierStudioScript />
+<AtelierHoldScript />
 
 <style>
-  /* One grid on the form; the inner wrapper is display: contents so the
-     phone order is stage, controls, thread rack, then the request button,
-     while desktop keeps the button under the controls. */
+  /* Desktop: one grid on the form (the inner wrapper is display: contents), the
+     stage beside the controls and the button under them. Below 1024px: one
+     column, and the stage column steps out of the way too, because a sticky box
+     only holds inside its own parent and the preview has to hold for the whole
+     form (stage, controls, thread rack, notice, then the request button). */
   .atelier-studio__form {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'stage' 'controls' 'rack' 'cta';
+    position: relative;
+    display: flex;
+    flex-direction: column;
     gap: var(--spacing-l);
-    align-items: start;
   }
-  .atelier-studio__grid {
+  .atelier-studio__grid,
+  .atelier-studio__stage-col,
+  .atelier-studio__stage-stick {
     display: contents;
+  }
+  .atelier-studio__disclaimer {
+    order: 1;
+  }
+  .atelier-studio__cta {
+    order: 2;
   }
   .atelier-studio__stage-col {
     grid-area: stage;
@@ -507,6 +660,8 @@ const ids = {
   }
   @media (min-width: 1024px) {
     .atelier-studio__form {
+      display: grid;
+      align-items: start;
       grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
       grid-template-areas:
         'stage controls'
@@ -517,6 +672,106 @@ const ids = {
     }
     .atelier-studio__rack-field {
       margin-top: var(--spacing-l);
+    }
+    /* The controls are the taller side, so the piece stays beside them. It sticks
+       inside a column that is as tall as they are: a grid item that sticks by
+       itself is only bounded by the whole form, and slides over the spools. */
+    .atelier-studio__stage-col {
+      display: block;
+      align-self: stretch;
+    }
+    .atelier-studio__stage-stick {
+      display: block;
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+      /* on a low screen the cloth is smaller, so it and Replay fit under the header */
+      max-width: max(24rem, calc((100svh - var(--header-h) - 8.5rem) * 4 / 3));
+    }
+  }
+
+  /* ---- the preview held at the top of a phone screen ----
+     The box keeps its full height in the page, so nothing below it moves. It
+     sticks with only its foot in view under the header, and the swatch shrinks
+     into that foot (a transform, so the stage is never laid out or stitched
+     again). AtelierHoldScript measures it and sets --full, --held, --held-scale,
+     data-hold (it can hold) and data-held (it is holding now). */
+  .atelier-studio__hold {
+    position: relative;
+  }
+  .atelier-studio__held-note {
+    display: none;
+  }
+  @media (max-width: 1023.98px) {
+    /* always there, so nothing moves when the script says the box can hold */
+    .atelier-studio__hold {
+      padding-bottom: 1rem;
+      margin-bottom: -1rem;
+    }
+    .atelier-studio[data-hold] .atelier-studio__hold {
+      position: sticky;
+      z-index: 5;
+      top: calc(var(--header-h) + var(--held) + 1.6rem - var(--full));
+    }
+    /* a strip of the same linen, hemmed, from the top of the screen down */
+    .atelier-studio[data-hold] .atelier-studio__hold::before {
+      content: '';
+      position: absolute;
+      inset: 0 calc(-1 * var(--spacing-m));
+      z-index: -1;
+      border-bottom: 1.5px dashed var(--stitch-color);
+      background-color: var(--color-bg);
+      background-image: var(--tex-linen);
+      background-size: var(--tex-linen-size);
+      box-shadow: 0 14px 18px -16px rgb(15 27 45 / 0.5);
+      opacity: 0;
+      transition: opacity 200ms var(--ease-thread);
+    }
+    .atelier-studio[data-hold] .atelier-studio__hold[data-held]::before {
+      opacity: 1;
+    }
+    .atelier-studio[data-hold] .atelier-studio__swatch {
+      transform-origin: 0 100%;
+      transition: scale 320ms var(--ease-thread);
+    }
+    .atelier-studio__hold[data-held] .atelier-studio__swatch {
+      scale: var(--held-scale);
+    }
+    .atelier-studio[data-hold] .atelier-studio__held-note {
+      position: absolute;
+      right: 0;
+      bottom: 1rem;
+      left: calc(var(--held) * 4 / 3 + 1.1rem);
+      height: var(--held);
+      display: grid;
+      align-content: center;
+      gap: 0.15rem;
+      font-size: var(--text-small);
+      line-height: 1.35;
+      color: var(--color-text-secondary);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 200ms var(--ease-thread),
+        visibility 0s 200ms;
+    }
+    .atelier-studio__hold[data-held] .atelier-studio__held-note {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 200ms var(--ease-thread) 120ms,
+        visibility 0s;
+    }
+    .atelier-studio__held-note b {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 480;
+      letter-spacing: 0.14em;
+      line-height: 1.15;
+      color: var(--foreground);
+    }
+    /* a box or a choice reached by keyboard stops below the held preview */
+    .atelier-studio[data-hold] :is(input, button) {
+      scroll-margin-top: calc(var(--held) + 2.5rem);
     }
   }
 
@@ -577,7 +832,14 @@ const ids = {
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-s) var(--spacing-m);
-    margin-top: var(--spacing-l);
+  }
+  @media (min-width: 1024px) {
+    .atelier-studio__under {
+      margin-top: var(--spacing-l);
+    }
+    .atelier-studio__disclaimer {
+      margin-top: var(--spacing-m);
+    }
   }
   .atelier-studio__status {
     font-family: var(--font-display);
@@ -590,7 +852,6 @@ const ids = {
     height: 1.1rem;
   }
   .atelier-studio__disclaimer {
-    margin-top: var(--spacing-m);
     padding-left: 1rem;
     border-left: 2px dashed var(--stitch-color);
     font-size: var(--text-small);
@@ -648,7 +909,7 @@ const ids = {
     max-width: 14rem;
     min-height: 3.5rem;
     padding: 0.4rem 1rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-interactive);
     border-radius: 2px;
     background: var(--color-bg);
     font-family: var(--font-display);
@@ -662,14 +923,220 @@ const ids = {
     outline-offset: 2px;
   }
 
+  .atelier-studio__initials::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
+  }
+
+  /* ---- who it is for, and their names ----
+     Names need the script (they belong to no form), so without one only the
+     plain letters box shows. html.js is set before the first paint, so neither
+     arrangement ever jumps into the other. */
+  .atelier-studio__who {
+    display: none;
+  }
+  :global(html.js) .atelier-studio__who {
+    display: grid;
+    gap: 1rem;
+  }
+  :global(html.js) .atelier-studio:not([data-who='letters']) .atelier-studio__letters,
+  .atelier-studio[data-who='letters'] .atelier-studio__names,
+  .atelier-studio[data-who='letters'] .atelier-studio__reading,
+  .atelier-studio[data-who='letters'] [data-when],
+  .atelier-studio:not([data-who='couple']) [data-when='couple'],
+  .atelier-studio[data-who='couple'] [data-when='one'] {
+    display: none;
+  }
+  .atelier-studio__who > .atelier-studio__label {
+    margin-bottom: 0.6rem;
+  }
+  /* One claret patch that slides to the choice, like a piece moved on the table. */
+  .atelier-studio__choices {
+    --at: 0;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 3px;
+    border: 1px solid var(--color-border-interactive);
+    border-radius: 1.75rem;
+    background: var(--color-bg);
+  }
+  .atelier-studio__choices:has([value='couple']:checked) {
+    --at: 1;
+  }
+  .atelier-studio__choices:has([value='letters']:checked) {
+    --at: 2;
+  }
+  .atelier-studio__choices::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: 3px;
+    left: 3px;
+    width: calc((100% - 6px) / 3);
+    border-radius: 1.55rem;
+    background: var(--color-rust-cta);
+    box-shadow:
+      inset 0 0 0 3px var(--color-rust-cta),
+      inset 0 0 0 4px rgb(255 255 255 / 0.55);
+    translate: calc(var(--at) * 100%) 0;
+    transition: translate 420ms var(--ease-thread);
+  }
+  .atelier-studio__choice span {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    min-height: 44px;
+    padding: 0.35rem 0.5rem;
+    border-radius: 1.55rem;
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--foreground);
+    transition:
+      background-color 300ms var(--ease-thread),
+      color 300ms var(--ease-thread);
+  }
+  .atelier-studio__choice:hover:not(:has(input:checked)) span {
+    background: rgb(38 49 46 / 0.06);
+  }
+  .atelier-studio__choice:has(input:checked) span {
+    color: var(--color-white-pure);
+  }
+  /* Windows high contrast drops the patch, so the choice gets an edge instead */
+  @media (forced-colors: active) {
+    .atelier-studio__choice:has(input:checked) span {
+      border: 2px solid;
+    }
+  }
+  .atelier-studio__choice:has(input:focus-visible) span {
+    outline: 2px solid var(--ring);
+    outline-offset: 5px;
+  }
+  .atelier-studio__names {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 0.75rem;
+    align-items: end;
+  }
+  .atelier-studio__name {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .atelier-studio__name--last {
+    grid-column: 1 / -1;
+  }
+  .atelier-studio__name label {
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--foreground);
+  }
+  .atelier-studio__name input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--color-border-interactive);
+    border-radius: 2px;
+    background: var(--color-bg);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--foreground);
+  }
+  .atelier-studio__name input::placeholder {
+    color: var(--color-text-secondary);
+    font-style: italic;
+    opacity: 1;
+  }
+  .atelier-studio__name input:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .atelier-studio__couple {
+    display: grid;
+    justify-items: start;
+    gap: 0.25rem;
+  }
+  .atelier-studio__swap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--link);
+    cursor: pointer;
+  }
+  .atelier-studio__swap span {
+    text-decoration: underline;
+    text-decoration-style: dashed;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+  }
+  .atelier-studio__swap:hover span {
+    text-decoration-style: solid;
+  }
+  .atelier-studio__swap svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  .atelier-studio__swap:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* How to read it. A line breaks between two people, never inside one, and the
+     lines it usually needs are always kept, so typing does not move the page. */
+  .atelier-studio__reading {
+    min-height: 4.5em;
+    padding-top: 0.9rem;
+    border-top: 1.5px dashed var(--color-border-soft);
+    box-sizing: content-box;
+    font-family: var(--font-display);
+    font-size: var(--text-lead-sm);
+    line-height: 1.5;
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 640px) {
+    .atelier-studio__reading {
+      min-height: 1.5em;
+    }
+  }
+  @media (min-width: 1024px) {
+    .atelier-studio__reading {
+      min-height: 3em;
+    }
+  }
+  .atelier-studio__reading :global(span) {
+    display: inline-block;
+    max-width: 100%;
+  }
+  .atelier-studio__reading[data-example] {
+    color: var(--color-text-secondary);
+  }
+  .atelier-studio__reading :global(b) {
+    font-size: 1.15em;
+    font-weight: 620;
+    line-height: 1;
+    color: var(--color-rust-cta);
+  }
+
   /* shared: the native radio covers its label, invisible, so the whole chip
      is the (>= 44px) target and arrow keys move through the group. */
+  .atelier-studio__choice,
   .atelier-studio__style,
   .atelier-studio__fabric,
   .atelier-studio__spool {
     position: relative;
     cursor: pointer;
   }
+  .atelier-studio__choice input,
   .atelier-studio__style input,
   .atelier-studio__fabric input,
   .atelier-studio__spool input {

@@ -259,7 +259,7 @@ export const wordGuides: Guide[] = [
     category: SECTION,
     title: 'Change the words in the Monogram preview',
     icon: 'text',
-    lead: 'The part of your home page where visitors type initials and see them stitched.',
+    lead: 'The part of your home page where visitors type names or initials and see them stitched.',
     diy: 'self',
     checked: CHECKED,
     takes: 'About 5 minutes',
@@ -274,7 +274,7 @@ export const wordGuides: Guide[] = [
         items: [
           {
             text: 'Click `Pages on my website`, then `Monogram preview`.',
-            see: 'Its boxes open, with tabs such as `Words above the preview` and `Labels on the choices`.',
+            see: 'Its boxes open, with tabs such as `Words above the preview` and `Who is it for?`.',
           },
           { text: 'Click a tab and find the box. The note with each box says where it shows.' },
           {
@@ -283,12 +283,34 @@ export const wordGuides: Guide[] = [
           },
         ],
       },
+      { kind: 'h', text: 'Who is it for?' },
+      {
+        kind: 'p',
+        text: 'Visitors say who the monogram is for and type the names. Your website puts the letters in order, and a line under the boxes says how to read them. They can also choose letters only and type their own.',
+      },
+      {
+        kind: 'table',
+        head: ['Who', 'Big middle letter', 'Letters all one size'],
+        rows: [
+          ['One person: Mary Ann Stone', 'M S A, with the last name in the middle', 'M A S'],
+          ['A couple: Emily and Daniel Walker', 'E W D, with the last name in the middle', 'E W D'],
+        ],
+      },
+      {
+        kind: 'bullets',
+        items: [
+          'The order is part of the website, so it is not a box you can change. If you do it another way, tell Nathan.',
+          'Every word around it is yours, on the tab `Who is it for?`. The example names it starts with are there too.',
+          'Some boxes have a word in curly brackets, such as {letter} or {name}. Your website puts the real one there, so please keep it.',
+          'The same rule, with three stitched samples, is on your `Font and Lettering Guide page`. Its words are on the tab `Which letter goes where`.',
+        ],
+      },
       { kind: 'h', text: 'Two things to keep' },
       {
         kind: 'bullets',
         items: [
           'The note that this is only a preview, and that you confirm a proof before stitching. It protects you. Change its words if you like, but keep what it says.',
-          'Made-up initials in the examples, never a real customer.',
+          'Your own name or made-up ones in the examples, never a real customer.',
         ],
       },
       { kind: 'seealso', items: ['page-words-form', 'add-a-font'] },

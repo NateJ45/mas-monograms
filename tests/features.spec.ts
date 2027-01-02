@@ -80,7 +80,8 @@ test.describe('Atelier studio', () => {
     await trackProgress(page, STAGE);
     await waitForStage(page, STAGE);
 
-    // Initials: junk is stripped, lower case is raised, three letters max.
+    // "Just letters": junk is stripped, lower case is raised, three letters max.
+    await page.locator(`${STUDIO} [data-who-choice][value="letters"]`).check({ force: true });
     const input = page.locator(`${STUDIO} [data-atelier-initials]`);
     await input.fill('j<w');
     await expect(input).toHaveValue('JW');
@@ -138,6 +139,144 @@ test.describe('Atelier studio', () => {
       )
       .toBe('JW');
     await expect.poll(() => canvasHasInk(page, STAGE), { timeout: 15_000 }).toBe(true);
+  });
+
+  // The right letters in the wrong order were drawn with a big D and called
+  // traditional (2027-01-02). Names go in, the order is the site's job.
+  test('names are put in order, for one person and for a couple', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    test.skip((await page.locator(STUDIO).count()) === 0, 'no atelierSettings in this build');
+    await settle(page);
+    const stage = page.locator(STAGE);
+    const box = (name: string) => page.locator(`${STUDIO} [data-name="${name}"]`);
+    const style = (key: string) =>
+      page.locator(`${STUDIO} input[name="style"][value="${key}"]`).check({ force: true });
+    const reading = page.locator(`${STUDIO} [data-atelier-reading]`);
+
+    await expect(page.locator(`${STUDIO} [data-atelier-initials]`)).toBeHidden();
+    await box('first').fill('Mary');
+    await box('middle').fill('Ann');
+    await box('last').fill('Stone');
+    await expect(stage).toHaveAttribute('data-text', 'MSA');
+    await expect(reading).toHaveText(/Mary.*Stone.*Ann/);
+    await style('block');
+    await expect(stage).toHaveAttribute('data-text', 'MAS');
+    await expect(reading).toHaveText(/Mary.*Ann.*Stone/);
+    await style('classic');
+    await expect(stage).toHaveAttribute('data-text', 'MSA');
+
+    await page.locator(`${STUDIO} [data-who-choice][value="couple"]`).check({ force: true });
+    await box('first').fill('Emily');
+    await box('partner').fill('Daniel');
+    await box('last').fill('Walker');
+    for (const key of ['block', 'classic']) {
+      await style(key);
+      await expect(stage).toHaveAttribute('data-text', 'EWD');
+    }
+    await expect(reading).toHaveText(/Emily.*Walker.*Daniel/);
+    // what is read aloud arrives once, after the typing stops
+    await expect(page.locator(`${STUDIO} [data-atelier-live]`)).toHaveText(/EWD|Walker/);
+
+    await page.locator(`${STUDIO} [data-atelier-swap]`).click();
+    await expect(stage).toHaveAttribute('data-text', 'DWE');
+    await expect(box('first')).toHaveValue('Daniel');
+
+    // over to "Just letters": the letters come along
+    await page.locator(`${STUDIO} [data-who-choice][value="letters"]`).check({ force: true });
+    await expect(page.locator(`${STUDIO} [data-atelier-initials]`)).toHaveValue('DWE');
+  });
+
+  test('names reach the quote form without ever being in the address, once', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    test.skip((await page.locator(STUDIO).count()) === 0, 'no atelierSettings in this build');
+    await settle(page);
+    await page.locator(`${STUDIO} [data-who-choice][value="couple"]`).check({ force: true });
+    await page.locator(`${STUDIO} [data-name="first"]`).fill('Emily');
+    await page.locator(`${STUDIO} [data-name="partner"]`).fill('Daniel');
+    await page.locator(`${STUDIO} [data-name="last"]`).fill('Walker');
+    await page.locator(`${STUDIO} button[type="submit"]`).click();
+    await page.waitForURL(/\/request-a-quote\/\?/);
+    expect(new URL(page.url()).searchParams.get('initials')).toBe('EWD');
+    expect(page.url()).not.toMatch(/emily|daniel|walker|who/i);
+    await expect(page.locator('[data-qp-names]')).toContainText('Emily and Daniel Walker');
+    await expect(page.locator('#personalization')).toHaveValue(/EWD[\s\S]*Emily and Daniel Walker/);
+    await page.reload({ waitUntil: 'load' });
+    await expect(page.locator('[data-quote-preview]')).toBeVisible();
+    await expect(page.locator('[data-qp-names]')).toBeHidden();
+  });
+
+  test('a request with nothing typed never carries the example letters', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    test.skip((await page.locator(STUDIO).count()) === 0, 'no atelierSettings in this build');
+    await settle(page);
+    await page.locator(`${STUDIO} button[type="submit"]`).click();
+    await page.waitForURL(/\/request-a-quote\/\?/);
+    const params = new URL(page.url()).searchParams;
+    expect(params.has('initials')).toBe(false);
+    expect(params.get('style')).toBeTruthy();
+  });
+
+  test('a tap in the letters box selects what is in it', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    test.skip((await page.locator(STUDIO).count()) === 0, 'no atelierSettings in this build');
+    await settle(page);
+    await page.locator(`${STUDIO} [data-who-choice][value="letters"]`).check({ force: true });
+    for (const input of [
+      page.locator(`${STUDIO} [data-atelier-initials]`),
+      page.locator('[data-hero-input]'),
+    ]) {
+      if ((await input.count()) === 0) continue;
+      await input.fill('ABC');
+      await input.blur();
+      await input.click();
+      await page.keyboard.type('xy');
+      await expect(input).toHaveValue('XY');
+    }
+  });
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+    test('the preview holds under the header while the choices are made', async ({ page }) => {
+      await page.goto('/', { waitUntil: 'load' });
+      test.skip((await page.locator(STUDIO).count()) === 0, 'no atelierSettings in this build');
+      await settle(page);
+      const rack = page.locator(`${STUDIO} .atelier-studio__rack-field`);
+      await rack.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await expect(page.locator(`${STUDIO} [data-atelier-hold]`)).toHaveAttribute('data-held', '');
+      await expect
+        .poll(async () => (await page.locator(STAGE).boundingBox())?.height ?? 999)
+        .toBeLessThan(170);
+      const stage = (await page.locator(STAGE).boundingBox())!;
+      const header = (await page.locator('header').first().boundingBox())!;
+      expect(stage.y).toBeGreaterThanOrEqual(header.y + header.height - 2);
+      expect(stage.y + stage.height).toBeLessThan(844 / 2);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        390,
+      );
+      // and it is the full size again on the way back up
+      await page.locator(STUDIO).evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+      await expect
+        .poll(async () => (await page.locator(STAGE).boundingBox())?.height ?? 0)
+        .toBeGreaterThan(200);
+    });
+  });
+
+  // It sticks inside a column of its own. Sticking in the form, it was free to slide
+  // down over the thread spools (caught before release, 2027-01-02).
+  test('on a computer the preview stays beside the controls, never over the spools', async ({
+    page,
+  }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    test.skip((await page.locator(STUDIO).count()) === 0, 'no atelierSettings in this build');
+    await settle(page);
+    const piece = page.locator(`${STUDIO} .atelier-studio__stage-stick`);
+    const rack = page.locator(`${STUDIO} .atelier-studio__rack-field`);
+    for (const block of ['end', 'center', 'start'] as const) {
+      await rack.evaluate((el, b) => el.scrollIntoView({ block: b, behavior: 'instant' }), block);
+      const above = (await piece.boundingBox())!;
+      const below = (await rack.boundingBox())!;
+      expect(above.y + above.height, `rack at the ${block}`).toBeLessThanOrEqual(below.y);
+    }
   });
 
   test('Replay restitches from the start and finishes', async ({ page }) => {
@@ -212,6 +351,8 @@ test.describe('Atelier studio', () => {
     }
     await expect(form).toHaveAttribute('method', 'get');
     await expect(form).toHaveAttribute('action', /^\/request-a-quote/);
+    // names need the script, so without one there is only the plain letters box
+    await expect(page.locator(`${STUDIO} [data-atelier-who]`)).toBeHidden();
     await page.locator(`${STUDIO} [data-atelier-initials]`).fill('ABC');
     await Promise.all([
       page.waitForURL(/\/request-a-quote\/?\?/),
@@ -221,6 +362,44 @@ test.describe('Atelier studio', () => {
     expect(url.searchParams.get('initials')).toBe('ABC');
     expect(url.searchParams.get('style')).toBeTruthy();
     await ctx.close();
+  });
+});
+
+// -----------------------------------------------------------------------------
+// Which letter goes where: the quote form's line and the lettering guide
+// -----------------------------------------------------------------------------
+test.describe('Letter order', () => {
+  test('the lettering guide stitches the three cases in the right order', async ({ page }) => {
+    await page.goto('/font-lettering-guide/', { waitUntil: 'load' });
+    const section = page.locator('#letter-order');
+    await expect(section.locator('h2')).toContainText(/monogram/i);
+    const letters = await section
+      .locator('[data-atelier-stage]')
+      .evaluateAll((all) => all.map((el) => `${el.dataset.text} ${el.dataset.style}`));
+    expect(letters).toEqual(['MSA classic', 'MAS block', 'EWD classic']);
+    await expect(section.locator('ol').nth(2)).toHaveText(/Emily[\s\S]*Walker[\s\S]*Daniel/);
+  });
+
+  test('the quote form says it under the letters box', async ({ page }) => {
+    await page.goto('/request-a-quote/', { waitUntil: 'load' });
+    await expect(page.locator('#personalization-rule')).toBeVisible();
+    await expect(page.locator('#personalization')).toHaveAttribute(
+      'aria-describedby',
+      /personalization-rule/,
+    );
+  });
+
+  test('the mouse wheel never changes how many', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'the wheel cannot be sent here');
+    await page.goto('/request-a-quote/', { waitUntil: 'load' });
+    await settle(page);
+    const box = page.locator('#quantity');
+    await box.click();
+    await page.keyboard.type('12');
+    await box.hover();
+    await page.mouse.wheel(0, 240);
+    await page.mouse.wheel(0, -120);
+    await expect(box).toHaveValue('12');
   });
 });
 

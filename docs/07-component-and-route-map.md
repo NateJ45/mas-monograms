@@ -58,7 +58,9 @@ src/
     BackToTop.tsx
     atelier/                    THE MONOGRAM ATELIER UI. AtelierStage (+Script: lazy engine import, pause
                                 off-screen), HeroAtelierStage (engine started by HomeHeroScript),
-                                AtelierStudio (+Script, atelierStudioData.ts: the full controls)
+                                AtelierStudio (+Script, atelierStudioData.ts: the full controls),
+                                AtelierHoldScript (the preview held in sight on a phone),
+                                LetterOrder (which letter goes where, on /font-lettering-guide)
     home/                       HomeHero (+Script), HoopWall, MakerBand, ProcessPath (+Script), StudioWall,
                                 FinalCta, swashSplit.ts
     thread/                     SpoolRack, StitchPanel, ThreadChartScript, threadData.ts (/thread-color-chart)

@@ -129,6 +129,26 @@ Design = { text (1-3 chars, uppercased and filtered inside), style, thread hex, 
   `atelier:use-initials` (the hero hands its typed initials over). Reads `?style=<key>` (or the
   `#atelier?style=<key>` hash form) on load and preselects that style if it is one of the rendered radios;
   the font guide's "try it" links use `/?style=<key>#atelier` (`font.atelierStyle`).
+- **Letter order (2027-01-02).** A tester typed the right letters in the wrong order and the stage drew a
+  large D for a couple called Walker. So the studio asks "Who is it for?" (one person, a couple, just
+  letters), takes NAMES, and `src/lib/monogram-order.ts` (pure, tested) places the letters: a large middle
+  letter is the last name (M S A, E W D); letters all one size read first, middle, last (M A S), a couple
+  stays E W D; `single` shows the last name. `hasBigMiddle(style)` must match `layout.ts` (classic, circle).
+  Nobody is ever told their order is wrong: "Just letters" draws what was typed. Until something is typed the
+  stage, the gray words in the boxes and the reading line all show one made-up example, and a request then
+  carries no letters. Names never enter the address: their boxes belong to no form, and "For Emily and
+  Daniel Walker" crosses to the quote form in `sessionStorage` (`leaveNames` / `takeNames`, used once and only
+  with the same letters). Without JavaScript there is only the plain letters box. Letters typed in the HERO
+  are drawn all one size (nobody was asked for names there), and the sample `MAS` is her brand, so it never
+  gets a large middle A (`heroSamples`).
+- **The held preview (`AtelierHoldScript.astro`).** Below 1024px and at least 30rem tall, the SAME stage
+  sticks under the header, scaled down, while style, thread and cloth are chosen. The box keeps its height
+  (no layout shift), the engine never restitches (a transform is not a resize), and an IntersectionObserver
+  does the switch, so there is no scroll listener. The observer counts everything below its line as "in" (a
+  bottom margin of 100000px): a jump past the box (a link, the Back button, a focus move) never crosses the
+  screen, and would otherwise go unnoticed. From 1024px the piece stays beside the controls instead. It sticks
+  inside `.atelier-studio__stage-col`, which is as tall as they are; a grid item that sticks by itself is only
+  bounded by the whole form and slides over the spools. Never add a second stage for this.
 - Consumers that drive a stage from outside: `QuotePrefillScript` (the quote preview),
   `ThreadChartScript` (the spool rack on `/thread-color-chart`). A script may also just write the stage's
   `data-*` attributes before the engine has drawn; they are read on first sight and checked again on the

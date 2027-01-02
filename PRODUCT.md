@@ -53,7 +53,7 @@ Recorded decisions only:
 
 ## Design Principles
 
-1. **A craft you can watch.** The standout feature is the Monogram Atelier: visitors type initials and see them stitched in real thread colours on real fabrics, then send that exact design to Mary Ann as a quote request (initials, style, thread, fabric and item carry through the link). It is labelled a preview; Mary Ann confirms lettering in her proof.
+1. **A craft you can watch.** The standout feature is the Monogram Atelier: visitors type names (the site puts the letters in order) or initials and see them stitched in real thread colours on real fabrics, then send that exact design to Mary Ann as a quote request (initials, style, thread, fabric and item carry through the link; names stay out of it). It is labelled a preview; Mary Ann confirms lettering in her proof.
 2. **The craft is the proof.** The monogram is shown stitched, not described, and the real photography of real work (70+ gallery items exist) is reframed so modest photos still look like a set. Persuasion from craft, clarity and delight, not made-up claims.
 3. **One action.** "Request a Quote" is the single conversion and the primary button; claret is kept for it on light grounds.
 4. **Price before payment, said plainly.** Starting prices and the no-charge-until-approved promise are stated directly (prices as honest, scannable hang tags).

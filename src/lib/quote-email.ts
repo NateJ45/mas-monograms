@@ -115,7 +115,7 @@ const escLines = (s: string) => escapeHtml(s).replace(/\r?\n/g, '<br/>');
  */
 export function parseInitials(personalization: string): string | null {
   for (const line of personalization.split(/\r?\n/)) {
-    const m = line.match(/initials?\s*:\s*([A-Za-z0-9&.\- ]{1,9})\s*$/i);
+    const m = line.match(/initials?\s*:\s*([\p{L}\p{N}&.\- ]{1,9})\s*$/iu);
     if (m && m[1].trim()) return m[1].trim();
   }
   return null;

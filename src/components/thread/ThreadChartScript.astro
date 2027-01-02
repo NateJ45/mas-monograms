@@ -10,6 +10,7 @@
 
 <script>
   import type { Atelier } from '@/lib/atelier/engine';
+  import { selectOnTap } from '@/lib/select-on-tap';
 
   type StageEl = HTMLElement & { __atelier?: Atelier };
 
@@ -65,7 +66,8 @@
       canvas?.setAttribute('aria-label', parts.join('. '));
       if (cta) {
         const p = new URLSearchParams();
-        if (initials) p.set('initials', initials);
+        const typed = clean(initialsInput?.value ?? ''); // never the gray example
+        if (typed) p.set('initials', typed);
         p.set('style', stage!.dataset.style || 'classic');
         if (thread?.value) p.set('thread', thread.value);
         if (fabric?.value) p.set('fabric', fabric.value);
@@ -124,12 +126,14 @@
     });
 
     let timer = 0;
+    const example = stage.dataset.text ?? '';
+    selectOnTap(initialsInput);
     initialsInput?.addEventListener('input', () => {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        const text = clean(initialsInput.value);
-        if (!text || text === stage.dataset.text) return;
-        apply({ text }, true);
+        const text = clean(initialsInput.value) || example;
+        if (text === stage.dataset.text) syncLabels();
+        else apply({ text }, true);
       }, 420);
     });
 

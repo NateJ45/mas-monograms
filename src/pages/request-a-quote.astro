@@ -18,6 +18,7 @@ import QuoteFormScript from '@/components/quote/QuoteFormScript.astro';
 import QuotePrefillScript from '@/components/quote/QuotePrefillScript.astro';
 import { normHex, textureForFabric } from '@/components/thread/threadData';
 import { telHref } from '@/lib/phone';
+import { monogramWords } from '@/lib/monogram-words';
 import { getSiteSettings } from '@/lib/queries';
 import { takeRun } from '@/lib/stega-text';
 import { editField, editItem } from '@/lib/edit-target';
@@ -35,6 +36,8 @@ const [siteSettings, data] = preview
   ? [preview.siteSettings, preview.data]
   : await Promise.all([getSiteSettings(), loadRequestQuote()]);
 const { page, itemCategories, fonts, atelier, threadColors } = data;
+/** Which letter goes where, in one line: the same one as in the studio on Home. */
+const { orderRule } = monogramWords(atelier);
 const edit = preview?.edit;
 const Layout = (preview?.layout ?? BaseLayout) as typeof BaseLayout;
 
@@ -479,12 +482,15 @@ const hLead = hWords.join(' ');
                 <label for="quantity" class="form-label">
                   {L.quantityLabel}
                 </label>
+                {/* A text box with a number pad, never type="number": that kind changes
+                    when the mouse wheel passes over it. It also takes "about 12". */}
                 <input
                   id="quantity"
                   name="quantity"
-                  type="number"
-                  min="1"
+                  type="text"
                   inputmode="numeric"
+                  autocomplete="off"
+                  maxlength="40"
                   placeholder={L.quantityPlaceholder}
                   class="form-input form-input--short"
                 />
@@ -506,10 +512,17 @@ const hLead = hWords.join(' ');
                 placeholder={L.personalizationPlaceholder}
                 required
                 aria-required="true"
-                aria-describedby="personalization-error"
+                aria-describedby="personalization-help personalization-rule personalization-error"
                 class="form-input"
               ></textarea>
-              {L.personalizationHelp && <p class="form-help">{L.personalizationHelp}</p>}
+              {L.personalizationHelp && (
+                <p id="personalization-help" class="form-help">
+                  {L.personalizationHelp}
+                </p>
+              )}
+              <p id="personalization-rule" class="form-help">
+                {orderRule}
+              </p>
               <p
                 id="personalization-error"
                 class="form-error hidden"

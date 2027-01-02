@@ -4,6 +4,7 @@
 
 import { sanityFetch } from './sanity';
 import type { Notice } from './notices';
+import type { MonogramWordKey } from './monogram-words';
 
 /**
  * How a query reaches Sanity. Every page getter below defaults to `sanityFetch`
@@ -201,7 +202,8 @@ export function getHomePage(fetch: Fetcher = sanityFetch): Promise<any> {
 
 // ─── Atelier settings (live monogram preview copy) ──────────────────────────
 
-export interface AtelierSettings {
+/** The "Who is it for?" words are in here too (src/lib/monogram-words.ts has their defaults). */
+export interface AtelierSettings extends Partial<Record<MonogramWordKey, string>> {
   eyebrow?: string;
   headline?: string;
   subhead?: string;
@@ -247,7 +249,26 @@ export function getAtelierSettings(fetch: Fetcher = sanityFetch): Promise<Atelie
       heroTryLabel,
       heroPlaceholder,
       pauseLabel,
-      playLabel
+      playLabel,
+      whoLabel,
+      whoOne,
+      whoCouple,
+      whoLetters,
+      firstNameLabel,
+      middleNameLabel,
+      lastNameLabel,
+      otherNameLabel,
+      sharedNameLabel,
+      oneHint,
+      coupleHint,
+      swapLabel,
+      readingLetter,
+      readingMiddle,
+      namesLine,
+      namesAnd,
+      orderRule,
+      exampleOne,
+      exampleCouple
     }`,
     {},
     null,
@@ -655,6 +676,17 @@ export function getFontGuidePage(fetch: Fetcher = sanityFetch): Promise<any> {
       heroHeadline,
       heroSubhead,
       intro ${PT_BODY},
+      orderEyebrow,
+      orderHeadline,
+      orderIntro,
+      orderOneBigTitle,
+      orderOneBigText,
+      orderOneEvenTitle,
+      orderOneEvenText,
+      orderCoupleTitle,
+      orderCoupleText,
+      orderSingleNote,
+      orderLinkLabel,
       fontGridEyebrow,
       fontGridHeadline,
       popularLabel,

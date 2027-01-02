@@ -97,6 +97,11 @@ Initials must be a run of letters, digits, `&`, dots, spaces or hyphens, so `<im
 `fabric` is ignored, not guessed. Labels come from `atelierSettings`; the fallbacks in code are
 short neutral words used only if that document is missing.
 
+**Names are never in the address (2027-01-02).** Who the letters are for ("For Emily and Daniel Walker") goes
+from the studio to this form in `sessionStorage['mas-monogram-names-v1']`: `QuotePrefillScript` takes it out on
+every visit, and uses it only when its letters are the ones in `?initials=`. It lands in Personalization, under
+the initials line, and in the preview. Do not add a names parameter.
+
 ## Source tags (utm) contract (2026-10-05, Get found)
 
 QR codes from the Studio tool link to the site as `?utm_source=qr&utm_medium=<placement>&utm_campaign=<batch>`

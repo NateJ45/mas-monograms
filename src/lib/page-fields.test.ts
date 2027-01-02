@@ -65,7 +65,7 @@ const RENDER_SOURCES: Record<string, string[]> = {
   requestAQuotePage: ['../pages/request-a-quote.astro'],
   shopIndexPage: ['../pages/shop-by-item.astro'],
   styleGalleryPage: ['../pages/style-gallery.astro'],
-  fontGuidePage: ['../pages/font-lettering-guide.astro'],
+  fontGuidePage: ['../pages/font-lettering-guide.astro', '../components/atelier/LetterOrder.astro'],
   threadChartPage: ['../pages/thread-color-chart.astro'],
   clearancePage: ['../pages/clearance.astro'],
   thankYouPage: ['../pages/thank-you.astro'],

@@ -17,8 +17,9 @@ import {
   sortThreads,
   textureForFabric,
   rgbDistance,
-  cleanInitials,
 } from '@/components/thread/threadData';
+import { lettersOf, placeLetters } from '@/lib/monogram-order';
+import { exampleNames, monogramWords } from '@/lib/monogram-words';
 import { getSiteSettings } from '@/lib/queries';
 import { takeRun } from '@/lib/stega-text';
 import { loadThreadChart, type PageProps, type ThreadChartData } from '@/lib/page-data';
@@ -68,7 +69,10 @@ const fabrics = (atelier?.fabrics ?? [])
   }))
   .filter((f) => f.key && f.label && f.color);
 
-const initials = cleanInitials(atelier?.sampleMonograms?.[0] ?? '') || 'MAS';
+// This stage is always Classic Trio (large middle letter), so the sample is the
+// example person in that order, like the studio's on the home page.
+const words = monogramWords(atelier);
+const initials = lettersOf(placeLetters('one', exampleNames(words).one, 'classic'));
 
 // Headline swash: the last word in the gold italic.
 const headline: string = page?.heroHeadline ?? 'Thread Color Chart';
@@ -151,6 +155,7 @@ const heroSpools = rack.length
             fabricLabel={atelier?.fabricLabel}
             initialsLabel={atelier?.initialsLabel}
             initialsHint={atelier?.initialsHint}
+            initialsRule={words.orderRule}
             replayLabel={atelier?.replayLabel}
             ctaLabel={atelier?.ctaLabel ?? page?.ctaLabel}
             disclaimer={atelier?.disclaimer}

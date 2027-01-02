@@ -29,6 +29,7 @@ import {
   BANNER_LINK,
 } from './_copy';
 import { SEO_PREVIEW } from './_seoPreview';
+import { LETTER_ORDER_WORDS } from '../../lib/monogram-words';
 
 export const fontGuidePage = defineType({
   name: 'fontGuidePage',
@@ -38,6 +39,7 @@ export const fontGuidePage = defineType({
   options: { canvasApp: { exclude: true } },
   groups: [
     { name: 'page', title: 'Top of the page' },
+    { name: 'order', title: 'Which letter goes where' },
     { name: 'fonts', title: 'The font cards' },
     { name: 'cta', title: BANNER_GROUP_TITLE },
     SEO_GROUP,
@@ -89,6 +91,111 @@ export const fontGuidePage = defineType({
           },
         }),
       ],
+    }),
+
+    // ── Which letter goes where ──────────────────────────────────────────────
+    // Three samples drawn by the preview, with the rule in plain words. Empty
+    // boxes show the site's own words (src/lib/monogram-words.ts); the sample
+    // names and the lines that read them out come from Monogram preview.
+    defineField({
+      name: 'orderEyebrow',
+      title: 'Small line above the heading',
+      type: 'string',
+      group: 'order',
+      placeholder: LETTER_ORDER_WORDS.orderEyebrow,
+      description:
+        'This part of the page shows people the order of the letters, with three stitched samples. If a box on this tab is empty, the website uses the gray words you see in it. The names in the samples are in Monogram preview.',
+      validation: (R) => R.max(60).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'orderHeadline',
+      title: 'Heading',
+      type: 'string',
+      group: 'order',
+      placeholder: LETTER_ORDER_WORDS.orderHeadline,
+      description: 'People search Google for this, so keep the word "monogram" in it.',
+      validation: (R) => R.max(100).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'orderIntro',
+      title: 'Line under the heading',
+      type: 'text',
+      rows: 2,
+      group: 'order',
+      placeholder: LETTER_ORDER_WORDS.orderIntro,
+      validation: (R) => R.max(240).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'orderOneBigTitle',
+      title: 'First sample: title',
+      type: 'string',
+      group: 'order',
+      placeholder: LETTER_ORDER_WORDS.orderOneBigTitle,
+      validation: (R) => R.max(60).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'orderOneBigText',
+      title: 'First sample: words',
+      type: 'text',
+      rows: 2,
+      group: 'order',
+      placeholder: LETTER_ORDER_WORDS.orderOneBigText,
+      description: 'One person, in a style with a large middle letter.',
+      validation: (R) => R.max(200).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'orderOneEvenTitle',
+      title: 'Second sample: title',
+      type: 'string',
+      group: 'order',
+      placeholder: LETTER_ORDER_WORDS.orderOneEvenTitle,
+      validation: (R) => R.max(60).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'orderOneEvenText',
+      title: 'Second sample: words',
+      type: 'text',
+      rows: 2,
+      group: 'order',
+      placeholder: LETTER_ORDER_WORDS.orderOneEvenText,
+      description: 'The same person, in a style with letters all one size.',
+      validation: (R) => R.max(200).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'orderCoupleTitle',
+      title: 'Third sample: title',
+      type: 'string',
+      group: 'order',
+      placeholder: LETTER_ORDER_WORDS.orderCoupleTitle,
+      validation: (R) => R.max(60).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'orderCoupleText',
+      title: 'Third sample: words',
+      type: 'text',
+      rows: 2,
+      group: 'order',
+      placeholder: LETTER_ORDER_WORDS.orderCoupleText,
+      description: 'Either order is right for a couple, so please keep this line kind to both.',
+      validation: (R) => R.max(200).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'orderSingleNote',
+      title: 'Line about a single letter',
+      type: 'string',
+      group: 'order',
+      placeholder: LETTER_ORDER_WORDS.orderSingleNote,
+      validation: (R) => R.max(140).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'orderLinkLabel',
+      title: 'Link to the monogram preview',
+      type: 'string',
+      group: 'order',
+      placeholder: LETTER_ORDER_WORDS.orderLinkLabel,
+      description:
+        'Opens the preview on your home page, where the website puts the letters in order.',
+      validation: (R) => R.max(60).warning(TOO_LONG),
     }),
 
     // ── The font cards ───────────────────────────────────────────────────────

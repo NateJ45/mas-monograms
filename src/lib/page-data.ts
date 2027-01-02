@@ -219,11 +219,16 @@ export async function loadStyleGallery(
 export interface FontGuideData {
   page: any;
   allFonts: any[];
+  atelier: AtelierSettings | null;
 }
 
 export async function loadFontGuide(fetch: Fetcher = publishedFetcher): Promise<FontGuideData> {
-  const [page, allFonts] = await Promise.all([getFontGuidePage(fetch), getAllFonts(fetch)]);
-  return { page, allFonts };
+  const [page, allFonts, atelier] = await Promise.all([
+    getFontGuidePage(fetch),
+    getAllFonts(fetch),
+    getAtelierSettings(fetch),
+  ]);
+  return { page, allFonts, atelier };
 }
 
 // -----------------------------------------------------------------------------

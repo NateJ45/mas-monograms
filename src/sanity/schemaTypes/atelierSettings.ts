@@ -7,15 +7,35 @@
 // UNLIKE the page singletons, the control labels here stay required: the
 // preview has no built-in words for them (AtelierStudio.astro), so an empty one
 // would leave a choice on the website with no name, which is worse than a red
-// note she can fix by typing. Every one is filled in today.
+// note she can fix by typing. Every one is filled in today. The newer "Who is it
+// for?" tab (2027-01-02) is optional: the website has its own words for it.
 
 import { defineType, defineField, defineArrayMember } from 'sanity';
 import { SparklesIcon } from '@sanity/icons/Sparkles';
 import { TOO_LONG } from './_copy';
+import {
+  MONOGRAM_TOKENS,
+  MONOGRAM_WORDS,
+  threeNames,
+  type MonogramWordKey,
+} from '../../lib/monogram-words';
 
 /** Friendly "please fill this in" for the labels the preview cannot do without. */
 const NEEDED =
   'Please fill this in. The monogram preview shows these words and has nothing to use instead.';
+
+/** A line with blanks in it needs every blank, or the website uses its own words. */
+function keepsBlanks(name: MonogramWordKey, value?: string): true | string {
+  const missing = (MONOGRAM_TOKENS[name] ?? []).filter((t) => !value?.includes(t));
+  if (!value?.trim() || missing.length === 0) return true;
+  return `Please keep ${missing.join(' and ')} in this line. Without it the website uses its own words.`;
+}
+
+/** The example names: three of them, with commas between, or nothing. */
+function threeNamesOrEmpty(value?: string): true | string {
+  if (!value?.trim() || threeNames(value)) return true;
+  return 'Please write three names with commas between them, for example "Mary, Ann, Stone".';
+}
 
 export const atelierSettings = defineType({
   name: 'atelierSettings',
@@ -25,6 +45,7 @@ export const atelierSettings = defineType({
   options: { canvasApp: { exclude: true } },
   groups: [
     { name: 'section', title: 'Words above the preview' },
+    { name: 'who', title: 'Who is it for?' },
     { name: 'controls', title: 'Labels on the choices' },
     { name: 'styles', title: 'Styles and fabrics' },
     { name: 'buttons', title: 'Buttons and notice' },
@@ -58,12 +79,206 @@ export const atelierSettings = defineType({
       validation: (R) => R.max(240).warning(TOO_LONG),
     }),
 
+    // ── Who is it for? ───────────────────────────────────────────────────────
+    // Visitors type names and the website puts the letters in order. All
+    // optional: an empty box shows the gray words in it, which are the site's
+    // own (src/lib/monogram-words.ts). The rule is code: src/lib/monogram-order.ts.
+    defineField({
+      name: 'whoLabel',
+      title: 'The question',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.whoLabel,
+      description:
+        'Visitors say who the monogram is for and type the names, and the website puts the letters in the right order. If a box on this tab is empty, the website uses the gray words you see in it.',
+      validation: (R) => R.max(40).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'whoOne',
+      title: 'First choice: one person',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.whoOne,
+      validation: (R) => R.max(24).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'whoCouple',
+      title: 'Second choice: a couple',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.whoCouple,
+      validation: (R) => R.max(24).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'whoLetters',
+      title: 'Third choice: letters only',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.whoLetters,
+      description:
+        'For someone who already knows the letters they want. It shows the plain initials box.',
+      validation: (R) => R.max(24).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'firstNameLabel',
+      title: 'Label on the first name box',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.firstNameLabel,
+      validation: (R) => R.max(40).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'middleNameLabel',
+      title: 'Label on the middle name box',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.middleNameLabel,
+      description: 'One person only.',
+      validation: (R) => R.max(40).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'lastNameLabel',
+      title: 'Label on the last name box',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.lastNameLabel,
+      description: 'One person only.',
+      validation: (R) => R.max(40).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'otherNameLabel',
+      title: 'Label on the second first name box',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.otherNameLabel,
+      description: 'A couple only. The first one uses the first name label above.',
+      validation: (R) => R.max(40).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'sharedNameLabel',
+      title: 'Label on the last name box for a couple',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.sharedNameLabel,
+      validation: (R) => R.max(40).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'oneHint',
+      title: 'Hint for one person',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.oneHint,
+      validation: (R) => R.max(120).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'coupleHint',
+      title: 'Hint for a couple',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.coupleHint,
+      description: 'Either order is right for a couple, so please keep this line kind to both.',
+      validation: (R) => R.max(160).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'swapLabel',
+      title: 'Button that swaps the two first names',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.swapLabel,
+      validation: (R) => R.max(30).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'readingLetter',
+      title: 'How to read a letter',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.readingLetter,
+      description:
+        'Said for each letter, for example "E for Emily". Write {letter} where the letter goes and {name} where the name goes.',
+      validation: (R) => [
+        R.custom((value) => keepsBlanks('readingLetter', value)).warning(),
+        R.max(60).warning(TOO_LONG),
+      ],
+    }),
+    defineField({
+      name: 'readingMiddle',
+      title: 'How to read the middle letter',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.readingMiddle,
+      description:
+        'The same, for the last name when it sits in the middle, for example "W for Walker in the middle".',
+      validation: (R) => [
+        R.custom((value) => keepsBlanks('readingMiddle', value)).warning(),
+        R.max(80).warning(TOO_LONG),
+      ],
+    }),
+    defineField({
+      name: 'namesLine',
+      title: 'The names on the quote form',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.namesLine,
+      description:
+        'When someone asks for a quote, the names come along so you can check the letters, for example "For Emily and Daniel Walker". Write {names} where the names go.',
+      validation: (R) => [
+        R.custom((value) => keepsBlanks('namesLine', value)).warning(),
+        R.max(60).warning(TOO_LONG),
+      ],
+    }),
+    defineField({
+      name: 'namesAnd',
+      title: 'The word between two first names',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.namesAnd,
+      validation: (R) => R.max(12).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'orderRule',
+      title: 'The rule in one line',
+      type: 'text',
+      rows: 2,
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.orderRule,
+      description:
+        'Shown under the letters box here and on the quote form, and on the thread color page.',
+      validation: (R) => R.max(200).warning(TOO_LONG),
+    }),
+    defineField({
+      name: 'exampleOne',
+      title: 'Example name for one person',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.exampleOne,
+      description:
+        'Three names with commas between them: first, middle, last. They show in gray in the empty boxes, in the first stitched sample and on your lettering guide. Your own name or a made-up one, please, never a real customer.',
+      validation: (R) => [
+        R.custom((value) => threeNamesOrEmpty(value)).warning(),
+        R.max(80).warning(TOO_LONG),
+      ],
+    }),
+    defineField({
+      name: 'exampleCouple',
+      title: 'Example names for a couple',
+      type: 'string',
+      group: 'who',
+      placeholder: MONOGRAM_WORDS.exampleCouple,
+      description:
+        'Three names with commas between them: one first name, the other first name, and the last name they share. Made-up names, please, never a real customer.',
+      validation: (R) => [
+        R.custom((value) => threeNamesOrEmpty(value)).warning(),
+        R.max(80).warning(TOO_LONG),
+      ],
+    }),
+
     // ── Labels on the choices ────────────────────────────────────────────────
     defineField({
       name: 'initialsLabel',
       title: 'Label on the initials box',
       type: 'string',
       group: 'controls',
+      description: 'The plain box, for visitors who pick "Just letters".',
       validation: (R) => [R.required().error(NEEDED), R.max(40).warning(TOO_LONG)],
     }),
     defineField({
